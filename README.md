@@ -27,4 +27,6 @@ pwsh -File tools/install.ps1 -GameDirectory 'D:\Games\Queens.Domain.v1.01.07'
 
 安装器先备份已有模组脚本，依据模块清单复制并检查哈希，保留其他模组配置。游戏正在运行时，源文件已同步；重启游戏后加载更新。游戏内热重载仅在 UE4SS 已启用该功能时可用。
 
+启用/停用脚本也接受 `-GameDirectory`。它们在游戏运行时拒绝切换加载器；路径或加载器缺失时报告错误。
+
 仓库不包含游戏 EXE、PAK、存档、UE4SS 二进制或临时验证桥。攻略基于 [Steam 社区全流程攻略](https://steamcommunity.com/sharedfiles/filedetails?id=3834454334)，中文步骤与原生判定另行整理。
