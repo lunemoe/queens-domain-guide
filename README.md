@@ -15,7 +15,7 @@ uv sync --locked
 uv run --locked python tools/verify.py
 ```
 
-修改`docs/task-content.json`或阶段描述后，运行`uv run --locked python tools/build-task-data.py`和`uv run --locked python tools/generate-guide.py`。CI 会在 Windows 和 Linux 检查 Lua 语法、实际判定代码、目标匹配、交互/战斗、模块清单和生成攻略。
+修改`docs/task-content.json`或阶段描述后，运行`uv run --locked python tools/build-task-data.py`和`uv run --locked python tools/generate-guide.py`。本地统一检查覆盖Lua语法、实际判定代码、目标匹配、交互/战斗、模块清单和生成攻略。
 
 ## 安装
 
