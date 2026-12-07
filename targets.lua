@@ -18,6 +18,13 @@ return function(goal,records)
             for _,pattern in ipairs(actorPatterns)do if contains(t.matchText,pattern)then hit=true end end
         end
         if goal.targetRole and t.role~=goal.targetRole then hit=false end
+        if goal.map and(t.worldName or ""):lower()~=goal.map:lower()then hit=false end
+        if goal.instance and(t.instanceName or ""):lower()~=goal.instance:lower()then hit=false end
+        if goal.instances then
+            local exact=false
+            for _,name in ipairs(goal.instances)do if(t.instanceName or ""):lower()==name:lower()then exact=true end end
+            if not exact then hit=false end
+        end
         if goal.worldPatterns then
             local inWorld=false
             for _,pattern in ipairs(goal.worldPatterns)do if contains(t.matchText,pattern)then inWorld=true end end

@@ -29,7 +29,7 @@ if (Test-Path -LiteralPath $destination) {
     }
 }
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
-foreach ($name in $modules) {
+foreach ($name in @($modules | Where-Object { $_ -ne 'main.lua' }) + @('main.lua')) {
     $source = Join-Path $sourceRoot $name
     $installed = Join-Path $destination $name
     Copy-Item -LiteralPath $source -Destination $installed -Force

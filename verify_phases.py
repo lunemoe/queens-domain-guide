@@ -66,9 +66,8 @@ assert run(starter,3,puzzles={'aquaBossDoorOpen':True},kills=guards).main.id=='d
 assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item'],5,flags={'Ending2Complete':1}).main.id=='ending-3'
 assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item','/Artifacts/Pigeon_Fossil/'],5,flags={'Ending2Complete':1}).main.id=='ending-4'
 recovery=run(starter+[keys[0]],3).main
-assert recovery.targetRole=='key-receptacle'
-assert list(recovery.keyPatterns.values())==[keys[1]]
-assert run(starter,3,beacons=(True,True,True)).main.id=='recover-trident-keys', 'Lighting beacons cannot prove the sea king was killed'
+assert recovery.id=='water-emerald', 'An unobserved emerald should point to its pickup rather than an empty receptacle'
+assert run(starter+keys,3,beacons=(True,True,True)).main.id=='royal-yepo', 'Lighting beacons cannot prove the sea king was killed'
 assert run(castle,5,flags={'Ending2Complete':1,'SpectralSwordForged':1}).main.id=='okbujo-judgement', 'Forged sword reward must not require recollecting consumed memories'
 assert run(starter+['/Weapons/SpectralSword/'],5,flags={'Ending3Complete':1}).main.id=='ending-3', 'An unconfirmed flag must not certify ending three'
 assert run(starter+['/KeyItems/KingSword_Remnant/','/Weapons/Shotgun/','/Upgrades/EnergyCell/EnergyCell.'],4).main.id=='ancient-ossi', 'The actual wave cannon must advance the ventilation stage'

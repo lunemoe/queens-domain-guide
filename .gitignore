@@ -12,6 +12,8 @@
 !/ui.lua
 !/combat.lua
 !/progress.lua
+!/tasks.lua
+!/taskdata.lua
 !/verify_*.py
 !/pyproject.toml
 !/uv.lock

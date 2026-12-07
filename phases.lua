@@ -15,8 +15,14 @@ local function add(chapter,id,title,need,steps,done,patterns,action,tip,extra)
     if d.actionKind=="fight"and id~="first-wind"then d.targetRole="spawner"end
     if d.actionKind=="dialogue"then d.actorCategory="npc"end
     if id=="archives-key"then d.excludePatterns={"ghost"}end
-    if id=="puwema-sigils"then d.targetRole="rune";d.runeGroup="puwema"end
-    if id=="eight-seals"then d.targetRole="rune";d.runeGroup="statue";d.excludePatterns={"ptseal"}end
+    if id=="puwema-sigils"then
+        d.targetRole="rune";d.runeGroup="puwema";d.map="450_MAUS_darkmaze"
+        d.actorPatterns={"Puwema_Rune_BP"};d.itemPatterns={}
+    end
+    if id=="eight-seals"then
+        d.targetRole="rune";d.runeGroup="sipeha-seal"
+        d.actorPatterns={"PTSeal_SipehaRune_BP"};d.itemPatterns={}
+    end
     stages[#stages+1]=d;byId[id]=d
 end
 add(1,"rusty-sword","营地：领取锈剑并打开出口","从海滩进入骑士营地。",
@@ -47,6 +53,8 @@ add(2,"third-wind","石亭：取得第三颗风息宝石","走通圣池与祖母
     {"从祖母绿钥匙处继续上行并向左，风冲到石亭。","收取第三颗风息宝石，开启上坡左侧捷径开关。"},"风息宝石至少 3 颗。",{"gem_03"})
 add(2,"recover-trident-keys","圣池与升降梯：回收钥匙","已找到蓝宝石、祖母绿两把钥匙。",
     {"经捷径回第一扇圆门，从钥匙台回收蓝宝石钥匙。","圣池对面的升降梯用另一把钥匙启动；乘上去后也要回收。","路线优先指向插有缺失钥匙的底座；对准底座按互动键取回。","准备两把可用钥匙，再进暗色通道和囚廊。"},"背包持有蓝宝石与祖母绿钥匙。",{"AQR_KeyRecepticle"},"interact","空底座不会被选为回收目标。回收时门或升降梯可能复位，先站到需要前往的一侧。",{targetRole="key-receptacle",keyPatterns={"/TridentKeys/TridentKey_00","/TridentKeys/TridentKey_01"}})
+add(2,"water-three-key-vault","三钥匙支线门：任选第三把可用钥匙","已取得蓝宝石、祖母绿钥匙；这扇门不是主线前置。",
+    {"这组三个底座是可选奖励门，不需要现在打开，主线可继续沿囚廊挑战三名王室卫士和海王。","已有蓝宝石、祖母绿时，第三把可用红宝石或紫水晶；不强制练三叉戟。","紫水晶在乌姆巴达商店上架后花 15 古币购买；未上架时先完成相应商店扩店条件。","红宝石来自普通三叉戟武器 Lv.5；三叉戟会断裂并从装备栏消失，转化为钥匙。武器经验需要实际命中敌人。","三把钥匙插齐后进入宝箱房取雕纹战戟；离开前回收钥匙，后续仍要使用。"},"可选三槽门已开、奖励已取得、钥匙已回收。",{"AquaGate_00_BP"},"interact","红宝石不是唯一解。不要为这扇支线门停住主线；五钥匙庭院谜题才要最终收齐全部型号。",{optional=true,map="210_AQ_underground",instance="AquaGate_00_BP10"})
 add(2,"royal-yepo","皇家守卫：Yepo","已走通囚廊，三次风冲。",
     {"从地下大洞穴左侧下到浅水，先清理骷髅。","对付第一名皇家守卫 Yepo，绕开挥击后蓄力反击。"},"第一名皇家守卫已击败。",{"Cocker_Boss_00","RoyalCocker","Yepo"},"fight")
 add(2,"royal-erda","皇家守卫：Erda","从 Yepo 房间继续穿过低拱。",
@@ -133,6 +141,8 @@ add(7,"record-orbs","罪之记录：三颗奥布乔宝珠","沃达索镜片与�
     {"从罪之记录存档的西侧入口路线，逐颗寻找三颗奥布乔宝珠。","把已找到宝珠放入升降梯路线对应机关，门上与背包一起核对。","走通升降梯后继续到绿色核心的奥布乔使者。"},"三颗宝珠已找到并走通升降梯。",{"/KeyItems/Ros_Orb/"},"vision")
 add(7,"record-herald","绿色核心：奥布乔使者","罪之记录三珠与升降梯路线。",
     {"到绿色核心展开根系的场地挑战奥布乔使者。","战后返回记录里的橙色火盆门，沿根系进入苍翠空洞。"},"奥布乔使者已击败并打开后续路线。",{"Herald","Okbujo","奥布乔"},"fight")
+add(7,"herald-reward","使者战后：对话领取回忆镜","奥布乔使者已击败。",
+    {"靠近倒地使者的核心，与其交谈。","完整对话后领取回忆镜；战斗结束不等于奖励已领取。","回顶峰前室存档，乘梯下到三层橙火盆通道，再进苍翠空洞。"},"回忆镜已取得。",{"ROSDragon_Spawner","Dragon_Ros_BP","Dragon_ROS_DummyNPC"},"interact",nil,{includeCompleted=true})
 add(8,"verdant-blood-angel","苍翠空洞：血天使乔萨米","罪之记录出口已走通。",
     {"从橙色火盆门沿根系到悬崖边缘水晶。","走湖边与建筑路线，准备补给后挑战血天使乔萨米。","战后领取血天使乔萨米钥匙，继续悬崖边缘上层升降梯。"},"背包有血天使乔萨米钥匙。",{"/KeyItems/JosamiKey_Red/","Josami_Des","BloodAngel"},"fight")
 add(9,"dungeon-rusted-key","遗忘地牢入口：锈蚀牢房钥匙","苍翠空洞悬崖边缘存档。",
@@ -179,7 +189,19 @@ add(13,"quest-data","收集支线：奥西 10 个数据模块","已见到奥西�
 local function copy(d)
     local r={};for k,v in pairs(d)do r[k]=v end;return r
 end
-return function(f,g)
+local descriptionData
+return function(f,g,data)
+    if data and descriptionData~=data then
+        for _,d in ipairs(data.extraMain or{})do if not byId[d.id]then
+            add(d.chapter,d.id,d.title,d.need,d.steps,d.done,d.patterns,d.actionKind,d.tip,d)
+        end end
+        for _,d in ipairs(data.main or{})do if byId[d.id]then
+            local target=byId[d.id]
+            target.title=d.title;target.hint=d.steps[1]
+            target.detail={need=d.need,steps=d.steps,done=d.done,tip=d.tip}
+        end end
+        descriptionData=data
+    end
     local has=f.has
     local flags=f.flags or{}
     local p=f.puzzles or{}
@@ -210,20 +232,27 @@ return function(f,g)
         if has("/Weapons/FlyingSwordTrue/")and(flag("Ending1Complete")or flag("EndingSeen"))then return "ending-2"end
         if flag("Ending1Complete")or flag("EndingWakeOnBeach")or flag("EndingSeen")then
             if not found("/RuneVisionAccessory/RuneVisionUnlock2.")then return "wodaso-lens"end
-            if not found("/KeyItems/JosamiKey_Red/")then
+            local verdantPassed=found("/RuneVisionAccessory/RuneVisionUnlock3.")or found("/RuneVisionAccessory/RuneVisionUnlock4.")or flag("DesJosamiRewardCount")
+            if not found("/KeyItems/JosamiKey_Red/")and not verdantPassed then
                 local orbs=f.foundCount and f.foundCount("/KeyItems/Ros_Orb/")or f.count("/KeyItems/Ros_Orb/")
-                if orbs<3 and not p.recordOrbDoorOpen and not dead({"Herald","Okbujo"})then return "record-orbs"end
-                if not dead({"Herald","Okbujo"})then return "record-herald"end
+                local heraldDone=flag("ROSDragonDead")or dead({"/Enemies/Dragon/Dragon_ROS/ROSDragon_Data"})
+                if orbs<3 and not p.recordOrbDoorOpen and not heraldDone then return "record-orbs"end
+                if not heraldDone then return "record-herald"end
+                if not found("/Consumables/MementoMirror/")and not flag("ROSDragonRewardCount")then return "herald-reward"end
                 return "verdant-blood-angel"
             end
-            if not found("/PrisonKeys/Prison_key_1F")then return "dungeon-rusted-key"end
-            if not found("/PrisonKeys/Prison_key_2F")then return "dungeon-corroded-key"end
-            if not found("/JigekiKeys/JIgeki_Key_1")then return "jigeki-upper-key"end
-            if not found("/JigekiKeys/JIgeki_Key_2")then return "rotting-middle-key"end
-            if not found("/RuneVisionAccessory/RuneVisionUnlock4.")then return "jigeki-lens"end
-            if not found("/TridentKeys/TridentKey_04")then return "garden-trident-keys"end
+            if not found("/RuneVisionAccessory/RuneVisionUnlock4.")then
+                if not found("/JigekiKeys/JIgeki_Key_1")then return "jigeki-upper-key"end
+                if not found("/JigekiKeys/JIgeki_Key_2")then return "rotting-middle-key"end
+                if data and not found("/JigekiKeys/JIgeki_Key_3")then return "jigeki-bottom-key"end
+                return "jigeki-lens"
+            end
             if not found("/RuneVisionAccessory/RuneVisionUnlock3.")then return "sipeha-lens"end
-            if (p.statueSeals or 0)<8 then return "eight-seals"end
+            if not flag("DragonLordDead")and (p.statueSeals or 0)<8 and not flag("SecretSwordForged")then return "eight-seals"end
+            if data and not flag("SecretSwordForged")then
+                if not flag("DragonLordDead")then return "temple-guardians"end
+                if not found("/Weapons/FlyingSwordEvolved/")then return "endu-evolve"end
+            end
             return "forge-akunra"
         end
         local castle=found("Castle_Key_Cup")or found("Castle_Key_Wand")or found("Castle_Key_Sword")or found("Castle_Key_Pentacle")or flag("RoyalDuoDefeated")or flag("BloodDuoDefeated")or flag("BlackRobotsDefeated")
@@ -271,11 +300,13 @@ return function(f,g)
             if not b[3]then return "isle-beacon-3"end
             if not b[2]then return "isle-beacon-2"end
             if not dead({"ExecutionerMiniboss","Boner_Executioner"})then return "tower-executioner"end
+            if p.towerMidDoorOpen==true or p.towerLit==2 then return "tower-storm"end
             return "tower-gargoyles"
         end
         if wind>=3 then
             if p.aquaBossDoorOpen==true then return "dagoom"end
-            if not has("/TridentKeys/TridentKey_00")or not has("/TridentKeys/TridentKey_01")then return "recover-trident-keys"end
+            if not found("/TridentKeys/TridentKey_00")then return "water-sapphire"end
+            if not found("/TridentKeys/TridentKey_01")then return "water-emerald"end
             if not dead({"Cocker_Boss_00","RoyalCocker","Yepo"})then return "royal-yepo"end
             if not dead({"fishmaner_boss_00","厄达","Erda"})then return "royal-erda"end
             if not dead({"Ribber_Boss_00","RoyalRibber","Wami"})then return "royal-wami"end
@@ -309,10 +340,38 @@ return function(f,g)
         end
         g.main.hint="跟随线条找到插有缺失钥匙的底座，互动取回；空底座和栅门不会作为回收目标。"
     elseif g.main.nodeCount then
-        g.main.hint="先重置 "..g.main.nodeCount.." 灯谜题，再按详细攻略用普通电击射击。"
+        g.main.hint="可手解 "..g.main.nodeCount.." 灯谜题，或在终端支付 15 古币；以网络实际完成为准。"
     end
     if has("/Weapons/SpectralSword/")and not has("/Artifacts/Pigeon_Fossil/")then
         g.goals[2]=copy(byId["garden-69-skulls"]);g.goals[2].kind="结局四准备"
+    end
+    if g.main.id=="tower-gargoyles"then
+        g.main.map="300_LIB";g.main.instances={"Gargler_TabletPose8","Gargler_TabletPose9"}
+        g.main.actorPatterns={"Gargoyle_Switch"};g.main.itemPatterns={}
+    elseif g.main.id=="verdant-blood-angel"and data then
+        local defeated=flag("BloodAngelJosamiDefeated")
+        local anchor=data.aliases.anchors[defeated and "kneeling_blood_angel_templar"or "blood_angel_sisterhood_group"]
+        g.main.map=anchor.map;g.main.instance=anchor.actor;g.main.actorPatterns=anchor.classPatterns
+        g.main.actorCategory=nil;g.main.itemPatterns={};g.main.targetRole="spawner"
+        g.main.actionKind=defeated and "interact"or "fight";g.main.includeCompleted=defeated
+        if defeated then g.main.title="血姐妹战后：饶过跪地者并交谈领红钥匙";g.main.hint="停止攻击跪地圣殿骑士，对准并交谈领取红钥匙。战斗完成不等于已经领奖。"end
+    elseif g.main.id=="herald-reward"and data then
+        local anchor=data.aliases.anchors.herald_corpse_mirror
+        g.main.map=anchor.map;g.main.instance=anchor.actor;g.main.actorPatterns=anchor.classPatterns
+        g.main.actorCategory=nil;g.main.targetRole="spawner";g.main.includeCompleted=true
+    elseif g.main.id=="forge-akunra"then
+        g.main.actorCategory=nil;g.main.actionKind="interact"
+        g.main.map="780_SZ_Depths";g.main.instance="SecretSword_Altar_BP_2"
+        g.main.actorPatterns={"SecretSword_Altar_BP"};g.main.itemPatterns={}
+        if flag("SecretSwordForged")then
+            g.main.instance="SecretSword_ItemPickup_5";g.main.actorPatterns={"SecretSword_ItemPickup"}
+            g.main.hint="锻造已完成；检查祭坛中央的阿昆拉拾取物。消耗掉的旧剑和材料不需要重新收集。"
+        end
+    elseif g.main.id=="sipeha-lens"then
+        g.main.map="780_SZ_Depths";g.main.instance="RuneVisionUnlock3_Pickup_2"
+    end
+    for _,d in ipairs(g.catalogue)do
+        if d.id=="garden-trident-keys"or d.id=="dungeon-rusted-key"or d.id=="dungeon-corroded-key"then d.optional=true end
     end
     g.summary=g.summary.." · 第 "..tostring(g.main.chapter or 1).." 章"
     return g

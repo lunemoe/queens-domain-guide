@@ -16,23 +16,43 @@ function UI.overlap(a,b,padding)
 end
 function UI.fit(text,width,measure)
     if measure(text)<=width then return text end
-    local result=""
-    for _,cp in utf8.codes(text)do
-        local next=result..utf8.char(cp)
-        if measure(next.."…")>width then break end
-        result=next
+    if measure("…")>width then return ""end
+    local chars={};for _,cp in utf8.codes(text)do chars[#chars+1]=utf8.char(cp)end
+    local low,high=0,#chars
+    while low<high do
+        local mid=math.ceil((low+high)/2)
+        if measure(table.concat(chars,"",1,mid).."…")<=width then low=mid else high=mid-1 end
     end
-    return result.."…"
+    return table.concat(chars,"",1,low).."…"
 end
 function UI.wrap(text,width,measure)
-    local lines,current={},""
+    local lines,current,length,widths={},{},0,{}
+    local function flush()
+        local value=table.concat(current)
+        -- Verify actual font kerning once per line. Split only if measured glyph widths underestimated it.
+        while #current>1 and measure(value)>width do
+            local low,high=1,#current-1
+            while low<high do
+                local mid=math.ceil((low+high)/2)
+                if measure(table.concat(current,"",1,mid))<=width then low=mid else high=mid-1 end
+            end
+            lines[#lines+1]=table.concat(current,"",1,low)
+            local rest={};for i=low+1,#current do rest[#rest+1]=current[i]end
+            current=rest;value=table.concat(current)
+        end
+        lines[#lines+1]=value;current={};length=0
+    end
     for _,cp in utf8.codes(text)do
         local ch=utf8.char(cp)
-        if ch=="\n"then lines[#lines+1]=current;current=""
-        elseif current~=""and measure(current..ch)>width then lines[#lines+1]=current;current=ch
-        else current=current..ch end
+        if ch=="\n"then flush()
+        else
+            if not widths[ch]then widths[ch]=measure(ch)end
+            local size=widths[ch]
+            if #current>0 and length+size>width then flush()end
+            current[#current+1]=ch;length=length+size
+        end
     end
-    if current~=""then lines[#lines+1]=current end
+    if #current>0 then flush()end
     return lines
 end
 local C={
@@ -46,6 +66,8 @@ local C={
 function UI.create(cfg)
     local widths,entries={},0
     local layouts,layoutEntries={},0
+    local widthKeys,layoutKeys={},{}
+    local detailCache
     local renderer={}
     function renderer:draw(hud,s)
         if not s.pawn or not s.controller or s.dead or s.intro then return end
@@ -65,7 +87,9 @@ function UI.create(cfg)
             if not width or width<=0 then
                 width=0;for _,cp in utf8.codes(value)do width=width+(cp<128 and 7 or 14)*size*scale end
             end
-            entries=entries+1;if entries>700 then widths={};entries=1 end
+            entries=entries%2048+1
+            if widthKeys[entries]then widths[widthKeys[entries]]=nil end
+            widthKeys[entries]=k
             widths[k]=width;return width
         end
         local function text(value,x,y,color,size,maxWidth)
@@ -77,8 +101,9 @@ function UI.create(cfg)
             local key=tostring(scale)..":"..tostring(size)..":"..tostring(width)..":"..value
             if layouts[key]then return layouts[key]end
             local result=UI.wrap(value,width,function(v)return measure(v,size)end)
-            layoutEntries=layoutEntries+1
-            if layoutEntries>80 then layouts={};layoutEntries=1 end
+            layoutEntries=layoutEntries%512+1
+            if layoutKeys[layoutEntries]then layouts[layoutKeys[layoutEntries]]=nil end
+            layoutKeys[layoutEntries]=key
             layouts[key]=result;return result
         end
         local function box(x,y,ww,hh,color,reserve)
@@ -134,10 +159,12 @@ function UI.create(cfg)
             if math.abs(height)>1 then mode=mode..string.format(" · %s %.1f 米",height>0 and "上方"or "下方",math.abs(height))end
             text(mode,bx+14*scale,by+40*scale,routeColor,1,bw-28*scale)
         else
-            text(s.scanning and "正在更新附近目标…"or "暂未找到目标",bx+14*scale,by+10*scale,C.white,1.3,bw-28*scale)
-            text(s.followGoal and "Ctrl+H 查看路线；目标需所在区域已载入"or "F3 切换类别 · Ctrl+1 跟随主线",bx+14*scale,by+40*scale,C.muted,1,bw-28*scale)
+            local action=s.activeGoal and s.activeGoal.noWorldTarget
+            text(action and "当前步骤：物品栏 / 武器升级"or s.scanning and "正在更新附近目标…"or "目标所在区域尚未载入或互动状态待确认",bx+14*scale,by+10*scale,C.white,1.3,bw-28*scale)
+            text(action and s.activeGoal.hint or s.followGoal and "Ctrl+H 查看具体路线与前置条件"or "F3 切换类别 · Ctrl+1 跟随主线",bx+14*scale,by+40*scale,C.muted,1,bw-28*scale)
         end
-        local detailGoal=s.guidance and s.guidance.main
+        local detailGoal=s.detailTaskIndex and s.guidance and s.guidance.catalogue[s.detailTaskIndex]
+            or s.activeGoal or s.guidance and s.guidance.main
         if s.guidance and s.guidance.catalogue then
             local n=(s.guidePhaseIndex or 0)>0 and s.guidePhaseIndex or s.followGoal==4 and s.phaseFollowIndex or 0
             if n>0 then detailGoal=s.guidance.catalogue[n]or detailGoal end
@@ -151,9 +178,13 @@ function UI.create(cfg)
                 for _,v in ipairs(wrap(value,aw-28*scale,1))do content[#content+1]={text=v,color=color}end
                 content[#content+1]={text="",color=C.muted}
             end
-            append(goal.title,C.white);append("前置条件："..detail.need,C.amber)
-            for i,step in ipairs(detail.steps)do append(i..". "..step,C.white)end
-            append("完成判据："..detail.done,C.green);append("易遗漏处："..detail.tip,C.muted)
+            if detailCache and detailCache.detail==detail and detailCache.width==aw and detailCache.scale==scale then content=detailCache.content
+            else
+                append(goal.title,C.white);append("前置条件："..detail.need,C.amber)
+                for i,step in ipairs(detail.steps)do append(i..". "..step,C.white)end
+                append("完成判据："..detail.done,C.green);append("易遗漏处："..detail.tip,C.muted)
+                detailCache={detail=detail,width=aw,scale=scale,content=content}
+            end
             local count=math.max(1,math.floor((ah-90*scale)/(23*scale)))
             s.guideScroll=math.max(0,math.min(s.guideScroll or 0,#content-count))
             if s.guideLayoutId~=goal.id then s.guideScroll=0;s.guideLayoutId=goal.id end
@@ -269,12 +300,13 @@ function UI.create(cfg)
         if near and not s.menu then
             local ww=math.min(620*scale,w-2*margin);local x=(w-ww)/2;local y=h-145*scale
             box(x,y,ww,72*scale,nil,true);box(x,y,3*scale,72*scale,C.green)
-            local title=info.actionKind=="fight"and "战斗目标 · "..target.label
+            local title=info.actionKind=="mirror"and "回忆任务 · 使用镜子后交谈"
+                or info.actionKind=="fight"and "战斗目标 · "..target.label
                 or info.actionKind=="vision"and(info.maskEquipped and "对准灵视标记互动"or "先装备灵视面具")
                 or info.actionKind=="fire"and(info.completed and "信标已点亮"or info.torchEquipped and "对准石像鬼嘴部"or "先装备苍焰火炬")or info.canInteract==false and "已靠近 · 当前互动条件未满足"or "已到达 · "..target.label
             text(title,x+14*scale,y+9*scale,C.green,1.3,ww-28*scale)
             local hint
-            if info.actionKind=="fight"then hint=info.hint
+            if info.actionKind=="fight"or info.actionKind=="mirror"then hint=info.hint
             elseif info.actionKind=="vision"then hint=info.maskEquipped and("携带对应神镜片，对准标记按 "..(s.interactKey or "E").."；Ctrl+H 查看位置。")or "F1 菜单可装备已持有的面具；携带本阶段所需镜片。"
             elseif info.actionKind=="fire"then
                 hint=info.completed and "已出现火焰，主线将切换到下一步。"or info.torchEquipped and ("按 "..(s.altAttackKey or "鼠标右键").." 发射火球击中嘴部；点亮后会响钟。")or "打开装备菜单装上火炬，再切到手持；Ctrl+H 查看步骤。"

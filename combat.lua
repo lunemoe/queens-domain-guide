@@ -24,6 +24,15 @@ return function(state)
         if type(damage)~="number"or damage<=0 or not playerOwned(applier:get())then return end
         local hp=enemy.HP
         if type(hp)~="number"or hp<=0 then return end
+        local named,name=pcall(function()return enemy:GetFullName():lower()end)
+        if named and(name:find("queen_",1,true)or name:find("soulofsipeha",1,true)or
+            name:find("josamiknight_mace_des",1,true)and state.progress and
+            (state.progress.flags.BloodAngelJosamiDefeated or 0)>0)then
+            -- Queen endings accumulate tagged sword damage inside the original hit path.
+            -- Forced Kill bypasses that meter; a kneeling Templar must remain available to talk.
+            state.oneHitProtected=(state.oneHitProtected or 0)+1
+            return
+        end
         applying=true
         local ok,err=pcall(function()enemy:Kill(false,false)end)
         applying=false

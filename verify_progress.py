@@ -21,7 +21,7 @@ local chef="/KeyItems/Memento_Content/Chef_Memento_Item"
 scene={progress=function()return {}end,
  puzzles=function()return {insertedItems={[knight]=true,[chef]=true}}end,
  kills=function()return {boss=3}end,history=function()return {[knight]=1}end,
- clear=function()scene.clearCalls=(scene.clearCalls or 0)+1 end}
+ clear=function()scene.clearCalls=(scene.clearCalls or 0)+1 end,states=function()return {}end}
 cfg={}
 ''')
 if (root/'progress.lua').exists():
@@ -63,3 +63,10 @@ f.inventory=lua.table_from([
 build(f,lua.table())
 assert phase(f,base(f)).main.id=='record-herald', 'Three record orbs share one item asset and must be counted by quantity'
 print('Shared-asset record orbs use quantities; three collected orbs advance to the herald.')
+f.flags=lua.table_from({'WindGemsAcquired':3})
+f.inventory=lua.table()
+f.puzzles=lua.table_from({'threeKeyVaultNear':True,'threeKeyVaultOpen':False,
+    'insertedItems':lua.table_from({'/TridentKeys/TridentKey_00':True,'/TridentKeys/TridentKey_01':True})})
+build(f,lua.table())
+assert phase(f,base(f)).main.id=='royal-yepo', 'An optional vault or inserted keys blocked mandatory royal guards'
+print('Optional three-key vaults and temporarily inserted keys never block the royal-guard main route.')

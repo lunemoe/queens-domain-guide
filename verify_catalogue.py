@@ -22,3 +22,28 @@ for i in range(1,len(catalogue)+1):
     for pattern in (stage.worldPatterns or lua.table()).values():
         assert pattern in assets['worldPatterns'], f'{stage.id}: unverified world {pattern}'
 print(f'{len(modules)} loader/installer modules and {len(catalogue)} stage asset references match verified metadata.')
+
+data=lua.execute((root/'taskdata.lua').read_text(encoding='utf-8-sig'))
+tasks=lua.execute((root/'tasks.lua').read_text(encoding='utf-8-sig'))(data,lambda *_:None)
+facts.found=lambda _:False;facts.inventory=lua.table();facts.puzzles=lua.table()
+guide.main=lua.table_from({'id':'initial'})
+catalogue=tasks(facts,build(facts,guide,data),lua.table()).catalogue
+references=json.loads((root/'docs/verified-task-actors.json').read_text(encoding='utf-8'))
+ids=set()
+for stage in catalogue.values():
+    assert stage.id not in ids;ids.add(stage.id)
+    assert stage.title and stage.detail.need and stage.detail.done and stage.detail.tip
+    assert len(stage.detail.steps)>=2 and stage.source.startswith('https://')
+    if stage.assetVerified:
+        instances=list(stage.instances.values()) if stage.instances else [stage.instance]
+        for actor in instances:
+            verified=references[f'{stage.map}:{actor}']
+            assert verified['class'].split('.')[-1] in stage.actorPatterns.values()
+    if stage.group=='bestiary':
+        assert stage.id!='bestiary:121', 'Sipeha soul introduces a circular 100% bestiary prerequisite'
+    if stage.noWorldTarget:
+        assert not stage.assetVerified, 'A menu operation was misrepresented as a world actor'
+assert len([s for s in catalogue.values() if s.group=='sipeha_seals'])==8
+assert len([s for s in catalogue.values() if s.group=='memory_tasks'])==8
+assert len([s for s in catalogue.values() if s.group=='other_secret_walls'])==35
+print(f'{len(catalogue)} complete descriptions and {len(references)} exact primary actor references passed.')

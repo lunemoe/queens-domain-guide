@@ -50,3 +50,26 @@ for width in (140,220,320):
 assert ui.clip(-100,50,200,50,1280,720)==(0,50,200,50)
 assert ui.clip(-100,-100,-20,-20,1280,720) is None
 print('Chinese wrapping, clipping and ellipsis checks passed.')
+
+# Count measured glyphs instead of relying on noisy timing: long instructions must scale linearly.
+sample = '沿走廊上楼，打开机关后返回人物处交谈。' * 160
+measured = 0
+def counted(value):
+    global measured
+    measured += len(value)
+    return measure(value)
+lines = ui.wrap(sample, 420, counted)
+assert ''.join(lines.values()) == sample
+assert all(measure(value) <= 420 for value in lines.values())
+assert measured <= len(sample)*5, f'Long guide wrapping repeatedly measured growing prefixes: {measured} glyphs'
+print('Long guide layout has linear text-measurement work.')
+lua.globals().hud.texts=lua.table()
+state.targetInfo=lua.table_from({'actionKind':'mirror','hint':'使用回忆镜，再与鬼魂交谈领取回忆。', 'reachMetres':4,'distance':1.6})
+renderer.draw(renderer,lua.globals().hud,state)
+assert any('交谈' in s for s in lua.globals().hud.texts.values()), 'A mirror task was displayed as an ordinary pickup'
+state.target=None;state.scanning=False
+state.activeGoal=lua.table_from({'noWorldTarget':True,'hint':'装备并升级当前武器。'})
+lua.globals().hud.texts=lua.table()
+renderer.draw(renderer,lua.globals().hud,state)
+assert any('武器升级' in s for s in lua.globals().hud.texts.values()), 'A menu operation was described as an unloaded world target'
+print('Mirror follow-up and menu-only task prompts passed.')

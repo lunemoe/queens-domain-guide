@@ -18,7 +18,7 @@ return function(cfg)
         {"/Game/RuinsLevel/Library/BossDoor/Lib_BossDoor_BP.Lib_BossDoor_BP_C","archives"},
         {"/Game/RuinsLevel/AquaRuins/BossDoor/AquaBossDoor_BP.AquaBossDoor_BP_C","aqua-boss-door"},
     }
-    local extraClasses,history,acquiredActors={},{},{}
+    local extraClasses,history,acquiredActors,observed={},{},{},{}
     local cache,classes,records,objectives,work={},{},{},{},nil
     local scene={metrics={queryMs=0,stepMaxMs=0,objects=0,completed=0}}
     local function valid(o)
@@ -54,12 +54,17 @@ return function(cfg)
         c.category="interact"
         if c.beacon then c.category="secret"
         elseif c.pickup then c.category="loot"
-        elseif n:find("npc")or n:find("shop")then c.category="npc"
+        elseif n:find("npc")or n:find("shop")or cl:GetFullName():lower():find("/npcs/",1,true)then c.category="npc"
         elseif n:find("checkpoint")or n:find("teleporter")or n:find("savepoint")then c.category="save"
         elseif n:find("secret")or n:find("switch")or n:find("lever")or n:find("button")then c.category="secret"
         elseif n:find("door")or n:find("gate")or n:find("exit")then c.category="door"
         elseif n:find("chest")or n:find("relic")or n:find("item")or n:find("pickup")then c.category="loot"end
         return c
+    end
+    local function towerSwitch(a)
+        local name=a:GetFullName()
+        return name:find(".300_LIB:PersistentLevel.Gargler_TabletPose8",1,true)~=nil
+            or name:find(".300_LIB:PersistentLevel.Gargler_TabletPose9",1,true)~=nil
     end
     local fallback={loot="收集物",npc="人物",save="存档 / 传送点",secret="机关 / 秘密",door="门 / 出口",interact="互动点"}
     local function label(a,c)
@@ -132,23 +137,22 @@ return function(cfg)
         if t.role=="memory-receptacle"then
             t.label=t.keyLabel and("回忆祭坛槽 · "..t.keyLabel)or "回忆祭坛槽 · 空"
             t.completed=t.keyPath~=nil
+        elseif t.role=="book-receptacle"then
+            t.label=t.keyLabel and("书槽 · "..t.keyLabel)or "书槽 · 空"
+            t.completed=t.keyPath~=nil
         else t.label=t.keyLabel and("钥匙底座 · "..t.keyLabel)or "三叉戟钥匙底座 · 空"end
     end
     local function terminalInfo(a)
-        local script=property(property(a,"PuzzleController"),"ElecNodeNetworkScript")
+        local controller=property(a,"PuzzleController")
+        local script=property(controller,"ElecNodeNetworkScript")
         local nodes=property(script,"AllNodes")
         if not nodes then return end
-        local total,powered,readable=0,0,0
-        nodes:ForEach(function(value)
-            local ok,kind=pcall(function()return value:type()end)
-            local node=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
-            total=total+1
-            local power=property(node,"Power")
-            if type(power)=="boolean"then readable=readable+1;if power then powered=powered+1 end end
-        end)
+        local total=0
+        nodes:ForEach(function()total=total+1 end)
         if total==0 then return end
-        if readable~=total then return total,nil end
-        return total,a.Activated==false and powered==total
+        local finished=property(controller,"Finished")
+        if type(finished)=="boolean"then return total,finished end
+        return total,nil
     end
     local function describe(a,p,loc,role)
         local id=a:GetAddress();local t=cache[id]
@@ -157,11 +161,17 @@ return function(cfg)
             local c=category(a)
             local actorName=a:GetFullName()
             t={actor=a,id=id,actorName=actorName,category=c.category,pickup=c.pickup,beacon=c.beacon,slates=c.slates,matchText=actorName:lower()}
+            t.worldName=actorName:match("%.([^%.:]+):PersistentLevel%.")
+            t.instanceName=actorName:match(":PersistentLevel%.(.+)$")
+            t.routeId=t.worldName and(t.worldName..":"..t.instanceName)or actorName
             if c.beacon then t.beaconIndex=a.SwitchIndex+1;t.actionKind="fire"end
+            if c.beacon and towerSwitch(a)then t.role="tower-switch";t.beaconIndex=nil end
+            if c.category=="npc"and c.name:lower():find("ghost",1,true)then t.guidanceOnly=true end
             t.label,t.itemPaths=label(a,c)
             t.matchText=t.matchText.." "..t.label:lower().." "..a:GetClass():GetFullName():lower()
             if c.name:lower()=="aqr_keyrecepticle_bp_c"then t.role="key-receptacle";t.category="interact"end
             if c.name:lower()=="mementorecepticle_c"then t.role="memory-receptacle";t.category="interact"end
+            if c.name:lower()=="lib_bookrecepticle_bp_c"then t.role="book-receptacle";t.category="interact"end
             for _,field in ipairs({"NPCData","Data","LocationData","EnemyData"})do
                 local data=property(a,field)
                 if valid(data)then t.matchText=t.matchText.." "..data:GetFullName():lower()end
@@ -179,8 +189,10 @@ return function(cfg)
                 t.completed=a.UseMaxKillCount and a.MaxKillCount>0 and a.CurrentKillCount>=a.MaxKillCount
             elseif role=="rune"then
                 t.actionKind="vision";t.category="secret";t.guidanceOnly=true
-                t.runeGroup=a:GetClass():GetFName():ToString()=="RuneButton_C"and "puwema"or "statue"
-                t.label=t.runeGroup=="puwema"and "普维玛绿色符印"or "神像封印"
+                local className=a:GetClass():GetFName():ToString()
+                t.runeGroup=(className=="RuneButton_C"or className=="Puwema_Rune_BP_C"and t.worldName=="450_MAUS_darkmaze")and "puwema"
+                    or className=="PTSeal_SipehaRune_BP_C"and "sipeha-seal"or "statue"
+                t.label=t.runeGroup=="puwema"and "普维玛绿色符印"or t.runeGroup=="sipeha-seal"and "西佩哈神像封印"or "神镜片隐藏标记"
                 t.completed=property(a,"ToggledOn")==true
             elseif role=="terminal"then
                 t.category="secret";t.actionKind="shock"
@@ -189,8 +201,16 @@ return function(cfg)
             elseif role=="archives"then t.label="禁忌档案馆金门"
             elseif role=="aqua-boss-door"then t.label="海王大门"end
         end
-        if t.role=="key-receptacle"or t.role=="memory-receptacle"then refreshKey(t)end
+        if t.role=="key-receptacle"or t.role=="memory-receptacle"or t.role=="book-receptacle"then refreshKey(t)end
+        if t.category=="loot"and t.matchText:find("chest",1,true)or t.matchText:find("secretwall",1,true)then
+            local opened=property(a,"Opened")
+            if type(opened)=="boolean"then
+                t.completed=opened
+                if opened then observed[t.routeId]={completed=true,loc=t.loc or point(a:K2_GetActorLocation())}end
+            end
+        end
         if t.pickup and a.Acquired then
+            observed[t.routeId]={completed=true,loc=t.loc or point(a:K2_GetActorLocation())}
             if not acquiredActors[t.actorName]then
                 acquiredActors[t.actorName]=true
                 for _,path in ipairs(t.itemPaths or{})do history[path]=(history[path]or 0)+1 end
@@ -202,7 +222,10 @@ return function(cfg)
         local d=distance(q,loc)/100
         if not t.markerLoc or not t.loc or distance(q,t.loc)>1 then t.markerLoc,t.mesh=marker(a,q)end
         t.loc=q;t.distance=d;t.available=true
-        if t.beacon then t.completed=a.Lit;t.label="石像鬼信标 "..t.beaconIndex..(t.completed and " · 已点亮"or " · 未点亮")end
+        if t.beacon then
+            t.completed=a.Lit
+            t.label=(t.role=="tower-switch"and "塔内 III / VII 真机关"or "石像鬼信标 "..t.beaconIndex)..(t.completed and " · 已点亮"or " · 未点亮")
+        end
         cache[id]=t
         return t
     end
@@ -233,7 +256,7 @@ return function(cfg)
             local ok,kind=pcall(function()return value:type()end)
             local a=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
             if valid(a)then
-                beaconActors[#beaconActors+1]=a
+                if not towerSwitch(a)then beaconActors[#beaconActors+1]=a end
                 if not seen[a:GetAddress()]then actors[#actors+1]=a;seen[a:GetAddress()]=true end
             end
         end
@@ -303,8 +326,9 @@ return function(cfg)
     end
     function scene.snapshot()return records,work~=nil end
     function scene.objectives()return objectives end
-    function scene.clear()cache={};classes={};records={};objectives={};work=nil;beaconActors={};aquaDoors={};history={};acquiredActors={}end
+    function scene.clear()cache={};classes={};records={};objectives={};work=nil;beaconActors={};aquaDoors={};history={};acquiredActors={};observed={}end
     function scene.history()return history end
+    function scene.states()return observed end
     function scene.kills()
         local kills={}
         for _,t in ipairs(objectives)do if t.role=="spawner"and valid(t.actor)then
@@ -317,8 +341,10 @@ return function(cfg)
         for _,a in ipairs(beaconActors)do if valid(a)then states[a.SwitchIndex+1]=a.Lit end end
         return states
     end
-    function scene.puzzles()
+    function scene.puzzles(pawn)
         local facts={insertedTridentKeys={},insertedItems={}}
+        local player=valid(pawn)and point(pawn:K2_GetActorLocation())or nil
+        local vaultCount,vaultNear=0,false
         for _,a in ipairs(aquaDoors)do if valid(a)then
             local inserted=0
             for i=1,4 do if a["Key"..i.."In"]then inserted=inserted+1 end end
@@ -326,13 +352,21 @@ return function(cfg)
         end end
         local puwema,statues,puwemaTotal,statueTotal=0,0,0,0
         facts.towers={}
+        local towerLit,towerTotal=0,0
         for _,t in ipairs(objectives)do if valid(t.actor)then
-            if t.role=="key-receptacle"or t.role=="memory-receptacle"then
+            if t.role=="key-receptacle"or t.role=="memory-receptacle"or t.role=="book-receptacle"then
                 refreshKey(t)
                 if t.keyPath then
                     facts.insertedItems[t.keyPath]=true
                     if t.role=="key-receptacle"then facts.insertedTridentKeys[t.keyPath]=true end
                 end
+                if t.worldName=="210_AQ_underground"and(t.instanceName=="AQR_KeyRecepticle_BP13"or t.instanceName=="AQR_KeyRecepticle_BP14"or t.instanceName=="AQR_KeyRecepticle_BP15")then
+                    if t.keyPath then vaultCount=vaultCount+1 end
+                    if player and t.loc and distance(player,t.loc)<=1200 then vaultNear=true end
+                end
+            elseif t.role=="tower-switch"then
+                towerTotal=towerTotal+1;t.completed=property(t.actor,"Lit")==true
+                if t.completed then towerLit=towerLit+1 end
             elseif t.role=="terminal"then
                 local n,solved=terminalInfo(t.actor)
                 if n then facts.towers[n]=solved;t.completed=solved==true end
@@ -341,11 +375,19 @@ return function(cfg)
             elseif t.role=="rune"then
                 local done=property(t.actor,"ToggledOn")==true
                 if t.runeGroup=="puwema"then puwemaTotal=puwemaTotal+1;if done then puwema=puwema+1 end
-                elseif t.actor:GetClass():GetFName():ToString()~="PTSeal_SipehaRune_BP_C"then
+                elseif t.runeGroup=="sipeha-seal"then
                     statueTotal=statueTotal+1;if done then statues=statues+1 end
                 end
             end
+            if t.worldName=="210_AQ_underground"and t.instanceName=="AquaGate_00_BP10"then
+                facts.threeKeyVaultOpen=property(t.actor,"Opened")
+            end
+            if t.worldName=="300_LIB"and t.instanceName=="Lib_MidDoor_BP1"then
+                facts.towerMidDoorOpen=property(t.actor,"Opened")==true or property(t.actor,"Unlocked")==true
+            end
         end end
+        if towerTotal>0 then facts.towerLit=towerLit end
+        facts.threeKeyVaultNear=vaultNear;facts.threeKeyVaultInserted=vaultCount
         if puwemaTotal>=6 then facts.puwemaSigils=puwema end
         if statueTotal>=8 then facts.statueSeals=statues end
         return facts
@@ -355,9 +397,17 @@ return function(cfg)
         local loc=point(p:K2_GetActorLocation())
         t.loc=point(t.actor:K2_GetActorLocation());t.markerLoc,t.mesh=marker(t.actor,t.loc)
         t.distance=distance(loc,t.loc)/100
-        if t.actionKind=="fight"then
+        if goal and goal.actionKind=="mirror"then
+            return {actionKind="mirror",completed=goal.completed,reachMetres=4,distance=t.distance,
+                hint="在人物原位置使用回忆镜，显现鬼魂后对准并交谈领取回忆；仅用镜子不算完成。"}
+        end
+        if t.actionKind=="fight"and not(goal and goal.actionKind=="interact"and goal.includeCompleted)then
             return {actionKind="fight",completed=t.completed,reachMetres=10,distance=t.distance,
                 heightMetres=(t.markerLoc.Z-loc.Z)/100,hint=goal and goal.hint or "进入标记范围触发战斗，按当前阶段说明推进。"}
+        end
+        if t.role=="spawner"and goal and goal.actionKind=="interact"then
+            return {actionKind="interact",reachMetres=6,distance=t.distance,hint=goal.hint,
+                heightMetres=(t.markerLoc.Z-loc.Z)/100}
         end
         if t.beacon then
             t.completed=t.actor.Lit
@@ -377,6 +427,9 @@ return function(cfg)
         if t.role=="memory-receptacle"then
             refreshKey(t)
             hint=t.completed and "该槽已献上回忆；检查其他空槽，锻造结束后领取武器。"or "对准回忆槽按互动键，选择对应回忆献上。"
+        elseif t.role=="book-receptacle"then
+            refreshKey(t)
+            hint=t.keyPath and "此书槽已放入书籍；不需要因为背包里没有该书而重新寻找。"or "按互动键，将详细攻略注明的书放入指定编号槽。"
         elseif t.role=="key-receptacle"then
             refreshKey(t)
             hint=t.keyLabel and("对准底座按互动键，取回"..t.keyLabel.."；先站到门或升降梯需要前往的一侧。")or "底座当前为空；按互动键选择背包中的三叉戟钥匙。"

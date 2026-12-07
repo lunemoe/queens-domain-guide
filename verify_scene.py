@@ -134,3 +134,36 @@ assert scene.request(lua.globals().player)
 while not scene.step():pass
 assert scene.history()['/Game/Items/KeyItems/Memento_Content/Knight_Memento_Item.Knight_Memento_Item']==1
 print('Already-filled hidden memory slots are observed before render eligibility filtering.')
+
+# The two tower interior switches share the exterior beacon class and switch indices.
+lua.execute('''
+testGameplay.GetAllActorsWithInterface=function()end
+testBeacon.GetFullName=function()return "Gargoyle_Switch_C /Game/RuinsLevel/Maps/300_LIB.300_LIB:PersistentLevel.Gargler_TabletPose8"end
+testBeacon.Lit=true
+''')
+scene.clear()
+assert scene.request(lua.globals().player)
+while not scene.step(): pass
+assert scene.progress()[1] is None, 'An interior III/VII switch falsely lit an exterior story beacon'
+interior=scene.objectives()[1]
+assert interior.role=='tower-switch' and interior.actionKind=='fire'
+assert scene.puzzles().towerLit==1
+print('Interior III/VII switches cannot satisfy exterior beacon progress.')
+lua.execute('''
+local oldFind=StaticFindObject
+testRuneClass={IsValid=function()return true end,GetAddress=function()return 62 end,
+ GetFName=function()return {ToString=function()return "Puwema_Rune_BP_C"end}end,
+ GetFullName=function()return "/Game/Puwema_Rune_BP_C"end,props={ToggledOn=true}}
+function StaticFindObject(path)
+ if path:find("/RuneButton.",1,true)then return testRuneClass end
+ return oldFind(path)
+end
+testStation.cl=testRuneClass;testStation.ToggledOn=true;testStation.bHidden=false
+testStation.GetFullName=function()return "Puwema_Rune_BP_C /Game/RuinsLevel/Maps/450_MAUS_darkmaze.450_MAUS_darkmaze:PersistentLevel.Puwema_Rune"end
+testGameplay.GetAllActorsOfClass=function(_,p,cl,out)if cl==testRuneClass then out[1]=testParam(testStation)end end
+''')
+scene=lua.execute((root/'scene.lua').read_text(encoding='utf-8-sig'))(cfg)
+assert scene.request(lua.globals().player)
+while not scene.step():pass
+assert scene.objectives()[1].runeGroup=='puwema', 'The actual six Puwema subclasses were excluded from the early temple sigils'
+print('Actual Puwema sigil subclasses in the dark maze remain on the early main route.')

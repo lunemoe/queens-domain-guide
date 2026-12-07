@@ -103,7 +103,7 @@ return function(cfg)
             S.itemSeen={};S.seenSave=save:GetAddress();scene.clear()
             S.visible={};S.targets={};S.drawTargets={};S.target=nil;S.targetInfo=nil;S.points={};S.scanAt=0
         end
-        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(),kills=scene.kills(),equipped={},energyCapacity=S.energyMax or 0}
+        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(S.pawn),kills=scene.kills(),equipped={},energyCapacity=S.energyMax or 0,objectStates=scene.states()}
         local labels=S.itemLabels or{};S.itemLabels=labels
         save.InventoryContents:ForEach(function(k,v)
             local item=k:get()
@@ -116,6 +116,9 @@ return function(cfg)
             facts.inventory[#facts.inventory+1]={path=path,count=n,label=labels[path]}
         end)
         save.NamedSaveData:ForEach(function(k,v)facts.flags[k:get():ToString()]=v:get()end)
+        if type(facts.flags.SipehaRunesActivated)=="number"then
+            facts.puzzles.statueSeals=math.max(facts.puzzles.statueSeals or 0,facts.flags.SipehaRunesActivated)
+        end
         if save:Reflection():GetProperty("KilledEnemyCounts"):IsValid()then
             save.KilledEnemyCounts:ForEach(function(k,v)
                 local item=k:get();if valid(item)then
@@ -133,23 +136,27 @@ return function(cfg)
         S.progress=facts
         if cfg.guidanceBuilder then
             S.guidance=cfg.guidanceBuilder(facts)
-            if cfg.phaseBuilder then S.guidance=cfg.phaseBuilder(facts,S.guidance)end
+            if cfg.phaseBuilder then S.guidance=cfg.phaseBuilder(facts,S.guidance,cfg.taskData)end
+            if cfg.tasksBuilder then S.guidance=cfg.tasksBuilder(facts,S.guidance,scene.objectives())end
         end
     end
     local function resolveGoal(goal)
-        local pool=(goal.category or goal.scope=="nearby")and S.visible or scene.objectives()
+        if goal.noWorldTarget then return end
+        local pool=(goal.scope=="nearby"or(goal.category and goal.scope~="world"))and S.visible or scene.objectives()
         return cfg.targetMatcher(goal,pool)
     end
     local function trackGoal(index,quiet)
         if not S.guidance then toast("攻略建议正在读取存档")return end
-        local goal=index==4 and S.guidance.catalogue and S.guidance.catalogue[S.phaseFollowIndex]or S.guidance.goals[index]
+        local goal=index==5 and S.guidance.catalogue[S.taskCatalogueIndex]or index==6 and S.guidance.taskRecommendation or index==4 and S.guidance.catalogue and S.guidance.catalogue[S.phaseFollowIndex]or S.guidance.goals[index]
         if not goal then toast("请先选择一个攻略阶段")return end
         if index==1 and not quiet then S.guidePhaseIndex=0;S.phaseFollowIndex=nil;S.guideScroll=0 end
+        if not quiet then S.detailTaskIndex=nil;S.guidePhaseIndex=0;S.guideScroll=0 end
         S.followMain=index==1;S.followGoal=index
+        S.activeGoal=goal
         local next=resolveGoal(goal)
         if next~=S.target or goal.id~=S.followGoalId then S.target=next;S.targetInfo=nil;S.inspectAt=0;S.routeAt=0;S.points={}end
         S.followGoalId=goal.id
-        if not quiet then toast(S.target and ("开始指引："..goal.title) or ("目标尚未载入或已完成："..goal.hint))end
+        if not quiet then toast(goal.noWorldTarget and goal.hint or S.target and ("开始指引："..goal.title) or ("目标所在区域尚未载入或条件待确认："..goal.hint))end
     end
     S.readProgress=readProgress;S.trackGoal=trackGoal;S.resolveGoal=resolveGoal
     local function buildRoute()
@@ -285,6 +292,17 @@ return function(cfg)
         S[field]=not S[field]
     end
     local function onOff(value) return value and "开启" or "关闭" end
+    local function taskGroup()
+        return S.guidance and S.guidance.taskGroups and S.guidance.taskGroups[S.taskGroupIndex or 1]
+    end
+    local function selectTask(delta)
+        local group=taskGroup()
+        if not group or #group.indices==0 then toast("当前分类暂无任务")return end
+        S.taskIndex=((S.taskIndex or 1)-1+(delta or 0))%#group.indices+1
+        S.taskCatalogueIndex=group.indices[S.taskIndex]
+        S.detailTaskIndex=S.taskCatalogueIndex;S.guidePhaseIndex=0
+        S.guideDetails=true;S.guideScroll=0
+    end
     local newRows={
         {"路线指引 [F4]",function()return onOff(S.routeEnabled) end,function()toggle("routeEnabled"); S.routeAt=0 end},
         {"物品 / 互动标记",function()return onOff(S.markers) end,function()toggle("markers")end},
@@ -348,6 +366,23 @@ return function(cfg)
             assert(valid(item),"灵视面具尚未载入")
             S.pawn:AutoEquipItem(item);toast("已装备灵视面具 · 携带对应镜片后对准符印互动")
         end},
+        {"任务分类",function()local group=taskGroup();return group and group.title or "正在读取"end,function(d)
+            if not S.guidance or not S.guidance.taskGroups then toast("任务正在读取")return end
+            S.taskGroupIndex=((S.taskGroupIndex or 1)-1+d)%#S.guidance.taskGroups+1
+            S.taskIndex=1;selectTask(0)
+        end},
+        {"查看本类任务",function()
+            local group=taskGroup();local index=group and group.indices[S.taskIndex or 1]
+            local goal=index and S.guidance.catalogue[index]
+            return goal and string.format("%d/%d · %s%s",S.taskIndex or 1,#group.indices,goal.completed and "✓ "or "",goal.title)or "正在读取"
+        end,function(d)selectTask(d)end},
+        {"跟随本类任务 [Ctrl+J]",nil,function()
+            local group=taskGroup();S.taskCatalogueIndex=group and group.indices[S.taskIndex or 1]
+            trackGoal(5);S.guideDetails=true
+        end},
+        {"跟随推荐任务 [Ctrl+K]",function()return S.guidance and S.guidance.taskRecommendation and S.guidance.taskRecommendation.title or "请在分类中查看任务"end,function()
+            trackGoal(6);S.guideDetails=true
+        end},
     }
     local descriptions={
         [1]="导航路线沿地形显示；方向参考仅指示目标方向。靠近物品后会显示拾取提示。",
@@ -372,12 +407,16 @@ return function(cfg)
         [28]="显示或隐藏攻略建议面板。靠近目标时面板会缩小。",
         [29]="轻量模式显示较少标签，降低更新频率；标准模式适合日常探索。",
         [30]="调整文字和面板大小；布局会随屏幕尺寸更新。",
-        [31]="你的有效命中会击倒敌人；经验和掉落按游戏规则结算。剧情无敌阶段仍需完成条件。",
+        [31]="你的有效命中会击倒普通敌人并正常结算。女王与结局灵魂战保留原生伤害以累计结局武器伤害；战后跪地领奖者保留互动。",
         [32]="显示当前步骤的前置条件、具体操作、完成判据与易遗漏处。Ctrl+PgUp / PgDn 滚动。",
         [33]="自动装备背包中的苍焰火炬并切到手持，然后用副攻击发射火球点亮信标。",
         [34]="左 / 右查看各章主线、支线与结局步骤；选择“当前自动阶段”恢复实时说明。",
         [35]="为当前选中的攻略接上实际目标标记；前置条件仍按详细攻略核对。Ctrl+1 恢复自动主线。",
         [36]="把背包中的灵视面具加入装备；携带本阶段所需镜片后对准符印互动。",
+        [37]="左 / 右选择主线、NPC、收集、机关、回忆或魔典口令分类。",
+        [38]="左 / 右查看本类每项任务；F1关闭后显示具体路线、前置条件与领奖步骤。完成状态只按已读取证据显示。",
+        [39]="跟随当前分类选中的任务。Ctrl+H显示具体步骤，Ctrl+1回到自动主线。",
+        [40]="选择已载入、可交付或可领奖的任务；推荐支线不会阻挡主线。",
     }
     newRows[7].enabled=function()return (S.energyMax or 0)>0 end
     newRows[8].enabled=function()return S.progress and S.progress.has("/UltraGem/")end
@@ -449,6 +488,8 @@ return function(cfg)
     key(Key.T,function()invoke(14)end,{ModifierKey.CONTROL})
     key(Key.B,function()invoke(15)end,{ModifierKey.CONTROL})
     key(Key.H,function()invoke(32)end,{ModifierKey.CONTROL})
+    key(Key.J,function()invoke(39)end,{ModifierKey.CONTROL})
+    key(Key.K,function()invoke(40)end,{ModifierKey.CONTROL})
     key(Key.PAGE_UP,function()S.guideScroll=math.max(0,(S.guideScroll or 0)-4)end,{ModifierKey.CONTROL})
     key(Key.PAGE_DOWN,function()S.guideScroll=(S.guideScroll or 0)+4 end,{ModifierKey.CONTROL})
     -- Blueprint hooks operate after the original function and keep game events intact.
@@ -544,7 +585,7 @@ return function(cfg)
             if S.target and not eligible(S.target)then S.target=nil;S.targetInfo=nil;S.scanAt=0;S.points={}end
             if S.target and t>=(S.inspectAt or 0)then
                 attempt("target inspection",function()
-                    local goal=S.guidance and(S.followGoal==4 and S.guidance.catalogue[S.phaseFollowIndex]or S.guidance.main)
+                    local goal=S.followGoal and S.activeGoal or nil
                     S.targetInfo=scene.inspect(S.pawn,S.target,goal)
                     if S.targetInfo and goal and goal.actionKind=="vision"then
                         S.targetInfo.actionKind="vision"

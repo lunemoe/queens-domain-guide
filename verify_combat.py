@@ -40,6 +40,13 @@ before=state.oneHitKills
 hit(lua.globals().player,5)
 assert state.oneHitKills==before, 'A phase transition was counted as a confirmed death'
 print('One-hit statistics require an observed death, not just a successful Kill call.')
+lua.execute('enemy.GetFullName=function()return "Queen_BP_C /Game/Queen_BP"end;enemy.phaseAdvanced=false')
+hit(lua.globals().player,5)
+assert not enemy.phaseAdvanced, 'Forced Kill bypassed the sword damage meter used to choose an ending'
+lua.execute('enemy.GetFullName=function()return "JosamiKnight_Mace_Des_BP_C /Game/Templar"end;state.progress={flags={BloodAngelJosamiDefeated=1}}')
+hit(lua.globals().player,5)
+assert not enemy.phaseAdvanced, 'The kneeling reward NPC was forcibly killed after the group fight'
+print('Ending damage meters and kneeling reward interactions are protected from forced Kill.')
 source=(root/'core.lua').read_text(encoding='utf-8-sig')
 start=source.index('    RegisterCustomEvent("Set Health Points"')
 end=source.index('    for _,name in ipairs({"Interact"',start)
