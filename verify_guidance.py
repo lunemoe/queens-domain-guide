@@ -1,8 +1,9 @@
 from pathlib import Path
+import json
 from lupa.lua54 import LuaRuntime
 root=Path(__file__).parent
 lua=LuaRuntime(unpack_returned_tuples=True)
-for name in ('main.lua','core.lua','config.lua','guidance.lua','scene.lua','ui.lua','combat.lua','phases.lua','targets.lua'):
+for name in json.loads((root/'tools/modules.json').read_text(encoding='utf-8')):
     lua.execute('assert(load(...))',(root/name).read_text(encoding='utf-8-sig'))
 plan=lua.execute((root/'guidance.lua').read_text(encoding='utf-8-sig'))
 def scenario(items,wind=0,slates=0):

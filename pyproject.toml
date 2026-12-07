@@ -1,0 +1,9 @@
+[project]
+name = "queens-domain-guide"
+version = "0.2.0"
+description = "Queens Domain v1.01.07 guidance and verification tools"
+requires-python = ">=3.12"
+dependencies = ["lupa==2.8"]
+
+[tool.uv]
+package = false

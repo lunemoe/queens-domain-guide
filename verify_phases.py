@@ -68,6 +68,11 @@ assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item','/Artifacts/Pige
 recovery=run(starter+[keys[0]],3).main
 assert recovery.targetRole=='key-receptacle'
 assert list(recovery.keyPatterns.values())==[keys[1]]
+assert run(starter,3,beacons=(True,True,True)).main.id=='recover-trident-keys', 'Lighting beacons cannot prove the sea king was killed'
+assert run(castle,5,flags={'Ending2Complete':1,'SpectralSwordForged':1}).main.id=='okbujo-judgement', 'Forged sword reward must not require recollecting consumed memories'
+assert run(starter+['/Weapons/SpectralSword/'],5,flags={'Ending3Complete':1}).main.id=='ending-3', 'An unconfirmed flag must not certify ending three'
+assert run(starter+['/KeyItems/KingSword_Remnant/','/Weapons/Shotgun/','/Upgrades/EnergyCell/EnergyCell.'],4).main.id=='ancient-ossi', 'The actual wave cannon must advance the ventilation stage'
+assert run(starter,3,kills={'enemydata /Game/Enemies/WhaleKing/WhaleKing_Data':1}).main.id=='isle-beacon-3', 'Recorded boss deaths must advance even when the named flag is unavailable'
 catalogue=run().catalogue
 assert len(catalogue)>=60
 assert {catalogue[i].chapter for i in range(1,len(catalogue)+1)}==set(range(1,14))
@@ -77,4 +82,4 @@ for i in range(1,len(catalogue)+1):
     assert d.id not in ids
     ids.add(d.id)
     assert d.title and d.detail.need and len(d.detail.steps)>=2 and d.detail.done and d.source.startswith('https://')
-print(f'38 stage transitions, 2 recovery constraints and {len(catalogue)} complete stage descriptions passed.')
+print(f'Stage transitions, recovery constraints and {len(catalogue)} complete stage descriptions passed.')

@@ -58,6 +58,9 @@ function station:IsA()return false end
 function station:GetAddress()return 110 end
 function station:GetFullName()return "/Game/AQR_KeyRecepticle_BP_C"end
 testStation=station;testGameplay=gs;testParam=param
+testMemoryClass=class(61,{ContainedKey=true,KeyMesh=true},"MementoRecepticle_C")
+testMemory=item("骑士回忆")
+function testMemory:GetFullName()return "/Game/Items/KeyItems/Memento_Content/Knight_Memento_Item.Knight_Memento_Item"end
 function StaticFindObject(path)
  if path:find("AquaDoor_00")then return {IsValid=function()return false end}end
  if path:match("_C$")and not path:find("InteractibleInterface")and not path:find("Gargoyle_Switch")then return {IsValid=function()return false end}end
@@ -120,3 +123,9 @@ records,_=scene.snapshot()
 assert scene.metrics.lastError is None
 assert any(records[i].role=='key-receptacle' for i in range(1,len(records)+1))
 print('Valid non-component KeyMesh values cannot abort objective discovery.')
+lua.execute('testStation.cl=testMemoryClass;testStation.ContainedKey=testMemory;testStation.bHidden=true')
+scene.clear()
+assert scene.request(lua.globals().player)
+while not scene.step():pass
+assert scene.history()['/Game/Items/KeyItems/Memento_Content/Knight_Memento_Item.Knight_Memento_Item']==1
+print('Already-filled hidden memory slots are observed before render eligibility filtering.')

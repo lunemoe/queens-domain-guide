@@ -1,0 +1,4 @@
+[
+  "main.lua", "config.lua", "core.lua", "guidance.lua", "scene.lua",
+  "ui.lua", "combat.lua", "phases.lua", "targets.lua", "progress.lua"
+]

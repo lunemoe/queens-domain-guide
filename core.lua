@@ -99,8 +99,11 @@ return function(cfg)
     local function readProgress()
         local save=activeSave(S.pawn)
         assert(valid(save),"存档尚未载入")
-        if S.seenSave~=save:GetAddress()then S.itemSeen={};S.seenSave=save:GetAddress()end
-        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(),kills=scene.kills(),equipped={}}
+        if S.seenSave~=save:GetAddress()then
+            S.itemSeen={};S.seenSave=save:GetAddress();scene.clear()
+            S.visible={};S.targets={};S.drawTargets={};S.target=nil;S.targetInfo=nil;S.points={};S.scanAt=0
+        end
+        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(),kills=scene.kills(),equipped={},energyCapacity=S.energyMax or 0}
         local labels=S.itemLabels or{};S.itemLabels=labels
         save.InventoryContents:ForEach(function(k,v)
             local item=k:get()
@@ -115,37 +118,17 @@ return function(cfg)
         save.NamedSaveData:ForEach(function(k,v)facts.flags[k:get():ToString()]=v:get()end)
         if save:Reflection():GetProperty("KilledEnemyCounts"):IsValid()then
             save.KilledEnemyCounts:ForEach(function(k,v)
-                local item=k:get();if valid(item)then facts.kills[item:GetFullName():lower()]=v:get()end
+                local item=k:get();if valid(item)then
+                    local path=item:GetFullName():lower()
+                    facts.kills[path]=math.max(facts.kills[path]or 0,v:get())
+                end
             end)
         end
         save.Equipment:ForEach(function(k)facts.equipped[k:get():GetFullName()]=true end)
         local history={};for path,n in pairs(scene.history())do history[path]=n end
         for path,n in pairs(S.itemSeen)do history[path]=math.max(history[path]or 0,n)end
-        facts.found=function(fragment)
-            for path,n in pairs(history)do if n>0 and path:find(fragment,1,true)then return true end end
-            for path in pairs(facts.puzzles.insertedTridentKeys or{})do if path:find(fragment,1,true)then return true end end
-            return false
-        end
-        facts.foundCount=function(fragment)
-            local n=0;for path,count in pairs(history)do if path:find(fragment,1,true)then n=n+count end end;return n
-        end
-        facts.hasNamed=function(label)
-            for _,item in ipairs(facts.inventory)do if item.count>0 and item.label==label then return true end end
-            return false
-        end
-        facts.hasEquipped=function(fragment)
-            for path in pairs(facts.equipped)do if path:find(fragment,1,true)then return true end end;return false
-        end
         facts.world=S.pawn:GetFullName()
-        facts.has=function(fragment)
-            for _,item in ipairs(facts.inventory)do if item.count>0 and item.path:find(fragment,1,true)then return true end end
-            return false
-        end
-        facts.count=function(fragment)
-            local count=0
-            for _,item in ipairs(facts.inventory)do if item.path:find(fragment,1,true)then count=count+item.count end end
-            return count
-        end
+        cfg.progressBuilder(facts,history)
         if valid(save.SavedArea)then facts.area=save.SavedArea.AreaName:ToString().." · "..save.SavedArea.Name:ToString()end
         S.progress=facts
         if cfg.guidanceBuilder then
@@ -426,6 +409,7 @@ return function(cfg)
     S.rows=rows
     local function invoke(index,delta,confirmed)
         if not updatePawn() then toast("请先进入游戏") return end
+        if S.pawn.IsDead then toast("角色已死亡，请先继续游戏")return end
         local ok,err=pcall(function()rows[index][3](delta or 1,confirmed)end)
         if not ok then toast("操作未完成："..tostring(err):match("[^\n]+")) end
     end
@@ -439,7 +423,7 @@ return function(cfg)
         local callback=function()local f=_G.QueensGuideBindings[id];if f then f()end end
         if modifiers then RegisterKeyBind(k,modifiers,callback) else RegisterKeyBind(k,callback) end
     end
-    key(Key.F1,function()lockMenu(not S.menu)end)
+    key(Key.F1,function()if updatePawn()and not S.pawn.IsDead and not S.pawn.InIntroCutscene then lockMenu(not S.menu)end end)
     key(Key.F2,function()invoke(4,1)end)
     key(Key.F2,function()invoke(4,-1)end,{ModifierKey.SHIFT})
     -- Replace the old callbacks too when this file is hot-reloaded.
@@ -482,7 +466,7 @@ return function(cfg)
         end
     end)
     RegisterCustomEvent("Set Health Points",function(ctx)
-        if S.god and valid(S.pawn) and ctx:get()==S.pawn and not S.healthGuard then
+        if S.god and valid(S.pawn) and not S.pawn.IsDead and ctx:get()==S.pawn and not S.healthGuard then
             local p=S.pawn
             local full=maxHP(p)
             if p.Health<full then
@@ -548,6 +532,7 @@ return function(cfg)
             end
             local t=now()
             S.playerLoc=copy(S.pawn:K2_GetActorLocation());S.dead=S.pawn.IsDead;S.intro=S.pawn.InIntroCutscene
+            if (S.dead or S.intro)and S.menu then lockMenu(false)end
             cheatsTick()
             if t>=(S.progressAt or 0)then
                 attempt("progress",readProgress);S.energyMax=maxEnergy(S.pawn)

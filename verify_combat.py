@@ -34,3 +34,24 @@ assert enemy.bDead and enemy.rewards==1 and state.oneHitKills==1
 hit(lua.globals().player,5)
 assert enemy.rewards==1
 print('One-hit toggle, ownership, zero-damage, death flow and repeat-hit guards passed.')
+enemy.bDead=False;enemy.HP=50
+lua.execute('enemy.Kill=function(self)self.phaseAdvanced=true end')
+before=state.oneHitKills
+hit(lua.globals().player,5)
+assert state.oneHitKills==before, 'A phase transition was counted as a confirmed death'
+print('One-hit statistics require an observed death, not just a successful Kill call.')
+source=(root/'core.lua').read_text(encoding='utf-8-sig')
+start=source.index('    RegisterCustomEvent("Set Health Points"')
+end=source.index('    for _,name in ipairs({"Interact"',start)
+lua.execute('''
+restores=0
+S={god=true,pawn={Health=0,IsDead=true,IsValid=function()return true end}}
+S.pawn["Set Health Points"]=function(self,hp)restores=restores+1;self.Health=hp end
+function valid(o)return o and o:IsValid()end
+function maxHP()return 100 end
+function attempt(_,fn)return pcall(fn)end
+function RegisterCustomEvent(_,fn)healthHandler=fn end
+''')
+lua.execute(source[start:end])
+lua.execute('healthHandler(param(S.pawn));assert(restores==0);S.pawn.IsDead=false;healthHandler(param(S.pawn));assert(restores==1)')
+print('God-mode health hooks preserve the game death/continue flow.')

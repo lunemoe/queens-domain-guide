@@ -128,7 +128,27 @@ return function(cfg)
         local key=property(t.actor,"ContainedKey")
         t.keyPath=valid(key)and key:GetFullName()or nil
         t.keyLabel=t.keyPath and(text(key,"Name")or "三叉戟钥匙")or nil
-        t.label=t.keyLabel and("钥匙底座 · "..t.keyLabel)or "三叉戟钥匙底座 · 空"
+        if t.keyPath then history[t.keyPath]=math.max(history[t.keyPath]or 0,1)end
+        if t.role=="memory-receptacle"then
+            t.label=t.keyLabel and("回忆祭坛槽 · "..t.keyLabel)or "回忆祭坛槽 · 空"
+            t.completed=t.keyPath~=nil
+        else t.label=t.keyLabel and("钥匙底座 · "..t.keyLabel)or "三叉戟钥匙底座 · 空"end
+    end
+    local function terminalInfo(a)
+        local script=property(property(a,"PuzzleController"),"ElecNodeNetworkScript")
+        local nodes=property(script,"AllNodes")
+        if not nodes then return end
+        local total,powered,readable=0,0,0
+        nodes:ForEach(function(value)
+            local ok,kind=pcall(function()return value:type()end)
+            local node=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
+            total=total+1
+            local power=property(node,"Power")
+            if type(power)=="boolean"then readable=readable+1;if power then powered=powered+1 end end
+        end)
+        if total==0 then return end
+        if readable~=total then return total,nil end
+        return total,a.Activated==false and powered==total
     end
     local function describe(a,p,loc,role)
         local id=a:GetAddress();local t=cache[id]
@@ -140,6 +160,7 @@ return function(cfg)
             t.label,t.itemPaths=label(a,c)
             t.matchText=t.matchText.." "..t.label:lower().." "..a:GetClass():GetFullName():lower()
             if c.name:lower()=="aqr_keyrecepticle_bp_c"then t.role="key-receptacle";t.category="interact"end
+            if c.name:lower()=="mementorecepticle_c"then t.role="memory-receptacle";t.category="interact"end
             for _,field in ipairs({"NPCData","Data","LocationData","EnemyData"})do
                 local data=property(a,field)
                 if valid(data)then t.matchText=t.matchText.." "..data:GetFullName():lower()end
@@ -162,17 +183,12 @@ return function(cfg)
                 t.completed=property(a,"ToggledOn")==true
             elseif role=="terminal"then
                 t.category="secret";t.actionKind="shock"
-                local controller=property(a,"PuzzleController")
-                local script=property(controller,"ElecNodeNetworkScript")
-                local nodes=property(script,"AllNodes")
-                if nodes then
-                    local n=0;nodes:ForEach(function()n=n+1 end)
-                    if n>0 then t.nodeCount=n;t.label="电力终端 · "..n.." 灯";t.completed=a.Activated==false end
-                end
+                local n,solved=terminalInfo(a)
+                if n then t.nodeCount=n;t.label="电力终端 · "..n.." 灯";t.completed=solved==true end
             elseif role=="archives"then t.label="禁忌档案馆金门"
             elseif role=="aqua-boss-door"then t.label="海王大门"end
         end
-        if t.role=="key-receptacle"then refreshKey(t)end
+        if t.role=="key-receptacle"or t.role=="memory-receptacle"then refreshKey(t)end
         if t.pickup and a.Acquired then
             if not acquiredActors[id]then
                 acquiredActors[id]=true
@@ -301,7 +317,7 @@ return function(cfg)
         return states
     end
     function scene.puzzles()
-        local facts={insertedTridentKeys={}}
+        local facts={insertedTridentKeys={},insertedItems={}}
         for _,a in ipairs(aquaDoors)do if valid(a)then
             local inserted=0
             for i=1,4 do if a["Key"..i.."In"]then inserted=inserted+1 end end
@@ -310,10 +326,15 @@ return function(cfg)
         local puwema,statues,puwemaTotal,statueTotal=0,0,0,0
         facts.towers={}
         for _,t in ipairs(objectives)do if valid(t.actor)then
-            if t.role=="key-receptacle"then
+            if t.role=="key-receptacle"or t.role=="memory-receptacle"then
                 refreshKey(t)
-                if t.keyPath then facts.insertedTridentKeys[t.keyPath]=true end
-            elseif t.role=="terminal"and t.nodeCount then facts.towers[t.nodeCount]=t.actor.Activated==false
+                if t.keyPath then
+                    facts.insertedItems[t.keyPath]=true
+                    if t.role=="key-receptacle"then facts.insertedTridentKeys[t.keyPath]=true end
+                end
+            elseif t.role=="terminal"then
+                local n,solved=terminalInfo(t.actor)
+                if n then facts.towers[n]=solved;t.completed=solved==true end
             elseif t.role=="archives"then facts.archivesDoorOpen=t.actor.Unlocked
             elseif t.role=="aqua-boss-door"then facts.aquaBossDoorOpen=t.actor.DoorOpen
             elseif t.role=="rune"then
@@ -352,7 +373,10 @@ return function(cfg)
         local reach=p.InteractionDistance
         if override.EnableInteractDistanceOverride and range.InteractDistanceOverride then reach=range.InteractDistanceOverride end
         local hint
-        if t.role=="key-receptacle"then
+        if t.role=="memory-receptacle"then
+            refreshKey(t)
+            hint=t.completed and "该槽已献上回忆；检查其他空槽，锻造结束后领取武器。"or "对准回忆槽按互动键，选择对应回忆献上。"
+        elseif t.role=="key-receptacle"then
             refreshKey(t)
             hint=t.keyLabel and("对准底座按互动键，取回"..t.keyLabel.."；先站到门或升降梯需要前往的一侧。")or "底座当前为空；按互动键选择背包中的三叉戟钥匙。"
         elseif t.slates then

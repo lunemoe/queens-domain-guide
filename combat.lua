@@ -27,7 +27,8 @@ return function(state)
         applying=true
         local ok,err=pcall(function()enemy:Kill(false,false)end)
         applying=false
-        if ok then state.oneHitKills=(state.oneHitKills or 0)+1
+        if ok and enemy.bDead then state.oneHitKills=(state.oneHitKills or 0)+1
+        elseif ok then state.oneHitPhaseCalls=(state.oneHitPhaseCalls or 0)+1
         else state.combatError=tostring(err)end
     end
 end

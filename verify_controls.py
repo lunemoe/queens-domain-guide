@@ -39,3 +39,14 @@ assert g.S.guidePhaseIndex==8 and g.S.guideScroll==4
 track(1,False)
 assert g.S.guidePhaseIndex==0 and g.S.phaseFollowIndex is None and g.S.guideScroll==0
 print('Ctrl+1 restores current-stage details; background refresh preserves catalogue browsing.')
+start=source.index('    local function invoke(index,delta,confirmed)')
+end=source.index('    S.invoke=invoke;',start)
+lua.execute('S.pawn={IsDead=true};rows={{nil,nil,function()executions=executions+1 end}};function updatePawn()return true end')
+invoke=lua.execute(source[start:end]+'\nreturn invoke')
+before=g.executions
+invoke(1,1,True)
+assert g.executions==before, 'Cheat actions executed on a dead pawn'
+g.S.pawn.IsDead=False
+invoke(1,1,True)
+assert g.executions==before+1
+print('Death blocks gameplay actions; continuing restores normal controls.')

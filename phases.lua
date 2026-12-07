@@ -66,7 +66,7 @@ add(3,"tower-executioner","知识之塔前厅：骷髅刽子手","三处外部�
 add(3,"tower-gargoyles","塔内阳台：只点亮 III 与 VII","已走通前厅、书库和陷阱地板路线。",
     {"从前厅楼梯上行；陷阱地板可下去拿匕首并开升降梯捷径。","到编号阳台，手持苍焰火炬，只点亮 III（3）与 VII（7）。","开门后继续到楼梯间和羽翼祭坛。"},"编号门打开。",{"GarglerDecoy","Lib_Gargoyle","Gargler_Posed","UltraGem"},"fire","其它编号会召唤书虫；编号谜题与塔外三个信标分别核对。")
 add(3,"tower-storm","楼梯间与羽翼祭坛：取得风暴神石","III / VII 机关路线已走通。",
-    {"转动楼梯，经楼梯间水晶和升降梯到羽翼祭坛。","与知识守护者 Wourha 交谈，沿回来的走廊继续到远处楼梯。","击败拦路曼提柯，取风暴神石；圣剑满能量后可用必杀。"},"背包有风暴神石。",{"/KeyItems/UltraGem/","/UltraGem/"})
+    {"转动楼梯，经楼梯间水晶和升降梯到羽翼祭坛。","与知识守护者 Wourha 交谈，沿回来的走廊继续到远处楼梯。","击败拦路曼提柯，取风暴神石；圣剑满能量后可用必杀。"},"背包有风暴神石。",{"/Upgrades/UltraGem/"})
 add(3,"archives-key","旋转上层楼梯：找布达恩","已取得风暴神石。",
     {"从风暴神石附近锁门处向下跨到开关平台，转动上层大楼梯。","乘升降梯上行，在肉墙和书槽房外寻找骑士布达恩。","交谈取得禁忌档案馆钥匙，返回风暴神石附近金门。"},"钥匙已取得或档案馆门已解锁。",{"布达恩","Budaen","/ArchivesKey/"},"dialogue")
 add(3,"necronomicon","禁忌档案馆：挑战死灵之书","档案馆钥匙；进金门后先存档。",
@@ -89,8 +89,8 @@ add(4,"mausoleum-demons","六灯棺厅：Poenir 与 Duenir","六个绿色符印�
     {"在六灯棺厅补给，从远处雕像右侧开口进入红色场地。","应对 Poenir 与 Duenir 两名恶魔，等冲刺结束后蓄力反击并侧移。","战后继续到斜面建筑旁的父亲位置。"},"两名恶魔已击败。",{"Hellbat_Spawner","Hellbull","HellBull","Poenir","Duenir"},"fight")
 add(4,"gius-remains","父亲处：交谈并保留乌诺克残骸","陵墓恶魔双首领已击败。",
     {"与斜面建筑旁的国王 Gius Abraon 交谈。","拾取他身旁乌诺克的残骸并保留，后续用于锻造真圣剑。","从旁边金属通道与通风竖井进入远古世界。"},"背包有乌诺克的残骸。",{"/KeyItems/KingSword_Remnant/","KingGius","GiusAbraon"},"dialogue")
-add(5,"ancient-entry","通风竖井：风能爆破枪与能量电池","从父亲旁通道进入远古世界。",
-    {"沿通风竖井到第一间金属房，开宝箱取风能爆破枪与能量电池。","沿南侧瀑布拉红柄，跃到放下的栅格，再进入蓝光风道。","清理机械敌人，在远眺点水晶存档。"},"已进入远古世界并取得起始装备。",{"/Weapons/WindBlaster/","EnergyCell","Ventilation"})
+add(5,"ancient-entry","通风竖井：波动炮与能量电池","从父亲旁通道进入远古世界。",
+    {"沿通风竖井到第一间金属房，开宝箱取波动炮与能量电池。","取得能量电池后使用或装备对应升级，确认已解锁能量槽。","沿南侧瀑布拉红柄，跃到放下的栅格，再进入蓝光风道。","清理机械敌人，在远眺点水晶存档。"},"波动炮已取得，能量电池已找到或能量槽已解锁。",{"/Weapons/Shotgun/","/Upgrades/EnergyCell/EnergyCell."})
 add(5,"ancient-ossi","奥西实验室：领取橙赭破印器","远眺点与沿海岛链路线。",
     {"沿岛链到圆形中继房，拉入口杆，在双骷髅控制台选右通道。","到亮顶圆屋实验室存档，与奥西交谈领橙赭破印器。","后续数据模块可交给奥西换升级。"},"背包有橙赭破印器。",{"Ossi","奥西","OfficeDoor_Key_Data"},"dialogue")
 add(5,"shock-rifle","地堡：取得电击步枪","橙赭破印器；走通奥西实验室外洞穴与破栈道。",
@@ -201,18 +201,17 @@ return function(f,g)
         local judgement=has("/Weapons/SpectralSword/")or(f.hasNamed and(f.hasNamed("奥怖绝的审判")or f.hasNamed("Okbujo's Judgement")))
         if judgement then
             if has("/Artifacts/Pigeon_Fossil/")then return "ending-4"end
-            if flag("Ending3Complete")then return "garden-69-skulls"end
             return "ending-3"
         end
         if flag("Ending2Complete")then
-            local memories=f.foundCount and f.foundCount("/Memento_Content/")or f.count("/Memento_Content/")
-            return memories>=8 and "okbujo-judgement"or "eight-mementos"
+            local memories=f.foundDistinctCount and f.foundDistinctCount("/Memento_Content/")or f.foundCount and f.foundCount("/Memento_Content/")or f.count("/Memento_Content/")
+            return (memories>=8 or flag("SpectralSwordForged"))and "okbujo-judgement"or "eight-mementos"
         end
         if has("/Weapons/FlyingSwordTrue/")and(flag("Ending1Complete")or flag("EndingSeen"))then return "ending-2"end
         if flag("Ending1Complete")or flag("EndingWakeOnBeach")or flag("EndingSeen")then
             if not found("/RuneVisionAccessory/RuneVisionUnlock2.")then return "wodaso-lens"end
             if not found("/KeyItems/JosamiKey_Red/")then
-                local orbs=f.foundCount and f.foundCount("/KeyItems/Ros_Orb/")or f.count("/KeyItems/Ros_Orb/")
+                local orbs=f.foundDistinctCount and f.foundDistinctCount("/KeyItems/Ros_Orb/")or f.foundCount and f.foundCount("/KeyItems/Ros_Orb/")or f.count("/KeyItems/Ros_Orb/")
                 if orbs<3 and not p.recordOrbDoorOpen and not dead({"Herald","Okbujo"})then return "record-orbs"end
                 if not dead({"Herald","Okbujo"})then return "record-herald"end
                 return "verdant-blood-angel"
@@ -250,7 +249,7 @@ return function(f,g)
             return "castle-cups"
         end
         if found("/KeyItems/KingSword_Remnant/")then
-            if not found("/Weapons/WindBlaster/")then return "ancient-entry"end
+            if not found("/Weapons/Shotgun/")or(not found("/Upgrades/EnergyCell/EnergyCell.")and(f.energyCapacity or 0)<=0)then return "ancient-entry"end
             return "ancient-ossi"
         end
         if found("/AcidVial/")then
@@ -268,7 +267,7 @@ return function(f,g)
             if p.archivesDoorOpen~=true then return "archives-door"end
             return "necronomicon"
         end
-        if flag("WhaleKingIsDead")or(b[1]and b[2]and b[3])then
+        if flag("WhaleKingIsDead")or dead({"/Enemies/WhaleKing/"})then
             if not b[3]then return "isle-beacon-3"end
             if not b[2]then return "isle-beacon-2"end
             if not dead({"ExecutionerMiniboss","Boner_Executioner"})then return "tower-executioner"end
@@ -287,7 +286,7 @@ return function(f,g)
             if wind<2 then return "second-wind"end
             if not found("/Weapons/Torch/")then return "azure-torch"end
             if not b[1]then return "isle-beacon-1"end
-            local count=math.min(4,f.count("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0))
+            local count=math.min(4,(f.distinctCount or f.count)("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0))
             if count<4 and not p.aquaDoorOpen then return "water-slates"end
             if p.aquaDoorOpen~=true then return "open-water-door"end
             if not found("/TridentKeys/TridentKey_00")then return "water-sapphire"end
@@ -302,7 +301,7 @@ return function(f,g)
     for i,d in ipairs(stages)do g.catalogue[i]=copy(d)end
     g.main.source=source
     if g.main.id=="water-slates"then
-        g.main.hint="背包加门上已找到 "..math.min(4,f.count("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0)).." / 4 块；Ctrl+H 查看四块位置。"
+        g.main.hint="背包加门上已找到 "..math.min(4,(f.distinctCount or f.count)("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0)).." / 4 块；Ctrl+H 查看四块位置。"
     elseif g.main.id=="recover-trident-keys"then
         g.main.keyPatterns={}
         for _,path in ipairs({"/TridentKeys/TridentKey_00","/TridentKeys/TridentKey_01"})do
@@ -311,6 +310,9 @@ return function(f,g)
         g.main.hint="跟随线条找到插有缺失钥匙的底座，互动取回；空底座和栅门不会作为回收目标。"
     elseif g.main.nodeCount then
         g.main.hint="先重置 "..g.main.nodeCount.." 灯谜题，再按详细攻略用普通电击射击。"
+    end
+    if has("/Weapons/SpectralSword/")and not has("/Artifacts/Pigeon_Fossil/")then
+        g.goals[2]=copy(byId["garden-69-skulls"]);g.goals[2].kind="结局四准备"
     end
     g.summary=g.summary.." · 第 "..tostring(g.main.chapter or 1).." 章"
     return g
