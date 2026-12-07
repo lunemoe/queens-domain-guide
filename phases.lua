@@ -211,7 +211,7 @@ return function(f,g)
         if flag("Ending1Complete")or flag("EndingWakeOnBeach")or flag("EndingSeen")then
             if not found("/RuneVisionAccessory/RuneVisionUnlock2.")then return "wodaso-lens"end
             if not found("/KeyItems/JosamiKey_Red/")then
-                local orbs=f.foundDistinctCount and f.foundDistinctCount("/KeyItems/Ros_Orb/")or f.foundCount and f.foundCount("/KeyItems/Ros_Orb/")or f.count("/KeyItems/Ros_Orb/")
+                local orbs=f.foundCount and f.foundCount("/KeyItems/Ros_Orb/")or f.count("/KeyItems/Ros_Orb/")
                 if orbs<3 and not p.recordOrbDoorOpen and not dead({"Herald","Okbujo"})then return "record-orbs"end
                 if not dead({"Herald","Okbujo"})then return "record-herald"end
                 return "verdant-blood-angel"

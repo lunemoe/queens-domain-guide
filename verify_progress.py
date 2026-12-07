@@ -56,3 +56,10 @@ base=lua.execute((root/'guidance.lua').read_text(encoding='utf-8-sig'))
 phase=lua.execute((root/'phases.lua').read_text(encoding='utf-8-sig'))
 assert phase(f,base(f)).main.id=='water-slates', 'Four copies of one slate bypassed the four distinct-key requirement'
 print('The production planner requires four different slates, not four copies.')
+f.flags=lua.table_from({'WindGemsAcquired':5,'Ending1Complete':1})
+f.inventory=lua.table_from([
+    lua.table_from({'path':'/RuneVisionAccessory/RuneVisionUnlock2.','count':1}),
+    lua.table_from({'path':'/KeyItems/Ros_Orb/Ros_Orb_Item.Ros_Orb_Item','count':3})])
+build(f,lua.table())
+assert phase(f,base(f)).main.id=='record-herald', 'Three record orbs share one item asset and must be counted by quantity'
+print('Shared-asset record orbs use quantities; three collected orbs advance to the herald.')
