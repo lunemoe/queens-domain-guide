@@ -155,7 +155,8 @@ return function(cfg)
         if t and not valid(t.actor)then t=nil end
         if not t then
             local c=category(a)
-            t={actor=a,id=id,category=c.category,pickup=c.pickup,beacon=c.beacon,slates=c.slates,matchText=a:GetFullName():lower()}
+            local actorName=a:GetFullName()
+            t={actor=a,id=id,actorName=actorName,category=c.category,pickup=c.pickup,beacon=c.beacon,slates=c.slates,matchText=actorName:lower()}
             if c.beacon then t.beaconIndex=a.SwitchIndex+1;t.actionKind="fire"end
             t.label,t.itemPaths=label(a,c)
             t.matchText=t.matchText.." "..t.label:lower().." "..a:GetClass():GetFullName():lower()
@@ -190,8 +191,8 @@ return function(cfg)
         end
         if t.role=="key-receptacle"or t.role=="memory-receptacle"then refreshKey(t)end
         if t.pickup and a.Acquired then
-            if not acquiredActors[id]then
-                acquiredActors[id]=true
+            if not acquiredActors[t.actorName]then
+                acquiredActors[t.actorName]=true
                 for _,path in ipairs(t.itemPaths or{})do history[path]=(history[path]or 0)+1 end
             end
         end

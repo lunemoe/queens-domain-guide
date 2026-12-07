@@ -101,6 +101,11 @@ while not scene.step():pass
 records,pending=scene.snapshot()
 assert len(records)==2
 print('Scene batches, actual-model anchors, stable item names and pickup invalidation passed.')
+lua.execute('testActor.GetAddress=function()return 200 end')
+assert scene.request(lua.globals().player)
+while not scene.step():pass
+assert scene.history().belt==1, 'Recreating the same placed pickup inflated acquired-item quantities'
+print('Placed-pickup history is stable across UObject address changes.')
 lua.execute('testGameplay.GetAllActorsWithInterface=function(_,p,i,out)out[1]=testParam(testStation)end')
 scene.clear()
 assert scene.request(lua.globals().player)
