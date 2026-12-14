@@ -41,3 +41,31 @@
 | 一击Kill跳过女王结局武器计量/杀死跪地领奖者 | 女王结局战保留原生伤害，跪地对话者受保护；普通敌人一击不变 |
 
 游戏内任务浏览共764条，含18项NPC任务、八份回忆、八封印、35处额外通道、特殊敌人和口令。571个独立地图实体标识与原始资产核对，未知状态继续保留未知。12个模拟检查通过不等于764条逐项实机完成。
+
+## 2026-12-08 架构重构、任务修复与 PAK 深化审计
+
+| 问题 | 修复与可重复检查 |
+| --- | --- |
+| `npc_umbada_energy` 用 `energyCapacity > 0` 误判商店电池已购 | `core.lua` 安全读取 `FS_SaveSlot.ShopPurchases`，`tasks.lua` 改为核对 `ShopPurchases["upgrade_energycap_half"] >= 1`；回归检查覆盖未购与已购分支 |
+| `phases.lua` / `guidance.lua` 残留 `GarglerDecoy` 且 9 处后期路线文本未对齐研究文档 | 清理全部 `GarglerDecoy` 及 `tower-gargoyles` 噪声，合入 9 处后期路线修订，并新增 `verify_phases.py`/`verify_targets.py` 回归检查 |
+| `core.lua` 菜单硬编码 40 行数字索引且无偏好持久化 | 拆分为 `menu.lua`（四分区 + 语义 ID 分发 + 批量发放二次确认）与 `settings.lua`（UI/导航/任务筛选白名单持久化至 `user-settings.ini`，作弊开关保持会话级） |
+| 764 条任务缺少筛选、同组最近未完成与未载入中文区名 | `tasks.lua` 增加 31 张地图 `MAP_AREAS`、`filterTaskIndices` 与 `nearestUnfinishedIndex`；`ui.lua` 未载入提示明确显示中文区名 |
+| 多个 NPC/终局计数与机制仅靠文本猜测 | 只读审计 `FS_ChallengeData`（63 项）、`Shop.uasset`（74 项）、`Queen_Data`/`Queen_Nude_Data`、`Sipeha_Base`、`CurseFountain_BP`，将已证实的原生字段接入 `tasks.lua` 与文档；未实测的 `Ending3Complete` 仍不自动跳过 `ending-3` |
+| 仓库根目录堆积临时探测脚本与旧截图 | 归档 19 个未跟踪临时文件至本地 `debug/archive-2026-12-07/` |
+| 实机 1,080 目标下 `tasks.lua` 未载入路由回落 O(N×M) 导致 1.86s 卡顿 | 引入 O(1) `recordMap`、`recordsByMap`、`enemyType` 去重 `liveSpawners`、元表轻量继承与 `scene.lua` 零闭包 `unwrap`/`valid`/`property`；实机 `frameP95` 从 `1,860 ms` 降至 `13–15 ms`，离线守卫 `1,769 ms → 7.0–9.6 ms` |
+| 实机按 `Tab` 切分区会同时触发游戏原生 `Status=Tab` 物品栏遮挡菜单，且菜单顶部略碰左上血条框 | 核对 `InputSettings` 后改为无冲突的 `[` / `]`（`OEM_FOUR` / `OEM_SIX`）切分区，菜单 `y` 下移至 `225*scale`；4 个分区、筛选、二次确认与 `Ctrl+H`/`Ctrl+1` 全部实机截图复核通过 |
+| 动态 `bestiary` 目标已载入时 `areaLabel` 为 `nil` | `tasks.lua` 在已载入且无静态 `map` 时回落使用 `areaName(live.worldName)` 显示中文区域名 |
+
+## 2026-12-08 多源攻略交叉核对与游玩体验完善
+
+通过 TavilyPlus 交叉检索并提取 12 篇独立攻略与社区实测（详见 [cross-checked-guide.md](cross-checked-guide.md)），再对照本地 v1.01.07 PAK 导出表与 `items.tsv` 逐项核实。本次未启动游戏、未修改存档；**实现已交付并通过全部 12 项本地模拟与资产校验，新增功能的实机验证留待下次进游戏核对**。
+
+| 体验与内容短板 | 完善方案与可重复校验 |
+| --- | --- |
+| 罪业秘录四神古籍与奖励《贪婪的达吉》缺失可追踪任务，且 `760_Dekanima` 中文区名误标为城堡竞技场 | 核对 5 个原始 PAK 实体（含 `760_Dekanima:OtherWorldSpear_Pickup_2`），新增「四神古籍」分类并支持持书自动切槽位与「先打使者再取笼中达吉」防困惑提示；修正 `760_Dekanima` 为「罪业秘录（笼室与高台）」 |
+| 9 把 Lv.10 进化武器、2 把 Lv.5 断裂武器、古怪石块升级与第 1 章潘多拉之刃缺少统一进度追踪 | 新增「武器进化与神器」13 项分类（12 个 PAK 实体核对），`tasks.lua` 实现未拾取→已持底胚练级→已完成进化三段实时判定 |
+| 城堡双领主（Obetda & Ubhaer）床上抢攻穿模卡死、潘多拉之刃隐墙、魂油避坑、星蜥掉崖拾袋等社区高频痛点未写入主线/详情提醒 | 合入多源交叉核实的高危防卡死与四轨成长提示至 `task-content.json`、`phases.lua` 与 `攻略与使用说明.md` |
+| 探索频繁切拳套上勾跳 / 电击步枪、翻分类不知本区剩几项、长攻略不知总行数且防坑提示不醒目 | F1 新增一键装备拳套与电击步枪；任务分类实时显示本区待做数；新增 `Alt+N` 跨分类一键跟踪本区最近未完成任务；`Alt+H` 详情面板补齐当前状态行、琥珀色防坑高亮与精确滚动行数 |
+| `[ / ]` 切分区易看错为 `/` 且输入法/键位不顺手；原 `Ctrl+...` 组合键与游戏原生 `LeftControl = WindDash` 及 `J = Journal` 冲突 | 对照游戏 `DefaultInput.ini` 重构全部热键：菜单切分区改为 **`Z / X`** 随时切页 + **`↑` 移至顶部分区栏后 `← / →` 切页**（兼容 `[` / `]`）；全部全局组合键迁移至游戏未占用的 **`Alt+...`**，并清理热重载旧 `Ctrl` 回调；详情面板展开后直接支持 `PgUp / PgDn` 滚动；`verify_controls.py` 新增禁止 `ModifierKey.CONTROL` 回归守卫 |
+| 跨区推进时主线未标注目标中文区域与前往路线，且缺少去全图任意传送点（羽翼祭坛/存档水晶）的原生流式传送功能 | 给全部主线阶段补齐 `areaMap` 与 `travelHint`；新增 `warp.lua` 收录 PAK 核对的全部 42 处官方传送点（10 座羽翼祭坛 + 32 处存档水晶），调用 `FS_PlayerChar` 原生流式切图接口（`TeleportToTeleporterData` / `WingCrystalToLocation` / `DoTeleporterWingStone(false)` / `TryTeleportingBackToLastSave(false)`）并接入 F1 辅助区与 `Alt+M`；更新 `tools/modules.json` 至 15 模块 |
+

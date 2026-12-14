@@ -46,7 +46,8 @@ return function(f)
             if beacons[3]~=true then
                 main=beacon(3,"清理水域首领，点亮出口第三信标","取得蓝宝石与祖母绿三叉戟钥匙，击败三名皇家守卫和海王。出 Erma 洞穴左转上石阶，到出口信标，用火炬副攻击击中嘴部。")
             else
-                main=goal("water-to-tower","返回知识之塔，解开 III / VII 机关","三处外部信标已点亮。用羽翼祭坛回尼亚希德岛，沿路线进塔；阳台上只点亮编号 III（3）和 VII（7），其他编号会召唤书虫。",{"Lib_GargoyleBase","GarglerDecoy","Library_Gargoyle","TorchPuzzle","UltraGem"})
+                main=goal("water-to-tower","返回知识之塔，解开 III / VII 机关","三处外部信标已点亮。用羽翼祭坛回尼亚希德岛，沿路线进塔；阳台上只点亮编号 III（3）和 VII（7），其他编号会召唤书虫。",{"Gargler_TabletPose8","Gargler_TabletPose9"})
+                main.map="300_LIB";main.instances={"Gargler_TabletPose8","Gargler_TabletPose9"}
             end
         end
     elseif not has("/ArchivesKey/") and not has("/AcidVial/") then

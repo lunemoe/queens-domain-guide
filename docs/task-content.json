@@ -17,7 +17,11 @@
     "https://queensdomain.wikitactics.com/orbewa-eggs",
     "https://queensdomain.wikitactics.com/secret-doors",
     "https://queensdomain.wikitactics.com/silver-skulls",
-    "https://queensdomain.wikitactics.com/treasure"
+    "https://queensdomain.wikitactics.com/treasure",
+    "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+    "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+    "https://outputlag.com/guides/queens-domain-key-items-upgrades",
+    "https://thequeensdomain.wiki/star-lizard"
   ],
   "groups": {
     "orbewa_eggs": "海民之卵",
@@ -35,7 +39,9 @@
     "memory_tasks": "八份回忆",
     "sipeha_seals": "八座主线封印",
     "bestiary": "特殊敌人研究",
-    "grimoire_codes": "魔典口令"
+    "grimoire_codes": "魔典口令",
+    "four_god_books": "四神古籍",
+    "weapon_evolutions": "武器进化与神器"
   },
   "main": [
     {
@@ -54,7 +60,7 @@
         "门开后进入稀有藏品库，神像取 Crushing Lance，右侧推车取 Wodaso's Embrace，保留给罪之记录四神书谜题。"
       ],
       "done": "六本书按正确编号摆放，稀有藏品库实际打开。",
-      "tip": "借书打开其他门后可取回；缺书时先检查自己使用过的书槽。"
+      "tip": "借书打开其他门后可取回；缺书时先检查自己使用过的书槽。珍稀文物库推车上还有《沃达索的拥抱》，用于罪业秘录四神古籍谜题；两处书架谜题均完成后解锁 Late Fee 成就。"
     },
     {
       "id": "mausoleum-wind-4",
@@ -324,7 +330,7 @@
         "确认双领主组战结束，再回餐厅吧台寻找新宝箱。"
       ],
       "done": "Obetda 与 Ubhaer 两名城堡领主都已击败。",
-      "tip": "两敌共处一场地；单杀一人后继续清另一人。"
+      "tip": "【防卡死提醒】进房前先在水晶存档！进入后务必等 Obetda 与 Ubhaer 完全下床进入场地再攻击，切勿在床上抢攻，否则 Ubhaer 可能穿模掉入虚空导致房间卡死。Obetda 弱斩抗打、Ubhaer 弱打抗穿。"
     },
     {
       "id": "castle-swords",
@@ -454,7 +460,7 @@
         "从前室圆梯下到四层再到三层，找到两只低橙火盆的出口，沿根系前往苍翠空洞。"
       ],
       "done": "奥布乔使者完整战斗结束，战后对话已领取回忆镜。",
-      "tip": "五段梯之间有隐藏宝箱支路；主线继续向高黄窗和顶峰前室，战后必须交谈领镜。"
+      "tip": "五段梯之间有隐藏宝箱支路；主线继续向高黄窗和顶峰前室，战后必须交谈领回忆镜。此外，罪业秘录四神古籍笼中的武器《贪婪的达吉》也须先击败奥布乔使者才会出现。"
     },
     {
       "id": "verdant-blood-angel",
@@ -956,7 +962,7 @@
         "三层两只低橙火盆通道沿根进入苍翠空洞。"
       ],
       "done": "已从战后使者对话领取回忆镜。",
-      "tip": "镜子以后要在NPC原位置使用，唤灵后还需交谈收回忆。",
+      "tip": "镜子以后要在 NPC 原位置使用，唤灵后还需交谈收回忆。击败使者后，若已放齐罪业秘录四神古籍，可顺路回图书馆中央笼子领取《贪婪的达吉》。",
       "patterns": [
         "ROSDragon_Spawner",
         "Dragon_Ros_BP",
@@ -1272,7 +1278,7 @@
           "奖励：升级后主武器、Perfected Weaponry"
         ],
         "done": "终端实际购买累计63；各模块费用见data_modules",
-        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。"
+        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。 9 把 Lv.10 进化武器与 2 把 Lv.5 断裂武器转化后，乌姆巴达商店会补货干净复刻版（计入武器收集）。魔典口令武器不计入 63 次升级；加吉魔法锅可在满级前升级。"
       }
     },
     {
@@ -1290,7 +1296,7 @@
           "奖励：25%《龙族史》、50%Epha Dagger、75%撕裂利爪、100%奢华沙漏、沃尔哈的遗物、A Lifetime’s Work"
         ],
         "done": "实际汇报100%并领取奖励和遗物；百分比公式及注册规则未知",
-        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。"
+        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。 星蜥掉落的战利品袋（Filthy/Rancid/Moldy/Waxy/Slimy/Fine/Cursed）关系到 93 宝物与图鉴；若袋子掉下悬崖，离开重返星蜥出生点常可拾回；远古世界深渊星蜥注意别让它逃下悬崖。"
       }
     },
     {
@@ -1359,7 +1365,7 @@
           "奖励：各档商店库存、A Fine Collection"
         ],
         "done": "五鸭全部实际交付",
-        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。"
+        "tip": "交付、领奖、离开回访、战斗和回忆拾取分别核对，不能只看背包数量。 交 4 只鸭子后商店上架魂油（15 古币，约升 3 级当前手持武器），优先用于会进化的 9 把武器，切勿误喂给三叉戟以免提前升到 Lv.5 断裂。"
       }
     },
     {
@@ -16772,6 +16778,517 @@
         ],
         "done": "游戏确认有效口令并实际发放对应奖励。",
         "tip": "此为资料核对的口令；本轮未逐个实机兑换。"
+      }
+    },
+    {
+      "id": "collect:four_god_books:750_SZ_MAUS2:BookKey_00_Puwema_BP_2",
+      "group": "four_god_books",
+      "title": "四神古籍 01 · 《碧绿女神》（普维玛槽）",
+      "map": "750_SZ_MAUS2",
+      "instance": "BookKey_00_Puwema_BP_2",
+      "patterns": [
+        "BookKey_00_Puwema_BP_C",
+        "/Game/Items/KeyItems/BookKeys/Puwema/BookKey_00_Puwema_Item.BookKey_00_Puwema_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "bookItem": "/Game/Items/KeyItems/BookKeys/Puwema/BookKey_00_Puwema_Item.BookKey_00_Puwema_Item",
+      "bookSlot": {
+        "map": "760_SZ_AUT",
+        "instance": "LIB_BookRecepticle_BP4",
+        "patterns": [
+          "LIB_BookRecepticle_BP_C"
+        ]
+      },
+      "source": "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+      "detail": {
+        "need": "可进入戴姆波陵墓加吉大阶梯隐藏通道（750_SZ_MAUS2）。",
+        "steps": [
+          "从戴姆波陵墓加吉路线大阶梯第一处火炬旁开启隐藏门。",
+          "清理冥河藤壶与秘术乔萨米看守，拾取《碧绿女神》。",
+          "带往罪业秘录图书馆中央笼室，放入普维玛徽记对应的书槽（从左数第 1 槽）。"
+        ],
+        "done": "《碧绿女神》已放入罪业秘录对应神像书槽。",
+        "tip": "同一条隐路下方悬挂建筑还藏有锈蚀巨斧（Lv.10 进化为奥怖绝的白银花园）。"
+      }
+    },
+    {
+      "id": "collect:four_god_books:210_AQ_underground:BookKey_00_Jigeki_BP",
+      "group": "four_god_books",
+      "title": "四神古籍 02 · 《腐朽之神》（吉格基槽）",
+      "map": "210_AQ_underground",
+      "instance": "BookKey_00_Jigeki_BP",
+      "patterns": [
+        "BookKey_00_Jigeki_BP_C",
+        "/Game/Items/KeyItems/BookKeys/Jigeki/BookKey_00_Jigeki_Item.BookKey_00_Jigeki_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "bookItem": "/Game/Items/KeyItems/BookKeys/Jigeki/BookKey_00_Jigeki_Item.BookKey_00_Jigeki_Item",
+      "bookSlot": {
+        "map": "760_SZ_AUT",
+        "instance": "LIB_BookRecepticle_BP3",
+        "patterns": [
+          "LIB_BookRecepticle_BP_C"
+        ]
+      },
+      "source": "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+      "detail": {
+        "need": "可探索奥布穆尔地下圣池与囚廊（210_AQ_underground）。",
+        "steps": [
+          "在奥布穆尔地下区域从破洞落下后走最左侧通道。",
+          "清理骷髅与蜡烛爬行者，在雕像旁的石块上拾取《腐朽之神》。",
+          "带往罪业秘录图书馆中央笼室，放入吉格基徽记对应的书槽（从左数第 2 槽）。"
+        ],
+        "done": "《腐朽之神》已放入罪业秘录对应神像书槽。",
+        "tip": "若曾把此书临时借去开知识塔单槽门，记得取回后再放进秘录书槽。"
+      }
+    },
+    {
+      "id": "collect:four_god_books:300_LIB:BookKey_00_Wodaso_BP",
+      "group": "four_god_books",
+      "title": "四神古籍 03 · 《沃达索的拥抱》（沃达索槽）",
+      "map": "300_LIB",
+      "instance": "BookKey_00_Wodaso_BP",
+      "patterns": [
+        "BookKey_00_Wodaso_BP_C",
+        "/Game/Items/KeyItems/BookKeys/Wodaso/BookKey_00_Wodaso_Item.BookKey_00_Wodaso_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "bookItem": "/Game/Items/KeyItems/BookKeys/Wodaso/BookKey_00_Wodaso_Item.BookKey_00_Wodaso_Item",
+      "bookSlot": {
+        "map": "760_SZ_AUT",
+        "instance": "LIB_BookRecepticle_BP2",
+        "patterns": [
+          "LIB_BookRecepticle_BP_C"
+        ]
+      },
+      "source": "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+      "detail": {
+        "need": "先完成知识之塔六本古籍谜题，打开珍稀文物库。",
+        "steps": [
+          "在布达恩附近图书馆按 I–VI 正确顺序放入六本古籍打开珍稀文物库。",
+          "进入珍稀文物库，在石像右侧的推车上拾取《沃达索的拥抱》。",
+          "带往罪业秘录图书馆中央笼室，放入沃达索徽记对应的书槽（从左数第 3 槽）。"
+        ],
+        "done": "《沃达索的拥抱》已放入罪业秘录对应神像书槽。",
+        "tip": "必须先解开知识塔六书谜题才能拿到本书；石像处还可顺手拾取粉碎长枪。"
+      }
+    },
+    {
+      "id": "collect:four_god_books:720_SZ_LIB:BookKey_00_Sipeha_BP",
+      "group": "four_god_books",
+      "title": "四神古籍 04 · 《虚空君王》（西佩哈槽）",
+      "map": "720_SZ_LIB",
+      "instance": "BookKey_00_Sipeha_BP",
+      "patterns": [
+        "BookKey_00_Sipeha_BP_C",
+        "/Game/Items/KeyItems/BookKeys/Sipeha/BookKey_00_Sipeha_Item.BookKey_00_Sipeha_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "bookItem": "/Game/Items/KeyItems/BookKeys/Sipeha/BookKey_00_Sipeha_Item.BookKey_00_Sipeha_Item",
+      "bookSlot": {
+        "map": "760_SZ_AUT",
+        "instance": "LIB_BookRecepticle_BP_2",
+        "patterns": [
+          "LIB_BookRecepticle_BP_C"
+        ]
+      },
+      "source": "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+      "detail": {
+        "need": "可抵达猩红洞窟与知识塔下界隐域（720_SZ_LIB）。",
+        "steps": [
+          "从猩红洞窟面向红色裂谷，风冲进入双火焰洞窟并走上层通道。",
+          "越过红谷到达小铁栏窗旁的平台，在散落纸张间拾取《虚空君王》。",
+          "带往罪业秘录图书馆中央笼室，放入西佩哈徽记对应的书槽（从左数第 4 槽）。"
+        ],
+        "done": "《虚空君王》已放入罪业秘录对应神像书槽。",
+        "tip": "四本神书依次为左到右：碧绿女神 → 腐朽之神 → 沃达索的拥抱 → 虚空君王。"
+      }
+    },
+    {
+      "id": "collect:four_god_books:760_Dekanima:OtherWorldSpear_Pickup_2",
+      "group": "four_god_books",
+      "title": "四神古籍奖励 · 贪婪的达吉（须先击败使者）",
+      "map": "760_Dekanima",
+      "instance": "OtherWorldSpear_Pickup_2",
+      "patterns": [
+        "OtherWorldSpear_Pickup_C",
+        "/Game/Items/Weapons/OtherWorldSpear/OtherWorldSpear_Item.OtherWorldSpear_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "collectItem": "/Game/Items/Weapons/OtherWorldSpear/OtherWorldSpear_Item.OtherWorldSpear_Item",
+      "source": "https://outputlag.com/guides/queens-domain-book-puzzle-solutions",
+      "detail": {
+        "need": "四本神书已按徽记放入罪业秘录书槽，且已击败奥布乔使者。",
+        "steps": [
+          "在罪业秘录图书馆中央按徽记放入四本神书，观察中央铁笼降下，并与知识塔六书一同解锁 Late Fee 成就。",
+          "若笼内为空并非 Bug：先登顶击败奥布乔使者并领取回忆镜。",
+          "回到罪业秘录图书馆中央已打开的笼子中，拾取武器《贪婪的达吉》。"
+        ],
+        "done": "背包已获得《贪婪的达吉》。",
+        "tip": "【常见误会】放完四本书但未打奥布乔使者时笼子会是空的，打完使者回来拾取即可。"
+      }
+    },
+    {
+      "id": "evo:pandora_blade",
+      "group": "weapon_evolutions",
+      "title": "神器 01 · 潘多拉之刃（Lv.100 上限 / 早期跳高神技）",
+      "map": "110_GR_dungeon",
+      "instance": "PandoraBlade_Pickup_2",
+      "patterns": [
+        "PandoraBlade_Pickup_C",
+        "/Game/Items/Weapons/PandoraBlade/PandoraBlade_Item.PandoraBlade_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "collectItem": "/Game/Items/Weapons/PandoraBlade/PandoraBlade_Item.PandoraBlade_Item",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "取得匕首腰带，用投掷匕首打开尼亚希德地下墓室入口。",
+        "steps": [
+          "下到墓室柱厅，找到放置恩杜神殿大门钥匙的石台。",
+          "面向钥匙石台向右转，交互破损石座与灌木上方暗色尖拱隐藏墙。",
+          "拾取潘多拉之刃；它不进化但上限 Lv.100，副攻击突刺可在空中延伸跳跃距离。"
+        ],
+        "done": "背包已获得潘多拉之刃。",
+        "tip": "v1.01.07 中该隐藏墙已计入 89 面隐秘墙成就，开局几分钟就能顺手拿走。"
+      }
+    },
+    {
+      "id": "evo:rusted_short_sword",
+      "group": "weapon_evolutions",
+      "title": "进化 01 · 锈蚀短剑 → 西佩哈的扭曲之心（Lv.10）",
+      "patterns": [
+        "RustySwordKnight"
+      ],
+      "actionKind": "dialogue",
+      "noWorldTarget": true,
+      "baseItem": "/Game/Items/Weapons/RustedSword/RustySword_Item.RustySword_Item",
+      "evolvedItem": "/Game/Items/Weapons/RustedSwordEvolved/RustedSwordEvolved_Item.RustedSwordEvolved_Item",
+      "evolveStatusText": "已持有锈蚀短剑 · 命中敌人练至 Lv.10 进化为西佩哈的扭曲之心",
+      "evolveHint": "已持有锈蚀短剑，持续命中成群敌人升至 Lv.10 即可进化（可用魂油加速）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "开局与骑士营地篝火旁骑士交谈领取锈蚀短剑。",
+        "steps": [
+          "装备锈蚀短剑并实际命中敌人累积武器经验（建议在奥布穆尔浅水鱼群或塔内书虫刷级，或喝魂油）。",
+          "升至 Lv.10 时进化为《西佩哈的扭曲之心》（纯物理伤害，无敌人抗性，蓄力重劈附带虚弱）。",
+          "进化后乌姆巴达商店上架复刻版《古代短剑》（计入武器收集）。"
+        ],
+        "done": "已取得进化武器《西佩哈的扭曲之心》。",
+        "tip": "武器经验只看命中不看击杀，横扫多目标极快；经验停涨请检查是否误装了 Preservation Asanawa。"
+      }
+    },
+    {
+      "id": "evo:rusted_spear",
+      "group": "weapon_evolutions",
+      "title": "进化 02 · 锈蚀长矛 → 吉格基的蛇矛（Lv.10）",
+      "map": "100_GR",
+      "instance": "BasicSpear_Pickup_2",
+      "patterns": [
+        "BasicSpear_Pickup_C",
+        "/Game/Items/Weapons/BasicSpear/BasicSpear_Item.BasicSpear_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/BasicSpear/BasicSpear_Item.BasicSpear_Item",
+      "evolvedItem": "/Game/Items/Weapons/BasicSpearEvolved/BasicSpearEvolved_Item.BasicSpearEvolved_Item",
+      "evolveStatusText": "已持有锈蚀长矛 · 命中敌人练至 Lv.10 进化为吉格基的蛇矛",
+      "evolveHint": "已持有锈蚀长矛，练至 Lv.10 进化为吉格基的蛇矛（穿刺+毒+短晕）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "可探索尼亚希德岛地表低拱废墟宝箱。",
+        "steps": [
+          "在尼亚希德岛穿过低矮拱门打开宝箱拾取锈蚀长矛（前期极佳的穿刺武器）。",
+          "用它命中敌人升至 Lv.10 进化为《吉格基的蛇矛》（蛇咬副攻击附带中毒与短暂眩晕）。",
+          "进化后乌姆巴达商店补货《普通长矛》。"
+        ],
+        "done": "已取得进化武器《吉格基的蛇矛》。",
+        "tip": "开局建议在三个武器栏常备斩/穿/打三种属性，锈蚀长矛是对付弱穿刺敌人的前期主力。"
+      }
+    },
+    {
+      "id": "evo:wooden_club",
+      "group": "weapon_evolutions",
+      "title": "进化 03 · 木棒 → 普维玛的祝福宝珠（Lv.10 强力回血）",
+      "map": "110_GR_dungeon",
+      "instance": "WoodClub_Pickup_4",
+      "patterns": [
+        "WoodClub_Pickup_C",
+        "/Game/Items/Weapons/WoodClub/WoodClub_Item.WoodClub_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/WoodClub/WoodClub_Item.WoodClub_Item",
+      "evolvedItem": "/Game/Items/Weapons/WoodClubEvolved/WoodClubEvolved_Item.WoodClubEvolved_Item",
+      "evolveStatusText": "已持有木棒 · 命中敌人练至 Lv.10 进化为普维玛的祝福宝珠",
+      "evolveHint": "已持有木棒，练至 Lv.10 进化为普维玛的祝福宝珠（副攻击范围持续回血）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "已打开尼亚希德地下墓室入口。",
+        "steps": [
+          "在地下墓室柱厅右侧房间宝箱拾取木棒（打击属性，克制骷髅与神殿守护者）。",
+          "升至 Lv.10 进化为《普维玛的祝福宝珠》（打击面板大幅提高，副攻击变为强力持续回血法术）。",
+          "进化后乌姆巴达商店补货《硬木棒》。"
+        ],
+        "done": "已取得进化武器《普维玛的祝福宝珠》。",
+        "tip": "千万别卖掉木棒！进化后的持续回血能极大缓解中后期长途探图与首领战的补给压力。"
+      }
+    },
+    {
+      "id": "evo:rusted_longhammer",
+      "group": "weapon_evolutions",
+      "title": "进化 04 · 锈蚀长柄锤 → 西佩哈的虚空重锤（Lv.10）",
+      "map": "100_GR",
+      "instance": "Rusted_LongHammer_Pickup_2",
+      "patterns": [
+        "Rusted_LongHammer_Pickup_C",
+        "/Game/Items/Weapons/RustedLongHammer/Rusted_LongHammer_Item.Rusted_LongHammer_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/RustedLongHammer/Rusted_LongHammer_Item.Rusted_LongHammer_Item",
+      "evolvedItem": "/Game/Items/Weapons/SipehaLongHammer/Sipeha_LongHammer_Item.Sipeha_LongHammer_Item",
+      "evolveStatusText": "已持有锈蚀长柄锤 · 命中敌人练至 Lv.10 进化为西佩哈的虚空重锤",
+      "evolveHint": "已持有锈蚀长柄锤，练至 Lv.10 进化为西佩哈的虚空重锤（三充能追踪虚空球）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "可抵达尼亚希德墓园，推荐打击武器对付墓室守卫。",
+        "steps": [
+          "从尼亚希德墓室后方破墙跳入拉动拉杆，再绕回正面走下阶梯击败 Grave Guardian。",
+          "在守卫后方拾取锈蚀长柄锤。",
+          "升至 Lv.10 进化为《西佩哈的虚空重锤》（3 层自动回复充能，发射追踪爆炸虚空球）；商店补货《白银长柄锤》。"
+        ],
+        "done": "已取得进化武器《西佩哈的虚空重锤》。",
+        "tip": "追踪虚空球可连续引爆多次，清远程与高台敌人非常省心。"
+      }
+    },
+    {
+      "id": "evo:rusted_greatsword",
+      "group": "weapon_evolutions",
+      "title": "进化 05 · 锈蚀巨剑 → 沃达索的圣雷（Lv.10 · T0 神器）",
+      "map": "320_LIB_basement",
+      "instance": "RustedGreatSword_Pickup_2",
+      "patterns": [
+        "RustedGreatSword_Pickup_C",
+        "/Game/Items/Weapons/RustedGreatSword/RustedGreatSword_Item.RustedGreatSword_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/RustedGreatSword/RustedGreatSword_Item.RustedGreatSword_Item",
+      "evolvedItem": "/Game/Items/Weapons/WodasoGreatSword/WodasoGreatSword_Item.WodasoGreatSword_Item",
+      "evolveStatusText": "已持有锈蚀巨剑 · 命中敌人练至 Lv.10 进化为沃达索的圣雷",
+      "evolveHint": "已持有锈蚀巨剑，练至 Lv.10 进化为公认 T0 神器《沃达索的圣雷》。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "在奥布穆尔沉船右洞宝库读 Note III 后，花 24 古币向乌姆巴达买血红钥匙石（Blood Key Stone）。",
+        "steps": [
+          "前往知识之塔地下陷阱层（320_LIB_basement），穿过蜡烛爬行者到发光蘑菇旁的红门。",
+          "用血红钥匙石打开红门，拾取锈蚀巨剑。",
+          "升至 Lv.10 进化为《沃达索的圣雷》（双充能大范围雷电波，后期最强武器之一）；商店补货《鳞纹巨剑》。"
+        ],
+        "done": "已取得进化武器《沃达索的圣雷》。",
+        "tip": "血红钥匙石还能开翠绿洼地暗房左侧宝库拿丝绒钥匙石，是三枚宝库钥匙石链的起点。"
+      }
+    },
+    {
+      "id": "evo:rusted_leaf_blade",
+      "group": "weapon_evolutions",
+      "title": "进化 06 · 锈蚀叶刃刀 → 普维玛的风舞者（Lv.10）",
+      "map": "420_MAUS_mid",
+      "instance": "Rusted_LeafBlade_Pickup_2",
+      "patterns": [
+        "Rusted_LeafBlade_Pickup_C",
+        "/Game/Items/Weapons/RustedLeafBlade/Rusted_LeafBlade_Item.Rusted_LeafBlade_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/RustedLeafBlade/Rusted_LeafBlade_Item.Rusted_LeafBlade_Item",
+      "evolvedItem": "/Game/Items/Weapons/PuwemaLeafBlade/PuwemaRapier_Item.PuwemaRapier_Item",
+      "evolveStatusText": "已持有锈蚀叶刃刀 · 命中敌人练至 Lv.10 进化为普维玛的风舞者",
+      "evolveHint": "已持有锈蚀叶刃刀，练至 Lv.10 进化为普维玛的风舞者。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "丝绒钥匙石开腐烂洞穴宝库取得翡翠钥匙石（Jade Key Stone）。",
+        "steps": [
+          "在戴姆波陵墓（420_MAUS_mid）爬上加吉厨房上方的螺旋阶梯至蓝焰处。",
+          "用翡翠钥匙石开启外墙绿门，拾取锈蚀叶刃刀。",
+          "升至 Lv.10 进化为《普维玛的风舞者》；商店补货《镀金叶刃刀》。"
+        ],
+        "done": "已取得进化武器《普维玛的风舞者》。",
+        "tip": "宝库钥匙石顺序：读 Note III 买血红石 → 翠绿暗房换丝绒石 → 腐烂洞穴换翡翠石。"
+      }
+    },
+    {
+      "id": "evo:rusted_great_morning_star",
+      "group": "weapon_evolutions",
+      "title": "进化 07 · 锈蚀巨型晨星锤 → 吉格基的腐朽（Lv.10）",
+      "map": "700_SZ_GR",
+      "instance": "Rusted_Great_MorningStar_Pickup_2",
+      "patterns": [
+        "Rusted_Great_MorningStar_Pickup_C",
+        "/Game/Items/Weapons/RustedGreatMorningStar/Rusted_Great_MorningStar_Item.Rusted_Great_MorningStar_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/RustedGreatMorningStar/Rusted_Great_MorningStar_Item.Rusted_Great_MorningStar_Item",
+      "evolvedItem": "/Game/Items/Weapons/JigekiGMS/JigekiGMS_Item.JigekiGMS_Item",
+      "evolveStatusText": "已持有锈蚀巨型晨星锤 · 命中敌人练至 Lv.10 进化为吉格基的腐朽",
+      "evolveHint": "已持有锈蚀巨型晨星锤，练至 Lv.10 进化为吉格基的腐朽。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "用血红钥匙石在翠绿洼地暗房左门宝库取得丝绒钥匙石（Velvet Key Stone）。",
+        "steps": [
+          "从尼亚希德羽翼祭坛风冲进悬崖洞，落入后方坑洞并开隐藏门乘梯下到幽暗下界（700_SZ_GR）。",
+          "用丝绒钥匙石打开双火炬间的蓝门，拾取锈蚀巨型晨星锤。",
+          "升至 Lv.10 进化为《吉格基的腐朽》；商店补货《青铜巨型晨星锤》。"
+        ],
+        "done": "已取得进化武器《吉格基的腐朽》。",
+        "tip": "蓝石宝库门正上方高台还藏有 59 号银刻骷髅（拿到飞菇化石后可顺路飞取）。"
+      }
+    },
+    {
+      "id": "evo:rusted_greataxe",
+      "group": "weapon_evolutions",
+      "title": "进化 08 · 锈蚀巨斧 → 奥怖绝的白银花园（Lv.10 · T0 神器）",
+      "map": "750_SZ_MAUS2",
+      "instance": "Rusted_GreatAxe_Pickup_2",
+      "patterns": [
+        "Rusted_GreatAxe_Pickup_C",
+        "/Game/Items/Weapons/RustedGreatAxe/Rusted_GreatAxe_Item.Rusted_GreatAxe_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/RustedGreatAxe/Rusted_GreatAxe_Item.Rusted_GreatAxe_Item",
+      "evolvedItem": "/Game/Items/Weapons/ForestFlameAxe/ForestFlameAxe_Item.ForestFlameAxe_Item",
+      "evolveStatusText": "已持有锈蚀巨斧 · 命中敌人练至 Lv.10 进化为奥怖绝的白银花园",
+      "evolveHint": "已持有锈蚀巨斧，练至 Lv.10 进化为公认 T0 神器《奥怖绝的白银花园》。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "可进入戴姆波陵墓加吉阶梯第一火炬隐藏门（750_SZ_MAUS2）。",
+        "steps": [
+          "从戴姆波陵墓加吉路线大阶梯第一处火炬旁开启隐藏门，经过《碧绿女神》房间。",
+          "落至悬挂建筑的下层，拾取锈蚀巨斧。",
+          "升至 Lv.10 进化为《奥怖绝的白银花园》（后期公认顶级输出巨斧）；商店补货《黑钢巨斧》。"
+        ],
+        "done": "已取得进化武器《奥怖绝的白银花园》。",
+        "tip": "此处同时可拿《碧绿女神》、锈蚀巨斧、33 号银刻骷髅与第 2 座主线神像封印。"
+      }
+    },
+    {
+      "id": "evo:holy_sword_endu",
+      "group": "weapon_evolutions",
+      "title": "进化 09 · 圣剑恩杜 → 缚魂恩杜 → 真圣剑阿昆拉",
+      "map": "100_GR",
+      "instance": "COL_1Ruin_FlyingSword",
+      "patterns": [
+        "FlyingSwordPedestal_C",
+        "/Game/Items/Weapons/FlyingSword/FlyingSword.FlyingSword"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/FlyingSword/FlyingSword.FlyingSword",
+      "evolvedItem": "/Game/Items/Weapons/FlyingSwordEvolved/FlyingSwordEvolved.FlyingSwordEvolved",
+      "evolveStatusText": "已持有圣剑恩杜 · 命中敌人练至 Lv.10 进化为缚魂恩杜（阿昆拉必需）",
+      "evolveHint": "已持有圣剑恩杜，实际命中敌人练至 Lv.10 进化为缚魂恩杜，随后在普维玛祭坛锻造阿昆拉。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "在恩杜神殿击败守护者后拾取圣剑恩杜。",
+        "steps": [
+          "用圣剑恩杜实际命中敌人升至 Lv.10，进化为《缚魂恩杜》。",
+          "保留缚魂恩杜、乌诺克残骸、5 颗风息宝石与风暴神石。",
+          "解完八座神像封印并击败双守门人后，在普维玛净化祭坛锻造《真圣剑阿昆拉》（解锁 10 次空中风冲与结局二）。"
+        ],
+        "done": "已进化为《缚魂恩杜》或已锻造《真圣剑阿昆拉》。",
+        "tip": "真圣剑阿昆拉除了结局二，还把空中风冲提升到极高机动性，极大方便后期收集高处头骨。"
+      }
+    },
+    {
+      "id": "evo:trident_ruby_key",
+      "group": "weapon_evolutions",
+      "title": "断裂 10 · 三叉戟 Lv.5 → 三叉戟钥匙（红宝石）",
+      "map": "200_AQ",
+      "instance": "TridentKeyTrident_Pickup_2",
+      "patterns": [
+        "TridentKeyTrident_Pickup_C",
+        "/Game/Items/Weapons/TridentKeyTrident/TridentKeyTrident_Item.TridentKeyTrident_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/TridentKeyTrident/TridentKeyTrident_Item.TridentKeyTrident_Item",
+      "evolvedItem": "/Game/Items/KeyItems/TridentKeys/TridentKey_02_Data.TridentKey_02_Data",
+      "evolveStatusText": "已持有三叉戟 · 练至 Lv.5 自动断裂产出红宝石三叉戟钥匙",
+      "evolveHint": "已持有普通三叉戟，命中敌人升至 Lv.5 会断裂并产出红宝石三叉戟钥匙（庭院五喷泉必需）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "抵达奥布穆尔神殿外围水域（200_AQ）。",
+        "steps": [
+          "在奥布穆尔外围拾取普通《三叉戟》（非商店版《坚固的三叉戟》）。",
+          "用普通三叉戟命中敌人升至 Lv.5，武器会断裂消失并交出《三叉戟钥匙（红宝石）》。",
+          "断裂后乌姆巴达商店补货不会断裂的《坚固的三叉戟》。"
+        ],
+        "done": "已取得《三叉戟钥匙（红宝石）》。",
+        "tip": "勿轻易对已有经验的三叉戟喝魂油，否则会立刻冲过 Lv.5 断掉；庭院五喷泉谜题必须用到红宝石钥匙。"
+      }
+    },
+    {
+      "id": "evo:jar_club_symbol",
+      "group": "weapon_evolutions",
+      "title": "断裂 11 · 陶罐棒 Lv.5 → 吉格基徽记（计入 93 宝物）",
+      "map": "100_GR",
+      "instance": "JarHammer_Pickup_2",
+      "patterns": [
+        "JarHammer_Pickup_C",
+        "/Game/Items/Weapons/JarHammer/JarHammer_Item.JarHammer_Item"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/JarHammer/JarHammer_Item.JarHammer_Item",
+      "evolvedItem": "/Game/Items/Treasure/JarHammerTreasure/JarHammerTreasure_Data.JarHammerTreasure_Data",
+      "evolveStatusText": "已持有陶罐棒 · 练至 Lv.5 自动断裂产出宝物《吉格基徽记》",
+      "evolveHint": "已持有陶罐棒，命中敌人升至 Lv.5 断裂产出《吉格基徽记》（93 宝物成就必需）。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "取得圣剑恩杜（至少 1 次风冲），在尼亚希德岛探索。",
+        "steps": [
+          "风冲到长矛炮台左侧平台，打破陶罐拾取《陶罐棒》。",
+          "用陶罐棒命中敌人升至 Lv.5，武器断裂并产出宝物《吉格基徽记》（计入 93 宝物成就）。",
+          "断裂后可向乌姆巴达购买《强化陶罐棒》（10 古币），徽记可在商店出售或留存。"
+        ],
+        "done": "已取得宝物《吉格基徽记》。",
+        "tip": "这是全收集 93 宝物最容易漏掉的一件——不是野外拾取物，必须练断陶罐棒！"
+      }
+    },
+    {
+      "id": "evo:strange_stone_cube",
+      "group": "weapon_evolutions",
+      "title": "投掷进化 12 · 古怪石块 → 沃达索的能量方块",
+      "map": "125_GR_CubeHall",
+      "instance": "StrangeStoneBlock_Pickup_2",
+      "patterns": [
+        "StrangeStoneBlock_Pickup_C",
+        "/Game/Items/Weapons/Daggers/StrangeStoneBlock/StrangeStoneBlock.StrangeStoneBlock"
+      ],
+      "actionKind": "interact",
+      "assetVerified": true,
+      "baseItem": "/Game/Items/Weapons/Daggers/StrangeStoneBlock/StrangeStoneBlock.StrangeStoneBlock",
+      "evolvedItem": "/Game/Items/Weapons/Daggers/SuperCube/SuperCube.SuperCube",
+      "evolveStatusText": "已持有古怪石块 · 戴沃达索镜片在陵墓菱门三槽投掷升级",
+      "evolveHint": "已持有古怪石块，在戴姆波陵墓菱门旁三方槽各投掷一次显紫焰，击败守门石像鬼后取能量方块。",
+      "source": "https://outputlag.com/guides/queens-domain-weapon-evolutions-levels-pandora-blade-best-weapons",
+      "detail": {
+        "need": "在尼亚希德红化洞室（125_GR_CubeHall）取得古怪石块；后期配备面具与沃达索镜片。",
+        "steps": [
+          "从尼亚希德墓园左侧落入红化洞室（125_GR_CubeHall），拾取《古怪石块》（同时可拿第一本古籍《红化》）。",
+          "到戴姆波陵墓菱形门旁，用古怪石块分别击中三个方槽直至全部亮起紫焰。",
+          "击败出现的沃达索神殿守门人（同时补全图鉴 75），进门下楼拾取《沃达索的能量方块》（强力雷电控场投掷物）。"
+        ],
+        "done": "已取得《沃达索的能量方块》。",
+        "tip": "升级后乌姆巴达商店会补货《坚固石块》；能量方块对城堡双领主等群战控场极佳。"
       }
     }
   ],

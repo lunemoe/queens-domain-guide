@@ -1,4 +1,68 @@
 {
+  "100_GR:BasicSpear_Pickup_2": {
+    "class": "/Game/Items/Weapons/BasicSpear/BasicSpear_Pickup.BasicSpear_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruin_Chicken_01": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruin_Chicken_02": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruin_Dagger_04": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruin_Fish_02": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruin_FlyingSword": {
+    "class": "/Game/Items/Weapons/FlyingSword/FlyingSwordPedestal.FlyingSwordPedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:COL_1Ruins_Meat_01": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:CharmingJar_Pickup": {
+    "class": "/Game/Items/Treasure/CharmingJar/CharmingJar_Pickup.CharmingJar_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest11": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest14_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest2_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest3_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest7_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chest_Knights_2": {
+    "class": "/Game/Props/Chest_00/Chest_Knights.Chest_Knights_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Chicken_Health_Pedestal_BP2_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Clams_Upgrade": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "100_GR:FishWife_Egg_Item_Bp12": {
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
@@ -15,12 +79,264 @@
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "100_GR:Fish_UpgradePedestal5_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Grimoire_Pickup_BP_2": {
+    "class": "/Game/Items/Consumables/Grimoire/Grimoire_Pickup_BP.Grimoire_Pickup_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:JarHammer_Pickup_2": {
+    "class": "/Game/Items/Weapons/JarHammer/JarHammer_Pickup.JarHammer_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Lizer_Potion_Spawner": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Lizer_Potion_Spawner2_5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Lizer_Potion_Spawner3": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Lizer_Potion_Spawner5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Lizer_Potion_Spawner6": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Meat_Strength_Pedestal": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Mimic_Spawner_2": {
+    "class": "/Game/Enemies/Mimic/Mimic_Spawner.Mimic_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:PuwemaSilverStatueTreasure_Pickup_2": {
+    "class": "/Game/Items/Treasure/WodasoStatue/SilverWodasoStatue_Pickup.SilverWodasoStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:RaiderNecklace_Pickup2": {
+    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:RaiderNecklace_Pickup3_8": {
+    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:Rusted_LongHammer_Pickup_2": {
+    "class": "/Game/Items/Weapons/RustedLongHammer/Rusted_LongHammer_Pickup.Rusted_LongHammer_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:ScienceSecretWall_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall11_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall16": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall18_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall19_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall2_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall3": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall37_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall6": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall7_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall8": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SecretWall_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SkullKeyRelic_BP": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SkullKeyRelic_BP10": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SkullKeyRelic_BP19_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SkullKeyRelic_BP3_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:SkullKeyRelic_BP4": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "100_GR:WeaponUpgradeUnlock_1_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_1_PickupBP.WeaponUpgradeUnlock_1_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:Chest10_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:Chest_00_SM_11": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:Chicken_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:Meat_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:PandoraBlade_Pickup_2": {
+    "class": "/Game/Items/Weapons/PandoraBlade/PandoraBlade_Pickup.PandoraBlade_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:SecretWall21": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:SecretWall36_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:SecretWall40_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:Strength_Relic_BP2_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "110_GR_dungeon:WoodClub_Pickup_4": {
+    "class": "/Game/Items/Weapons/WoodClub/WoodClub_Pickup.WoodClub_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "125_GR_CubeHall:BookKey_00_Alchemy_BP_2": {
+    "class": "/Game/Items/KeyItems/BookKeys/Alchemy/BookKey_00_Alchemy_BP.BookKey_00_Alchemy_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "125_GR_CubeHall:StrangeStoneBlock_Pickup_2": {
+    "class": "/Game/Items/Weapons/Daggers/StrangeStoneBlock/StrangeStoneBlock_Pickup.StrangeStoneBlock_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:AncientVintageBottle_Pickup_2": {
+    "class": "/Game/Items/Treasure/AncientVintageBottle/AncientVintageBottle_Pickup.AncientVintageBottle_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "130_GR_outerisles:FishWife_Egg_Item_Bp13_6": {
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
   "130_GR_outerisles:FishWife_Egg_Item_Bp18_0": {
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:Lizer_Potion_Spawner8": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:Lizer_Potion_Spawner9": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:Sci_Chest_00_2": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:SkullKeyRelic_BP16_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "130_GR_outerisles:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:Chest31_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:Lizer_Potion_Spawner4": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:Lizer_Potion_Spawner7": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:Pendant_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/Pendant/Pendant_2_Pickup1.Pendant_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:Pendant_Pickup_2": {
+    "class": "/Game/Items/Treasure/Pendant/Pendant_Pickup.Pendant_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "140_GR_ShopIsleOnly:SkullKeyRelic_BP22_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:COL_2Aqua_Fish_03": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:Chest21_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:Chest_Raiders2_5": {
+    "class": "/Game/Props/Chest_00/Chest_Raiders.Chest_Raiders_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:Chest_Raiders_2": {
+    "class": "/Game/Props/Chest_00/Chest_Raiders.Chest_Raiders_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:Chicken_Upgrade_Pedestal5_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:FancyCompass_Pickup_2": {
+    "class": "/Game/Items/Treasure/FancyCompass/FancyCompass_Pickup.FancyCompass_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
   "200_AQ:FishWife_Egg_Item_Bp": {
@@ -35,6 +351,114 @@
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "200_AQ:Potion_Lizer_3": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:RaiderNecklace_Pickup_2": {
+    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:RibberBoss_Tiara_Pickup_2": {
+    "class": "/Game/Items/Treasure/RibberBoss_Tiara/RibberBoss_Tiara_Pickup.RibberBoss_Tiara_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:SecretWall41_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:SecretWall42_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:SecretWall4_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:SkullKeyRelic_BP6_14": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "200_AQ:TridentKeyTrident_Pickup_2": {
+    "class": "/Game/Items/Weapons/TridentKeyTrident/TridentKeyTrident_Pickup.TridentKeyTrident_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:BookKey_00_Jigeki_BP": {
+    "class": "/Game/Items/KeyItems/BookKeys/Jigeki/BookKey_00_Jigeki_BP.BookKey_00_Jigeki_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:COL_2Aqua_Fish_04": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:COL_2Aqua_Meat_02_0": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:COL_2Aqua_Meat_03": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest15": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest16": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest17": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest22": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest29": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest32_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest4": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chest5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:ChickenBossNecklace_Pickup_2": {
+    "class": "/Game/Items/Treasure/ChickenBossNecklace/ChickenBossNecklace_Pickup.ChickenBossNecklace_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chicken_Health_Pedestal_BP5": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:Chicken_Health_Pedestal_BP6": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:EnemySpawner": {
+    "class": "/Game/Enemies/EnemySpawner.EnemySpawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:EnemySpawner2": {
+    "class": "/Game/Enemies/EnemySpawner.EnemySpawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "210_AQ_underground:FishManerSpawner17": {
+    "class": "/Game/Enemies/FishManer_00/FishManerSpawner_Base.FishManerSpawner_Base_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "210_AQ_underground:FishWife_Egg_Item_Bp2": {
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
@@ -43,195 +467,55 @@
     "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "710_SZ_AQ:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:Fishman_Boss_Crown_Pickup": {
+    "class": "/Game/Items/Treasure/Fishman_Boss_Crown/Fishman_Boss_Crown_Pickup.Fishman_Boss_Crown_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:FishWife_Egg_Item_Bp3": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:JewelledSilverFish_Pickup": {
+    "class": "/Game/Items/Treasure/JewelledFish/JewelledSilverFish_Pickup.JewelledSilverFish_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:FishWife_Egg_Item_Bp7": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:JigekiStatueSilver_Pickup": {
+    "class": "/Game/Items/Treasure/JigekiStatue/JigekiStatueSilver_Pickup.JigekiStatueSilver_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:FishWife_Egg_Item_Bp8": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:Lobster_UltChargeSpeedRelic3": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:FishWife_Egg_Item_Bp10": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:Potion_Lizer_02": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "310_LIB_exterior:FishWife_Egg_Item_Bp4_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:Potion_Lizer_6": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "310_LIB_exterior:FishWife_Egg_Item_Bp11": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:RaiderNecklace_Pickup4": {
+    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "720_SZ_LIB:SZlibegg": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:ScienceSecretWall2_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "400_MAUS_entrance:FishWife_Egg_Item_Bp15": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:SecretWall17_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "400_MAUS_entrance:FishWife_Egg_Item_Bp20": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:SecretWall7": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "420_MAUS_mid:FishWife_Egg_Item_Bp16": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:SecretWall8_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp14": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+  "210_AQ_underground:SecretWall9": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp17": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp19": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:FishWife_Egg_Item_Bp2_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:FishWife_Egg_Item_Bp3_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:FishWife_Egg_Item_Bp5_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:FishWife_Egg_Item_Bp2_5": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:FishWife_Egg_Item_Bp3_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:FishWife_Egg_Item_Bp4_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:FishWife_Egg_Item_Bp4_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:FishWife_Egg_Item_Bp2_5": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:FishWife_Egg_Item_Bp3_8": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:ros_egg": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:FishWife_Egg_Item_Bp3_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:FishWife_Egg_Item_Bp4_5": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:FishWife_Egg_Item_Bp5_8": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:FishWife_Egg_Item_Bp6_11": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "775_JigekiTemple:FishWife_Egg_Item_Bp2_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:FishWife_Egg_Item_Bp7_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:FishWife_Egg_Item_Bp8_5": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:FishWife_Egg_Item_Bp9_8": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:FishWife_Egg_Item_Bp10_15": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:FishWife_Egg_Item_Bp11_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:FishWife_Egg_Item_Bp_2": {
-    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SkullKeyRelic_BP": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SkullKeyRelic_BP3_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SkullKeyRelic_BP4": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SkullKeyRelic_BP10": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SkullKeyRelic_BP19_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:SkullKeyRelic_BP16_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "140_GR_ShopIsleOnly:SkullKeyRelic_BP22_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:SkullKeyRelic_BP6_14": {
+  "210_AQ_underground:SkullKeyRelic_BP21_2": {
     "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
@@ -247,12 +531,204 @@
     "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "210_AQ_underground:SkullKeyRelic_BP21_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+  "210_AQ_underground:WeaponUpgradeUnlock_2_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_2_PickupBP.WeaponUpgradeUnlock_2_PickupBP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "310_LIB_exterior:SkullKeyRelic_BP5_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+  "300_LIB:AggroLizard_Ironskin_Spawner": {
+    "class": "/Game/Enemies/Lizer_00/AggroLizard_IronSkin_Spawner.AggroLizard_IronSkin_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:BookKey_00_DamsAndWeirs_BP": {
+    "class": "/Game/Items/KeyItems/BookKeys/DamsAndWeirs/BookKey_00_DamsAndWeirs_BP.BookKey_00_DamsAndWeirs_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:BookKey_00_QueerRomance_BP": {
+    "class": "/Game/Items/KeyItems/BookKeys/QueerRomance/BookKey_00_QueerRomance_BP.BookKey_00_QueerRomance_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:BookKey_00_Wodaso_BP": {
+    "class": "/Game/Items/KeyItems/BookKeys/Wodaso/BookKey_00_Wodaso_BP.BookKey_00_Wodaso_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest12": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest18": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest23": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest30": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest6": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest8": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chest9": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chicken_Health_Pedestal_BP": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Chicken_Health_Pedestal_BP3": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:FishWife_Egg_Item_Bp10": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:FishWife_Egg_Item_Bp3": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:FishWife_Egg_Item_Bp7": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:FishWife_Egg_Item_Bp8": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Fish_AttackSpeed_Pedestal_BP": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:GenieLamp_Pickup": {
+    "class": "/Game/Items/Treasure/GenieLamp/GenieLamp_Pickup.GenieLamp_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:JewelledGoldRattyBug_Pickup": {
+    "class": "/Game/Items/Treasure/JewelledRattyBug/JewelledGoldRattyBug_Pickup.JewelledGoldRattyBug_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:LIB_BookRecepticle_BP2": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:LIB_BookRecepticle_BP3": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:LIB_BookRecepticle_BP4": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:LIB_BookRecepticle_BP5": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:LIB_BookRecepticle_BP6": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:LIB_BookRecepticle_BP7": {
+    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
+    "source": "v1.01.07 cooked map export and SpecifiedKeys"
+  },
+  "300_LIB:Lib_Checkpoint_Gate_SM_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Librarian_NPC_BP": {
+    "class": "/Game/NPCs/Librarian/Librarian_NPC_BP.Librarian_NPC_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:LostLibrarian_Spawner_BP": {
+    "class": "/Game/Enemies/Boner_00/Skeletons24/Standard/LostLibrarian_Spawner_BP.LostLibrarian_Spawner_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Meat_Strength_Pedestal2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Potion_Lizer_03": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Potion_Lizer_4": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Potion_Lizer_5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:ScienceSecretWall3_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall10": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall12": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall13": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall20": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall32_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:SecretWall33": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:Strength_Relic_BP": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "300_LIB:WeaponUpgradeUnlock_3_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_3_PickupBP.WeaponUpgradeUnlock_3_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:Brass_Sci_Chest_2": {
+    "class": "/Game/Props/Chest_00/Brass_Sci_Chest.Brass_Sci_Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:Chicken_Upgrade_Pedestal": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:FishWife_Egg_Item_Bp11": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:FishWife_Egg_Item_Bp4_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:Lobster_UltChargeSpeedRelic": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "310_LIB_exterior:Monocle_Gargoyle_Spawner_2": {
+    "class": "/Game/Enemies/Gargler_00/Monocle_Gargoyle_Spawner.Monocle_Gargoyle_Spawner_C",
     "source": "v1.01.07 cooked map export table"
   },
   "310_LIB_exterior:SkullKeyRelic_BP11": {
@@ -267,336 +743,28 @@
     "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "310_LIB_exterior:SkullKeyRelic_BP5_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "320_LIB_basement:Chest13": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "320_LIB_basement:Chest2_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "320_LIB_basement:RustedGreatSword_Pickup_2": {
+    "class": "/Game/Items/Weapons/RustedGreatSword/RustedGreatSword_Pickup.RustedGreatSword_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "320_LIB_basement:SkullKeyRelic_BP13": {
     "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "720_SZ_LIB:SkullKeyRelic_BP_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:SkullKeyRelic_BP7": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SkullKeyRelic_BP4_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SkullKeyRelic_BP15_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SkullKeyRelic_BP3_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "750_SZ_MAUS2:SkullRelic_sz_maustree": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP3": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP5_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP6_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP7_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP8": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP9": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP10_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP11_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP12_8": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP13_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP14": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SkullKeyRelic_BP15_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:SkullKeyRelic_BP": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:SkullKeyRelic_BP3_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:SkullKeyRelic_BP3_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:SkullKeyRelic_BP5_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:SkullKeyRelic_BP6_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "610_Castle_Ext:SkullKeyRelic_BP_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "610_Castle_Ext:SkullKeyRelic_BP4_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:SkullKeyRelic_BP4_3": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:SkullKeyRelic_BP12_6": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "730_HOD:SkullKeyRelic_BP_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:SkullKeyRelic_BP5_8": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:SkullKeyRelic_BP11_11": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:SkullKeyRelic_BP3_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_Dekanima:SkullKeyRelic_BP2_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_Dekanima:SkullKeyRelic_BP23_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:SkullKeyRelic_BP_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SkullKeyRelic_BP2_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SkullKeyRelic_BP3_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SkullKeyRelic_BP4_8": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SkullKeyRelic_BP5_11": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SkullKeyRelic_BP18_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP6_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP7_5": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP8_11": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP9_14": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP10_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SkullKeyRelic_BP17_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:SkullKeyRelic_SG_1": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "800_FinalZone:SkullKeyRelic_BP_2": {
-    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:RaiderNecklace_Pickup2": {
-    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:RaiderNecklace_Pickup3_8": {
-    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:RaiderNecklace_Pickup_2": {
-    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:RaiderNecklace_Pickup4": {
-    "class": "/Game/Items/KeyItems/RaiderNecklaceKey/RaiderNecklace_Pickup.RaiderNecklace_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chicken_Health_Pedestal_BP2_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Clams_Upgrade": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:COL_1Ruin_Chicken_01": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:COL_1Ruin_Chicken_02": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:COL_1Ruin_Fish_02": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:COL_1Ruins_Meat_01": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Fish_UpgradePedestal5_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Meat_Strength_Pedestal": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:Chicken_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:Meat_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:Strength_Relic_BP2_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:Chicken_Upgrade_Pedestal5_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:COL_2Aqua_Fish_03": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chicken_Health_Pedestal_BP5": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chicken_Health_Pedestal_BP6": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:COL_2Aqua_Fish_04": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:COL_2Aqua_Meat_02_0": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:COL_2Aqua_Meat_03": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Lobster_UltChargeSpeedRelic3": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "710_SZ_AQ:Chicken_Upgrade_Pedestal2_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chicken_Health_Pedestal_BP": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chicken_Health_Pedestal_BP3": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Fish_AttackSpeed_Pedestal_BP": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Meat_Strength_Pedestal2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Strength_Relic_BP": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "310_LIB_exterior:Chicken_Upgrade_Pedestal": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "310_LIB_exterior:Lobster_UltChargeSpeedRelic": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+  "400_MAUS_entrance:Chest20": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
   "400_MAUS_entrance:Chicken_Health_Pedestal_BP4": {
@@ -607,6 +775,14 @@
     "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "400_MAUS_entrance:FishWife_Egg_Item_Bp15": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "400_MAUS_entrance:FishWife_Egg_Item_Bp20": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "400_MAUS_entrance:Fish_UpgradePedestal": {
     "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
     "source": "v1.01.07 cooked map export table"
@@ -615,12 +791,48 @@
     "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "400_MAUS_entrance:PuwemaSilverStatueTreasure_Pickup2": {
+    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaSilverStatueTreasure_Pickup.PuwemaSilverStatueTreasure_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "400_MAUS_entrance:SecretWall14": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "400_MAUS_entrance:SecretWall15": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "400_MAUS_entrance:SecretWall28": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "400_MAUS_entrance:SkullKeyRelic_BP7": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:Chest19": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:Chest24": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:Chest26": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "420_MAUS_mid:Clams_Upgrade_Pedestal": {
     "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
   "420_MAUS_mid:Clams_Upgrade_Pedestal2": {
     "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:FishWife_Egg_Item_Bp16": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
   "420_MAUS_mid:Fish_UpgradePedestal2": {
@@ -635,6 +847,86 @@
     "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "420_MAUS_mid:Potion_Lizer_04": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:Rusted_LeafBlade_Pickup_2": {
+    "class": "/Game/Items/Weapons/RustedLeafBlade/Rusted_LeafBlade_Pickup.Rusted_LeafBlade_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:ScienceSecretWall2_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SecretWall21": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SecretWall22": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SecretWall29": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SecretWall34": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SecretWall35": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SkullKeyRelic_BP15_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:SkullKeyRelic_BP4_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "420_MAUS_mid:WeaponUpgradeUnlock_4_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_4_PickupBP.WeaponUpgradeUnlock_4_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Chest25": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Chest27": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Chest28": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Chest_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Chest_Knights2": {
+    "class": "/Game/Props/Chest_00/Chest_Knights.Chest_Knights_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp14": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp17": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:FishWife_Egg_Item_Bp19": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:HolyBone_Pickup_2": {
+    "class": "/Game/Items/Treasure/HolyBone/HolyBone_Pickup.HolyBone_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "450_MAUS_darkmaze:Meat_Upgrade_Pedestal": {
     "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
@@ -643,12 +935,60 @@
     "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "750_SZ_MAUS2:Clams_Upgrade_Pedestal4_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+  "450_MAUS_darkmaze:Potion_Lizer_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "500_AUT:Chicken_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+  "450_MAUS_darkmaze:Potion_Lizer_7": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:RottenChalice_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/RottenChalice/RottenChalice_2_Pickup1.RottenChalice_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SecretWall30": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SecretWall31": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SecretWall9_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SkullKeyRelic_BP3_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:Slimer_Metal_Spawner": {
+    "class": "/Game/Enemies/Slime_00/MetalVariants/Slimer_Metal_Spawner.Slimer_Metal_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:SuperCubePuzzleDoor": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "450_MAUS_darkmaze:WodasoCross_Pickup": {
+    "class": "/Game/Items/Treasure/WodasoCross/WodasoCross_Pickup.WodasoCross_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:AggroLizard_Berserk_Spawner_2": {
+    "class": "/Game/Enemies/Lizer_00/AggroLizard_Berserk_Spawner.AggroLizard_Berserk_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:BellTreasure_Pickup_2": {
+    "class": "/Game/Items/Treasure/BellTreasure/BellTreasure_Pickup.BellTreasure_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:CellPhone_Pickup_2": {
+    "class": "/Game/Items/Treasure/CellPhone/CellPhone_Pickup.CellPhone_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:Chicken_Upgrade_Pedestal2_2": {
@@ -656,6 +996,10 @@
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:Chicken_Upgrade_Pedestal4_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Chicken_Upgrade_Pedestal_2": {
     "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
@@ -679,8 +1023,20 @@
     "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "500_AUT:Fish_UpgradePedestal_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+  "500_AUT:FishWife_Egg_Item_Bp2_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:FishWife_Egg_Item_Bp3_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:FishWife_Egg_Item_Bp5_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:Fish_UpgradePedestal2_2": {
@@ -693,6 +1049,14 @@
   },
   "500_AUT:Fish_UpgradePedestal4_2": {
     "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Fish_UpgradePedestal_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:GameConsole_Pickup_2": {
+    "class": "/Game/Items/Treasure/GameConsole/GameConsole_Pickup.GameConsole_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:Lobster_Upgrade_Pedestal2_2": {
@@ -723,379 +1087,63 @@
     "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "510_AUT_droptunnel:Chicken_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+  "500_AUT:MechArm_Pickup_2": {
+    "class": "/Game/Items/Treasure/MechArm/MechArm_Pickup.MechArm_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:Clams_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+  "500_AUT:PlushRatty_Pickup_2": {
+    "class": "/Game/Items/Treasure/PlushRatty/PlushRatty_Pickup.PlushRatty_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:Lobster_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+  "500_AUT:Potion_Lizer_05_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "700_SZ_GR:Lobster_UltChargeSpeedRelic2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+  "500_AUT:Potion_Lizer_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "740_SZ_Prison:Clams_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+  "500_AUT:Potion_Lizer_3": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "740_SZ_Prison:Fish_UpgradePedestal_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Chicken_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Clams_Upgrade_Pedestal4_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Lobster_Upgrade_Pedestal2_2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Meat_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Chicken_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Clams_Upgrade_Pedestal": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Clams_Upgrade_Pedestal5_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Fish_UpgradePedestal6_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Lobster_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Meat_Upgrade_Pedestal_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chicken_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Clams_Upgrade_Pedestal2_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Fish_UpgradePedestal2_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Fish_UpgradePedestal3_5": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Lobster_Upgrade_Pedestal2_2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Meat_Upgrade_Pedestal2_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chicken_Upgrade_Pedestal4_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chicken_Upgrade_Pedestal5_2": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Clams_Upgrade_Pedestal6_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Clams_Upgrade_Pedestal7_2": {
-    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Fish_UpgradePedestal4_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Fish_UpgradePedestal5_2": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Lobster_Upgrade_Pedestal3": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Lobster_Upgrade_Pedestal4_2": {
-    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Meat_Upgrade_Pedestal3_2": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:meat_Upgrade_Pedestal4": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:Chicken_Upgrade_Pedestal": {
-    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:Fish_UpgradePedestal": {
-    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:Meat_Upgrade_Pedestal": {
-    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:WeaponUpgradeUnlock_1_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_1_PickupBP.WeaponUpgradeUnlock_1_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:WeaponUpgradeUnlock_2_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_2_PickupBP.WeaponUpgradeUnlock_2_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:WeaponUpgradeUnlock_3_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_3_PickupBP.WeaponUpgradeUnlock_3_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:WeaponUpgradeUnlock_4_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_4_PickupBP.WeaponUpgradeUnlock_4_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:WeaponUpgradeUnlock_5_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_5_PickupBP.WeaponUpgradeUnlock_5_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:WeaponUpgradeUnlock_6_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_6_PickupBP.WeaponUpgradeUnlock_6_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:WeaponUpgradeUnlock_7_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_7_PickupBP.WeaponUpgradeUnlock_7_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:WeaponUpgradeUnlock_8_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_8_PickupBP.WeaponUpgradeUnlock_8_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:WeaponUpgradeUnlock_10_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_10_PickupBP.WeaponUpgradeUnlock_10_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:WeaponUpgradeUnlock_9_PickupBP_2": {
-    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_9_PickupBP.WeaponUpgradeUnlock_9_PickupBP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest_Knights_2": {
-    "class": "/Game/Props/Chest_00/Chest_Knights.Chest_Knights_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest2_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest3_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest7_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest11": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Chest14_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:COL_1Ruin_Dagger_04": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Mimic_Spawner_2": {
-    "class": "/Game/Enemies/Mimic/Mimic_Spawner.Mimic_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:Chest_00_SM_11": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:Chest10_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:Sci_Chest_00_2": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "140_GR_ShopIsleOnly:Chest31_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "VideoConfigMap:Chest_Merchant2": {
-    "class": "/Game/Props/Chest_00/Chest_Merchant.Chest_Merchant_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:Chest_Raiders_2": {
-    "class": "/Game/Props/Chest_00/Chest_Raiders.Chest_Raiders_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:Chest_Raiders2_5": {
-    "class": "/Game/Props/Chest_00/Chest_Raiders.Chest_Raiders_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:Chest21_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest4": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest15": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest16": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest17": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest22": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest29": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Chest32_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest6": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest8": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest9": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest12": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest18": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest23": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Chest30": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "310_LIB_exterior:Brass_Sci_Chest_2": {
-    "class": "/Game/Props/Chest_00/Brass_Sci_Chest.Brass_Sci_Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "320_LIB_basement:Chest2_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "320_LIB_basement:Chest13": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:Chest20": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:Chest19": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:Chest24": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:Chest26": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Chest_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Chest_Knights2": {
-    "class": "/Game/Props/Chest_00/Chest_Knights.Chest_Knights_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Chest25": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Chest27": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Chest28": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "750_SZ_MAUS2:Chest8_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "750_SZ_MAUS2:Chest34_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+  "500_AUT:Potion_Lizer_4": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:Sci_Chest_00_2": {
     "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "500_AUT:Sci_Chest_10": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_11": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_12": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_13": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_14": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_16": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "500_AUT:Sci_Chest_2": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:Sci_Chest_21": {
     "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
     "source": "v1.01.07 cooked map export table"
   },
@@ -1127,380 +1175,8 @@
     "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "500_AUT:Sci_Chest_10": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_11": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_12": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_13": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_14": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_16": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Sci_Chest_21": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:Sci_Chest_00": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:Sci_Chest_1": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:Sci_Chest_2": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:Sci_Chest_3": {
-    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP_3": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP3_2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP4_2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP5_5": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP6_8": {
-    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP7_2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP8_5": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP9_2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP10_5": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP11_8": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Castle_Chest_00_BP12_2": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Sci_Chest_5": {
-    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:Chest4_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:Chest5_5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:Mimic_Red_Spawner_2": {
-    "class": "/Game/Enemies/Mimic/Red/Mimic_Red_Spawner.Mimic_Red_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Chest_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Chest2_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Chest3": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Chest_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Chest2_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chest3_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chest4_5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chest5_8": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chest6_11": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Chest7_14": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest_Merchant_2": {
-    "class": "/Game/Props/Chest_00/Chest_Merchant.Chest_Merchant_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest6_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest7_5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest9_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest10_5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest11_11": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest12_14": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest14_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest15_5": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest31_2": {
-    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest32": {
-    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest33_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:Chest35_2": {
-    "class": "/Game/Props/Chest_00/Chest.Chest_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:Mimic_SZ_Spawner": {
-    "class": "/Game/Enemies/Mimic/Mimic_SZ_Spawner.Mimic_SZ_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:SG_Chest_BP2_5": {
-    "class": "/Game/Props/Chest_00/SG_Chest_BP.SG_Chest_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall2_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall3": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall6": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall7_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall11_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall16": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall19_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall37_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:SecretWall36_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:SecretWall40_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:SecretWall4_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:SecretWall41_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:SecretWall42_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:SecretWall7": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:SecretWall8_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:SecretWall9": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:SecretWall17_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "710_SZ_AQ:SecretWall_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall10": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall12": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall20": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall32_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall33": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "720_SZ_LIB:SecretWall23": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "720_SZ_LIB:SecretWall24": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:SecretWall14": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:SecretWall15": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:SecretWall28": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SecretWall21": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SecretWall22": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SecretWall29": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SecretWall34": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:SecretWall35": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SecretWall9_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SecretWall31": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall5_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall6_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall7_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall8_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:SecretWall9_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "500_AUT:ScienceSecretWall_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "500_AUT:SecretWall10_8": {
@@ -1547,12 +1223,240 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "500_AUT:SecretWall5_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SecretWall6_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SecretWall7_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SecretWall8_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SecretWall9_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SecretWall_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP10_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP11_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP12_8": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP13_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP14": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP15_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP3": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP5_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP6_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP7_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP8": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:SkullKeyRelic_BP9": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "500_AUT:WeaponUpgradeUnlock_5_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_5_PickupBP.WeaponUpgradeUnlock_5_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:Chicken_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:Sci_Chest_00": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:Sci_Chest_1": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:Sci_Chest_2": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:Sci_Chest_3": {
+    "class": "/Game/Props/Chest_00/Sci_Chest_00.Sci_Chest_00_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "510_AUT_droptunnel:SecretWall12_2": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "510_AUT_droptunnel:SecretWall32": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:SilverSipehaStatue_Pickup": {
+    "class": "/Game/Items/Treasure/SipehaStatue/SilverSipehaStatue_Pickup.SilverSipehaStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:SkullKeyRelic_BP": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "510_AUT_droptunnel:SkullKeyRelic_BP3_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP10_5": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP11_8": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP12_2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP3_2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP4_2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP5_5": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP6_8": {
+    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP7_2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP8_5": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP9_2": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Castle_Chest_00_BP_3": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Clams_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:FishWife_Egg_Item_Bp2_5": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:FishWife_Egg_Item_Bp3_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:FishWife_Egg_Item_Bp4_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:GoldSipehaStatue_Pickup_2": {
+    "class": "/Game/Items/Treasure/SipehaStatue/GoldSipehaStatue_Pickup.GoldSipehaStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:GoldWodasoStatue_Pickup_2": {
+    "class": "/Game/Items/Treasure/WodasoStatue/GoldWodasoStatue_Pickup.GoldWodasoStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:JigekiStatueGold_Pickup_2": {
+    "class": "/Game/Items/Treasure/JigekiStatue/JigekiStatueGold_Pickup.JigekiStatueGold_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Lobster_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:MysticalMirror_Pickup_2": {
+    "class": "/Game/Items/Treasure/MysticalMirror/MysticalMirror_Pickup.MysticalMirror_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Potion_Lizer_06_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Potion_Lizer_5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Potion_Lizer_8": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:PuwemaGoldStatueTreasure_Pickup_2": {
+    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaGoldStatueTreasure_Pickup.PuwemaGoldStatueTreasure_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Sci_Chest_5": {
+    "class": "/Game/Props/Chest_00/Castle_Chest_00_BP.Castle_Chest_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:ScienceSecretWall2_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "600_Castle:SecretWall2_5": {
@@ -1575,6 +1479,74 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "600_Castle:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:SkullKeyRelic_BP3_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:SkullKeyRelic_BP5_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:SkullKeyRelic_BP6_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:Slimer_Gold_Spawner_2": {
+    "class": "/Game/Enemies/Slime_00/MetalVariants/Slimer_Gold_Spawner.Slimer_Gold_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:TimeSpellPocketWatch2__Pickup1_2": {
+    "class": "/Game/Items/Treasure/TimeSpellPocketWatch/TimeSpellPocketWatch2__Pickup1.TimeSpellPocketWatch2__Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "600_Castle:WeaponUpgradeUnlock_6_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_6_PickupBP.WeaponUpgradeUnlock_6_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "610_Castle_Ext:SkullKeyRelic_BP4_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "610_Castle_Ext:SkullKeyRelic_BP_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Chest4_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Chest5_5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:FancyCompass_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/FancyCompass/FancyCompass_2_Pickup1.FancyCompass_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:FishWife_Egg_Item_Bp4_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Lobster_UltChargeSpeedRelic2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Mimic_Red_Spawner_2": {
+    "class": "/Game/Enemies/Mimic/Red/Mimic_Red_Spawner.Mimic_Red_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Potion_Lizer_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:Rusted_Great_MorningStar_Pickup_2": {
+    "class": "/Game/Items/Weapons/RustedGreatMorningStar/Rusted_Great_MorningStar_Pickup.Rusted_Great_MorningStar_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "700_SZ_GR:SecretWall25": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
@@ -1587,8 +1559,144 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "740_SZ_Prison:SecretWall_2": {
+  "700_SZ_GR:SecretWall5_2": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:SipehaRune_GR_SZ": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:SipehaRune_GR_SZ2": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:SkullKeyRelic_BP12_6": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "700_SZ_GR:SkullKeyRelic_BP4_3": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:BookKey_00_FairyTales_BP_2": {
+    "class": "/Game/Items/KeyItems/BookKeys/FairyTales/BookKey_00_FairyTales_BP.BookKey_00_FairyTales_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:Chicken_Upgrade_Pedestal2_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:Potion_Lizer_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:SecretWall_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "710_SZ_AQ:SipehaRune_SZ_Aq": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:BookKey_00_Sipeha_BP": {
+    "class": "/Game/Items/KeyItems/BookKeys/Sipeha/BookKey_00_Sipeha_BP.BookKey_00_Sipeha_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:Potion_Lizer_07_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:SZlibegg": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:SecretWall23": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:SecretWall24": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:SipehaRune_SZ_Lib": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "720_SZ_LIB:SkullKeyRelic_BP_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "730_HOD:SkullKeyRelic_BP_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Chest2_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Chest3": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Chest_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Chicken_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Clams_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Clams_Upgrade_Pedestal4_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:FishWife_Egg_Item_Bp2_5": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:FishWife_Egg_Item_Bp3_8": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Fish_UpgradePedestal_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:HolyBone_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/HolyBone/HolyBone_2_Pickup1.HolyBone_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Lobster_Upgrade_Pedestal2_2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Meat_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:MysticalMirror_2_Pickup1_5": {
+    "class": "/Game/Items/Treasure/MysticalMirror/MysticalMirror_2_Pickup1.MysticalMirror_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:Potion_Lizer_10": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:ScienceSecretWall_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "740_SZ_Prison:SecretWall2_5": {
@@ -1603,8 +1711,144 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "760_SZ_AUT:SecretWall_2": {
+  "740_SZ_Prison:SecretWall6_2": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SecretWall_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SipehaRune_Prison": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SkullKeyRelic_BP11_11": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SkullKeyRelic_BP3_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:SkullKeyRelic_BP5_8": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "740_SZ_Prison:WeaponUpgradeUnlock_7_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_7_PickupBP.WeaponUpgradeUnlock_7_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:BookKey_00_Puwema_BP_2": {
+    "class": "/Game/Items/KeyItems/BookKeys/Puwema/BookKey_00_Puwema_BP.BookKey_00_Puwema_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:Chest34_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:Chest8_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:Clams_Upgrade_Pedestal4_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:JosamiEgg_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/JosamiEgg/JosamiEgg_2_Pickup1.JosamiEgg_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:Rusted_GreatAxe_Pickup_2": {
+    "class": "/Game/Items/Weapons/RustedGreatAxe/Rusted_GreatAxe_Pickup.Rusted_GreatAxe_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:SipehaRune_SZ_Maus2": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "750_SZ_MAUS2:SkullRelic_sz_maustree": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_Dekanima:OtherWorldSpear_Pickup_2": {
+    "class": "/Game/Items/Weapons/OtherWorldSpear/OtherWorldSpear_Pickup.OtherWorldSpear_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_Dekanima:SkullKeyRelic_BP23_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_Dekanima:SkullKeyRelic_BP2_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:AncientVintageBottle_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/AncientVintageBottle/AncientVintageBottle_2_Pickup1.AncientVintageBottle_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Chest2_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Chest_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Chicken_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Clams_Upgrade_Pedestal": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Clams_Upgrade_Pedestal5_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Fish_UpgradePedestal6_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:GrimoireInk_Pickup_2": {
+    "class": "/Game/Items/Consumables/Grimoire/Ink/GrimoireInk_Pickup.GrimoireInk_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Lobster_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Meat_Upgrade_Pedestal_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Potion_Lizer_07_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:Potion_Lizer_5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:QuartzWodasoStatue_Pickup_2": {
+    "class": "/Game/Items/Treasure/WodasoStatue/QuartzWodasoStatue_Pickup.QuartzWodasoStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:ROS_SipehaRune_BP": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:RitualSkull_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/RitualSkull/RitualSkull_2_Pickup1.RitualSkull_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:ScienceSecretWall_2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "760_SZ_AUT:SecretWall2_5": {
@@ -1615,15 +1859,131 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "760_SZ_AUT:SecretWall4_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
   "760_SZ_AUT:SecretWall43_5": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
   "760_SZ_AUT:SecretWall44_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:SecretWall4_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:SecretWall_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:SkullKeyRelic_BP_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:WeaponUpgradeUnlock_8_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_8_PickupBP.WeaponUpgradeUnlock_8_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "760_SZ_AUT:ros_egg": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chest3_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chest4_5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chest5_8": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chest6_11": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chest7_14": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Chicken_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:CitrineJigekiStatue_Pickup_2": {
+    "class": "/Game/Items/Treasure/JigekiStatue/CitrineJigekiStatue_Pickup.CitrineJigekiStatue_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Clams_Upgrade_Pedestal2_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:FishWife_Egg_Item_Bp3_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:FishWife_Egg_Item_Bp4_5": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:FishWife_Egg_Item_Bp5_8": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:FishWife_Egg_Item_Bp6_11": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Fish_UpgradePedestal2_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Fish_UpgradePedestal3_5": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:GenieLamp_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/GenieLamp/GenieLamp_2_Pickup1.GenieLamp_2_Pickup1_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Lobster_Upgrade_Pedestal2_2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Meat_Upgrade_Pedestal2_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Potion_Lizer_2": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:Potion_Lizer_5": {
+    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:RottenChalice_Pickup_2": {
+    "class": "/Game/Items/Treasure/RottenChalice/RottenChalice_Pickup.RottenChalice_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:ScienceRoomDoor": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:SecretWall10_14": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:SecretWall11_17": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:SecretWall12_20": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "770_SZ_Swamp:SecretWall5": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
@@ -1643,336 +2003,168 @@
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "770_SZ_Swamp:SecretWall10_14": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SipehaRune_Swamp": {
+    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "770_SZ_Swamp:SecretWall11_17": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SkullKeyRelic_BP18_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "770_SZ_Swamp:SecretWall12_20": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SkullKeyRelic_BP2_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall13_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SkullKeyRelic_BP3_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall14_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SkullKeyRelic_BP4_8": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall15_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:SkullKeyRelic_BP5_11": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall17_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "770_SZ_Swamp:WeaponUpgradeUnlock_10_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_10_PickupBP.WeaponUpgradeUnlock_10_PickupBP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall38_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+  "775_JigekiTemple:FishWife_Egg_Item_Bp2_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:SecretWall39_5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:SecretWall2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:SecretWall3": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "800_FinalZone:SecretWall4_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "125_GR_CubeHall:BookKey_00_Alchemy_BP_2": {
-    "class": "/Game/Items/KeyItems/BookKeys/Alchemy/BookKey_00_Alchemy_BP.BookKey_00_Alchemy_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Librarian_NPC_BP": {
-    "class": "/Game/NPCs/Librarian/Librarian_NPC_BP.Librarian_NPC_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:BookKey_00_DamsAndWeirs_BP": {
-    "class": "/Game/Items/KeyItems/BookKeys/DamsAndWeirs/BookKey_00_DamsAndWeirs_BP.BookKey_00_DamsAndWeirs_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "710_SZ_AQ:BookKey_00_FairyTales_BP_2": {
-    "class": "/Game/Items/KeyItems/BookKeys/FairyTales/BookKey_00_FairyTales_BP.BookKey_00_FairyTales_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:LostLibrarian_Spawner_BP": {
-    "class": "/Game/Enemies/Boner_00/Skeletons24/Standard/LostLibrarian_Spawner_BP.LostLibrarian_Spawner_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:BookKey_00_QueerRomance_BP": {
-    "class": "/Game/Items/KeyItems/BookKeys/QueerRomance/BookKey_00_QueerRomance_BP.BookKey_00_QueerRomance_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Grimoire_Pickup_BP_2": {
-    "class": "/Game/Items/Consumables/Grimoire/Grimoire_Pickup_BP.Grimoire_Pickup_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:GrimoireInk_Pickup_2": {
-    "class": "/Game/Items/Consumables/Grimoire/Ink/GrimoireInk_Pickup.GrimoireInk_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:AncientVintageBottle_Pickup_2": {
-    "class": "/Game/Items/Treasure/AncientVintageBottle/AncientVintageBottle_Pickup.AncientVintageBottle_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:AncientVintageBottle_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/AncientVintageBottle/AncientVintageBottle_2_Pickup1.AncientVintageBottle_2_Pickup1_C",
+  "775_JigekiTemple:SZ_BoringDoor_00_BP9": {
+    "class": "/Game/RuinsLevel/SecretZones/SZ_BoringDoor_00_BP.SZ_BoringDoor_00_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:AncientVintageBottle_3_Pickup1_2": {
     "class": "/Game/Items/Treasure/AncientVintageBottle/AncientVintageBottle_3_Pickup1.AncientVintageBottle_3_Pickup1_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:TimeSpellPocketWatch2__Pickup1_2": {
-    "class": "/Game/Items/Treasure/TimeSpellPocketWatch/TimeSpellPocketWatch2__Pickup1.TimeSpellPocketWatch2__Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:CellPhone_Pickup_2": {
-    "class": "/Game/Items/Treasure/CellPhone/CellPhone_Pickup.CellPhone_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:CharmingJar_Pickup": {
-    "class": "/Game/Items/Treasure/CharmingJar/CharmingJar_Pickup.CharmingJar_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:CitrineJigekiStatue_Pickup_2": {
-    "class": "/Game/Items/Treasure/JigekiStatue/CitrineJigekiStatue_Pickup.CitrineJigekiStatue_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:RitualSkull_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/RitualSkull/RitualSkull_2_Pickup1.RitualSkull_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "310_LIB_exterior:Monocle_Gargoyle_Spawner_2": {
-    "class": "/Game/Enemies/Gargler_00/Monocle_Gargoyle_Spawner.Monocle_Gargoyle_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:FancyCompass_Pickup_2": {
-    "class": "/Game/Items/Treasure/FancyCompass/FancyCompass_Pickup.FancyCompass_Pickup_C",
+  "780_SZ_Depths:BellTreasure_2_Pickup1_2": {
+    "class": "/Game/Items/Treasure/BellTreasure/BellTreasure_2_Pickup1.BellTreasure_2_Pickup1_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:CharmingJar_2_Pickup_2": {
     "class": "/Game/Items/Treasure/CharmingJar/CharmingJar_2_Pickup.CharmingJar_2_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:GenieLamp_Pickup": {
-    "class": "/Game/Items/Treasure/GenieLamp/GenieLamp_Pickup.GenieLamp_Pickup_C",
+  "780_SZ_Depths:Chest10_5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "140_GR_ShopIsleOnly:Pendant_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/Pendant/Pendant_2_Pickup1.Pendant_2_Pickup1_C",
+  "780_SZ_Depths:Chest11_11": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "210_AQ_underground:ChickenBossNecklace_Pickup_2": {
-    "class": "/Game/Items/Treasure/ChickenBossNecklace/ChickenBossNecklace_Pickup.ChickenBossNecklace_Pickup_C",
+  "780_SZ_Depths:Chest12_14": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:Slimer_Gold_Spawner_2": {
-    "class": "/Game/Enemies/Slime_00/MetalVariants/Slimer_Gold_Spawner.Slimer_Gold_Spawner_C",
+  "780_SZ_Depths:Chest14_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:JigekiStatueGold_Pickup_2": {
-    "class": "/Game/Items/Treasure/JigekiStatue/JigekiStatueGold_Pickup.JigekiStatueGold_Pickup_C",
+  "780_SZ_Depths:Chest15_5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "210_AQ_underground:Fishman_Boss_Crown_Pickup": {
-    "class": "/Game/Items/Treasure/Fishman_Boss_Crown/Fishman_Boss_Crown_Pickup.Fishman_Boss_Crown_Pickup_C",
+  "780_SZ_Depths:Chest31_2": {
+    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:PuwemaGoldStatueTreasure_Pickup_2": {
-    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaGoldStatueTreasure_Pickup.PuwemaGoldStatueTreasure_Pickup_C",
+  "780_SZ_Depths:Chest32": {
+    "class": "/Game/Props/Chest_00/Josami_Des_Chest_BP.Josami_Des_Chest_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "300_LIB:JewelledGoldRattyBug_Pickup": {
-    "class": "/Game/Items/Treasure/JewelledRattyBug/JewelledGoldRattyBug_Pickup.JewelledGoldRattyBug_Pickup_C",
+  "780_SZ_Depths:Chest33_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "200_AQ:RibberBoss_Tiara_Pickup_2": {
-    "class": "/Game/Items/Treasure/RibberBoss_Tiara/RibberBoss_Tiara_Pickup.RibberBoss_Tiara_Pickup_C",
+  "780_SZ_Depths:Chest35_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:GoldSipehaStatue_Pickup_2": {
-    "class": "/Game/Items/Treasure/SipehaStatue/GoldSipehaStatue_Pickup.GoldSipehaStatue_Pickup_C",
+  "780_SZ_Depths:Chest6_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "500_AUT:AggroLizard_Berserk_Spawner_2": {
-    "class": "/Game/Enemies/Lizer_00/AggroLizard_Berserk_Spawner.AggroLizard_Berserk_Spawner_C",
+  "780_SZ_Depths:Chest7_5": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "600_Castle:GoldWodasoStatue_Pickup_2": {
-    "class": "/Game/Items/Treasure/WodasoStatue/GoldWodasoStatue_Pickup.GoldWodasoStatue_Pickup_C",
+  "780_SZ_Depths:Chest9_2": {
+    "class": "/Game/Props/Chest_00/Chest.Chest_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:BellTreasure_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/BellTreasure/BellTreasure_2_Pickup1.BellTreasure_2_Pickup1_C",
+  "780_SZ_Depths:Chest_Merchant_2": {
+    "class": "/Game/Props/Chest_00/Chest_Merchant.Chest_Merchant_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Chicken_Upgrade_Pedestal4_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Chicken_Upgrade_Pedestal5_2": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Clams_Upgrade_Pedestal6_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Clams_Upgrade_Pedestal7_2": {
+    "class": "/Game/Items/Upgrades/Clams_Upgrade/Clams_Upgrade_Pedestal.Clams_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:FishWife_Egg_Item_Bp10_15": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:FishWife_Egg_Item_Bp11_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:FishWife_Egg_Item_Bp7_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:FishWife_Egg_Item_Bp8_5": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:FishWife_Egg_Item_Bp9_8": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Fish_UpgradePedestal4_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:Fish_UpgradePedestal5_2": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:GoldCrab_Pickup_2": {
     "class": "/Game/Items/Treasure/GoldCrab/GoldCrab_Pickup.GoldCrab_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "450_MAUS_darkmaze:HolyBone_Pickup_2": {
-    "class": "/Game/Items/Treasure/HolyBone/HolyBone_Pickup.HolyBone_Pickup_C",
+  "780_SZ_Depths:Lobster_Upgrade_Pedestal3": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:PuwemaJadeStatue_Treasure_Pickup_2": {
-    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaJadeStatue_Treasure_Pickup.PuwemaJadeStatue_Treasure_Pickup_C",
+  "780_SZ_Depths:Lobster_Upgrade_Pedestal4_2": {
+    "class": "/Game/Items/Upgrades/Lobster_Upgrade/Lobster_Upgrade_Pedestal.Lobster_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "780_SZ_Depths:josamiegg": {
-    "class": "/Game/Items/Treasure/JosamiEgg/JosamiEgg_Pickup.JosamiEgg_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "140_GR_ShopIsleOnly:Pendant_Pickup_2": {
-    "class": "/Game/Items/Treasure/Pendant/Pendant_Pickup.Pendant_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:MechArm_Pickup_2": {
-    "class": "/Game/Items/Treasure/MechArm/MechArm_Pickup.MechArm_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:MysticalMirror_Pickup_2": {
-    "class": "/Game/Items/Treasure/MysticalMirror/MysticalMirror_Pickup.MysticalMirror_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "750_SZ_MAUS2:JosamiEgg_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/JosamiEgg/JosamiEgg_2_Pickup1.JosamiEgg_2_Pickup1_C",
+  "780_SZ_Depths:Meat_Upgrade_Pedestal3_2": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:OnyxSipehaStatue_Pickup_2": {
     "class": "/Game/Items/Treasure/SipehaStatue/OnyxSipehaStatue_Pickup.OnyxSipehaStatue_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:PlushRatty_Pickup_2": {
-    "class": "/Game/Items/Treasure/PlushRatty/PlushRatty_Pickup.PlushRatty_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:RottenChalice_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/RottenChalice/RottenChalice_2_Pickup1.RottenChalice_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:QuartzWodasoStatue_Pickup_2": {
-    "class": "/Game/Items/Treasure/WodasoStatue/QuartzWodasoStatue_Pickup.QuartzWodasoStatue_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:FancyCompass_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/FancyCompass/FancyCompass_2_Pickup1.FancyCompass_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:RottenChalice_Pickup_2": {
-    "class": "/Game/Items/Treasure/RottenChalice/RottenChalice_Pickup.RottenChalice_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:BellTreasure_Pickup_2": {
-    "class": "/Game/Items/Treasure/BellTreasure/BellTreasure_Pickup.BellTreasure_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:EnemySpawner2": {
-    "class": "/Game/Enemies/EnemySpawner.EnemySpawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Slimer_Metal_Spawner": {
-    "class": "/Game/Enemies/Slime_00/MetalVariants/Slimer_Metal_Spawner.Slimer_Metal_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:JewelledSilverFish_Pickup": {
-    "class": "/Game/Items/Treasure/JewelledFish/JewelledSilverFish_Pickup.JewelledSilverFish_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:JigekiStatueSilver_Pickup": {
-    "class": "/Game/Items/Treasure/JigekiStatue/JigekiStatueSilver_Pickup.JigekiStatueSilver_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:FishManerSpawner17": {
-    "class": "/Game/Enemies/FishManer_00/FishManerSpawner_Base.FishManerSpawner_Base_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "790_SG:TimeSpellPocketWatch_Pickup_2": {
-    "class": "/Game/Items/Treasure/TimeSpellPocketWatch/TimeSpellPocketWatch_Pickup.TimeSpellPocketWatch_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "400_MAUS_entrance:PuwemaSilverStatueTreasure_Pickup2": {
-    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaSilverStatueTreasure_Pickup.PuwemaSilverStatueTreasure_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:EnemySpawner": {
-    "class": "/Game/Enemies/EnemySpawner.EnemySpawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "510_AUT_droptunnel:SilverSipehaStatue_Pickup": {
-    "class": "/Game/Items/Treasure/SipehaStatue/SilverSipehaStatue_Pickup.SilverSipehaStatue_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:AggroLizard_Ironskin_Spawner": {
-    "class": "/Game/Enemies/Lizer_00/AggroLizard_IronSkin_Spawner.AggroLizard_IronSkin_Spawner_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:PuwemaSilverStatueTreasure_Pickup_2": {
-    "class": "/Game/Items/Treasure/WodasoStatue/SilverWodasoStatue_Pickup.SilverWodasoStatue_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:WodasoCross_Pickup": {
-    "class": "/Game/Items/Treasure/WodasoCross/WodasoCross_Pickup.WodasoCross_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:HolyBone_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/HolyBone/HolyBone_2_Pickup1.HolyBone_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:MysticalMirror_2_Pickup1_5": {
-    "class": "/Game/Items/Treasure/MysticalMirror/MysticalMirror_2_Pickup1.MysticalMirror_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:GenieLamp_2_Pickup1_2": {
-    "class": "/Game/Items/Treasure/GenieLamp/GenieLamp_2_Pickup1.GenieLamp_2_Pickup1_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:GameConsole_Pickup_2": {
-    "class": "/Game/Items/Treasure/GameConsole/GameConsole_Pickup.GameConsole_Pickup_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:Potion_Lizer_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "710_SZ_AQ:Potion_Lizer_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "720_SZ_LIB:Potion_Lizer_07_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:Potion_Lizer_10": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Potion_Lizer_07_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:Potion_Lizer_5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Potion_Lizer_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:Potion_Lizer_5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:Potion_Lizer_07_2": {
@@ -1987,192 +2179,8 @@
     "class": "/Game/Enemies/Lizer_00/Potion_Lizer_07.Potion_Lizer_07_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "100_GR:Lizer_Potion_Spawner": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Lizer_Potion_Spawner2_5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Lizer_Potion_Spawner3": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Lizer_Potion_Spawner5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:Lizer_Potion_Spawner6": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:Lizer_Potion_Spawner8": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "130_GR_outerisles:Lizer_Potion_Spawner9": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "140_GR_ShopIsleOnly:Lizer_Potion_Spawner4": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "140_GR_ShopIsleOnly:Lizer_Potion_Spawner7": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_01.Potion_Lizer_01_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Potion_Lizer_06_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Potion_Lizer_5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:Potion_Lizer_8": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_06.Potion_Lizer_06_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Potion_Lizer_03": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Potion_Lizer_4": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Potion_Lizer_5": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_03.Potion_Lizer_03_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "200_AQ:Potion_Lizer_3": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Potion_Lizer_02": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:Potion_Lizer_6": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_02.Potion_Lizer_02_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Potion_Lizer_05_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Potion_Lizer_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Potion_Lizer_3": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:Potion_Lizer_4": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_05.Potion_Lizer_05_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:Potion_Lizer_04": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Potion_Lizer_2": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:Potion_Lizer_7": {
-    "class": "/Game/Enemies/Lizer_00/Potion_Lizer_04.Potion_Lizer_04_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:ScienceSecretWall_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall8": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "100_GR:SecretWall18_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "110_GR_dungeon:SecretWall21": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "210_AQ_underground:ScienceSecretWall2_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:Lib_Checkpoint_Gate_SM_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:ScienceSecretWall3_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:SecretWall13": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "420_MAUS_mid:ScienceSecretWall2_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SecretWall30": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "450_MAUS_darkmaze:SuperCubePuzzleDoor": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "500_AUT:ScienceSecretWall_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "600_Castle:ScienceSecretWall2_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "700_SZ_GR:SecretWall5_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:ScienceSecretWall_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "740_SZ_Prison:SecretWall6_2": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:ScienceSecretWall_2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:ScienceRoomDoor": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "770_SZ_Swamp:SecretWall5": {
-    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "775_JigekiTemple:SZ_BoringDoor_00_BP9": {
-    "class": "/Game/RuinsLevel/SecretZones/SZ_BoringDoor_00_BP.SZ_BoringDoor_00_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:ScienceRoomDoor2": {
-    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+  "780_SZ_Depths:PuwemaJadeStatue_Treasure_Pickup_2": {
+    "class": "/Game/Items/Treasure/PuwemaStatueTreasure/PuwemaJadeStatue_Treasure_Pickup.PuwemaJadeStatue_Treasure_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:SG_Gate_3": {
@@ -2189,10 +2197,6 @@
   },
   "780_SZ_Depths:SG_Gate_7": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "780_SZ_Depths:SZ_BoringDoor_00_BP_2": {
-    "class": "/Game/RuinsLevel/SecretZones/SZ_BoringDoor_00_BP.SZ_BoringDoor_00_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
   "780_SZ_Depths:SZ_BoringDoor_00_BP2": {
@@ -2223,64 +2227,128 @@
     "class": "/Game/RuinsLevel/SecretZones/SZ_BoringDoor_00_BP.SZ_BoringDoor_00_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
+  "780_SZ_Depths:SZ_BoringDoor_00_BP_2": {
+    "class": "/Game/RuinsLevel/SecretZones/SZ_BoringDoor_00_BP.SZ_BoringDoor_00_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:ScienceRoomDoor2": {
+    "class": "/Game/Blueprints/ScienceSecretWall.ScienceSecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall13_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall14_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall15_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall17_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall38_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SecretWall39_5": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP10_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP17_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP6_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP7_5": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP8_11": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:SkullKeyRelic_BP9_14": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:WeaponUpgradeUnlock_9_PickupBP_2": {
+    "class": "/Game/Items/KeyItems/ScientistUpgrades/WeaponUpgradeUnlock_9_PickupBP.WeaponUpgradeUnlock_9_PickupBP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:josamiegg": {
+    "class": "/Game/Items/Treasure/JosamiEgg/JosamiEgg_Pickup.JosamiEgg_Pickup_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "780_SZ_Depths:meat_Upgrade_Pedestal4": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:Chicken_Upgrade_Pedestal": {
+    "class": "/Game/Items/Upgrades/Chicken_Upgrade/Chicken_Upgrade_Pedestal.Chicken_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:FishWife_Egg_Item_Bp_2": {
+    "class": "/Game/Items/KeyItems/Egg/FishWife_Egg_Item_Bp.FishWife_Egg_Item_Bp_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:Fish_UpgradePedestal": {
+    "class": "/Game/Items/Upgrades/Fish_Upgrade/Fish_UpgradePedestal.Fish_UpgradePedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:Meat_Upgrade_Pedestal": {
+    "class": "/Game/Items/Upgrades/Meat_Upgrade/Meat_Upgrade_Pedestal.Meat_Upgrade_Pedestal_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:Mimic_SZ_Spawner": {
+    "class": "/Game/Enemies/Mimic/Mimic_SZ_Spawner.Mimic_SZ_Spawner_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:SG_Chest_BP2_5": {
+    "class": "/Game/Props/Chest_00/SG_Chest_BP.SG_Chest_BP_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:SecretWall2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
+  "790_SG:SecretWall3": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
+    "source": "v1.01.07 cooked map export table"
+  },
   "790_SG:SecretWall_2": {
     "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "770_SZ_Swamp:SipehaRune_Swamp": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+  "790_SG:SkullKeyRelic_SG_1": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "750_SZ_MAUS2:SipehaRune_SZ_Maus2": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+  "790_SG:TimeSpellPocketWatch_Pickup_2": {
+    "class": "/Game/Items/Treasure/TimeSpellPocketWatch/TimeSpellPocketWatch_Pickup.TimeSpellPocketWatch_Pickup_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "700_SZ_GR:SipehaRune_GR_SZ": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+  "800_FinalZone:SecretWall4_2": {
+    "class": "/Game/Blueprints/SecretWall.SecretWall_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "700_SZ_GR:SipehaRune_GR_SZ2": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+  "800_FinalZone:SkullKeyRelic_BP_2": {
+    "class": "/Game/Items/KeyItems/SecretRelicKey/SkullKeyRelic_BP.SkullKeyRelic_BP_C",
     "source": "v1.01.07 cooked map export table"
   },
-  "740_SZ_Prison:SipehaRune_Prison": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
+  "VideoConfigMap:Chest_Merchant2": {
+    "class": "/Game/Props/Chest_00/Chest_Merchant.Chest_Merchant_C",
     "source": "v1.01.07 cooked map export table"
-  },
-  "720_SZ_LIB:SipehaRune_SZ_Lib": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "710_SZ_AQ:SipehaRune_SZ_Aq": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "760_SZ_AUT:ROS_SipehaRune_BP": {
-    "class": "/Game/RuinsLevel/Mausoleum/QueensGrave/PTSeal_SipehaRune_BP.PTSeal_SipehaRune_BP_C",
-    "source": "v1.01.07 cooked map export table"
-  },
-  "300_LIB:LIB_BookRecepticle_BP2": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
-  },
-  "300_LIB:LIB_BookRecepticle_BP3": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
-  },
-  "300_LIB:LIB_BookRecepticle_BP4": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
-  },
-  "300_LIB:LIB_BookRecepticle_BP5": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
-  },
-  "300_LIB:LIB_BookRecepticle_BP6": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
-  },
-  "300_LIB:LIB_BookRecepticle_BP7": {
-    "class": "/Game/Items/KeyItems/BookKeys/LIB_BookRecepticle_BP.LIB_BookRecepticle_BP_C",
-    "source": "v1.01.07 cooked map export and SpecifiedKeys"
   }
 }

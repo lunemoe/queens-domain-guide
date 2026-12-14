@@ -5,7 +5,7 @@ local stages,byId={},{}
 local function add(chapter,id,title,need,steps,done,patterns,action,tip,extra)
     local d={id=id,chapter=chapter,title=title,kind="主线推进",patterns=patterns or{},
         actionKind=action or "interact",source=source,hint=steps[1],
-        detail={need=need,steps=steps,done=done,tip=tip or "完成操作后，按 Ctrl+1 重新核对当前主线。"}}
+        detail={need=need,steps=steps,done=done,tip=tip or "完成操作后，按 Alt+1 重新核对当前主线。"}}
     for k,v in pairs(extra or{})do d[k]=v end
     d.itemPatterns={};d.actorPatterns={}
     for _,p in ipairs(d.patterns)do
@@ -72,7 +72,7 @@ add(2,"isle-beacon-2","港口青苔长阶：点亮剩余信标","完成水域后
 add(3,"tower-executioner","知识之塔前厅：骷髅刽子手","三处外部信标已点亮。",
     {"进入塔前厅，对付双斧骷髅刽子手，使用打击武器。","绕地毯躲投斧，风冲避开旋转，跃击结束后反击。","战后在前厅水晶存档；高处两张石像鬼嘴可用火球开秘密。"},"刽子手已击败并走通前厅。",{"Boner_ExecutionerMiniboss","ExecutionerMiniboss"},"fight")
 add(3,"tower-gargoyles","塔内阳台：只点亮 III 与 VII","已走通前厅、书库和陷阱地板路线。",
-    {"从前厅楼梯上行；陷阱地板可下去拿匕首并开升降梯捷径。","到编号阳台，手持苍焰火炬，只点亮 III（3）与 VII（7）。","开门后继续到楼梯间和羽翼祭坛。"},"编号门打开。",{"GarglerDecoy","Lib_Gargoyle","Gargler_Posed","UltraGem"},"fire","其它编号会召唤书虫；编号谜题与塔外三个信标分别核对。")
+    {"从前厅楼梯上行；陷阱地板可下去拿匕首并开升降梯捷径。","到编号阳台，手持苍焰火炬，只点亮 III（3）与 VII（7）。","开门后继续到楼梯间和羽翼祭坛。"},"编号门打开。",{"Gargler_TabletPose8","Gargler_TabletPose9","Gargoyle_Switch"},"fire","其它编号会召唤书虫；编号谜题与塔外三个信标分别核对。")
 add(3,"tower-storm","楼梯间与羽翼祭坛：取得风暴神石","III / VII 机关路线已走通。",
     {"转动楼梯，经楼梯间水晶和升降梯到羽翼祭坛。","与知识守护者 Wourha 交谈，沿回来的走廊继续到远处楼梯。","击败拦路曼提柯，取风暴神石；圣剑满能量后可用必杀。"},"背包有风暴神石。",{"/Upgrades/UltraGem/"})
 add(3,"archives-key","旋转上层楼梯：找布达恩","已取得风暴神石。",
@@ -124,7 +124,7 @@ add(6,"castle-cups","城堡机械房：圣杯破印器","从城堡前厅左翼�
 add(6,"castle-wands","上层公寓：权杖破印器","圣杯破印器。",
     {"用圣杯开图书馆南门，沿绿地毯进入上层公寓。","回祭坛路线，在休眠机器对面用圣杯开门，清理两台钻机取权杖破印器。","用权杖开绿地毯右端门进入餐厅。"},"背包有权杖破印器。",{"Castle_Key_Wand"})
 add(6,"castle-lords","粉色帷幔卧室：Obetda 与 Ubhaer","圣杯与权杖破印器。",
-    {"从餐厅回走，经过螺旋穿刺者，在走廊尽头用圣杯开门。","粉色帷幔床旁挑战城堡双领主。","Obetda 弱斩击、抗打击；Ubhaer 弱打击、抗穿刺。"},"城堡双领主已击败。",{"Lordly_Spiker","Fated_Wheeler","Obetda","Ubhaer"},"fight")
+    {"从餐厅回走，经过螺旋穿刺者，在走廊尽头用圣杯开门。","粉色帷幔床旁挑战城堡双领主；务必等两人完全下床进入场地后再攻击。","Obetda 弱斩击、抗打击；Ubhaer 弱打击、抗穿刺。"},"城堡双领主已击败。",{"Lordly_Spiker","Fated_Wheeler","Obetda","Ubhaer"},"fight","【防卡死提醒】先在水晶存档，等双领主下床再攻，切勿在床上抢攻导致穿模卡死。")
 add(6,"castle-swords","餐厅吧台：宝剑破印器","城堡双领主已击败。",
     {"回餐厅吧台，开后方宝箱取宝剑破印器。","乘吧台左侧栅格升降梯，用宝剑门推进到控制台和吊机路线。"},"背包有宝剑破印器。",{"Castle_Key_Sword"})
 add(6,"castle-pentacles","吊机控制台：星币破印器","宝剑破印器。",
@@ -137,46 +137,46 @@ add(6,"queen-first","首次女王战：梦境与海滩返回","城堡三组首�
     {"回城堡前厅存档，走西侧大楼梯中拱到红厅绿色台座。","装备常用武器，与女王对话选择拒绝，进行首次战斗。","剧情结束选择 Continue；会带着装备回海滩，继续追寻真正圣剑。"},"已看到首次女王结局并回到海滩。",{"Queen_Spawner_BP","Queen_Throne_BP","Queen_BP"},"fight","首次战后回海滩是后续主线，不代表全部流程结束。")
 add(7,"wodaso-lens","陵墓屋顶外：沃达索镜片","首次女王战后；四次以上风冲。",
     {"回陵墓屋顶，从海边高处越过石柱到屋顶外圆屋路线。","完成沃达索神像路线，取得沃达索镜片。","装备灵视面具，再沿线索进入罪之记录。"},"背包有沃达索镜片。",{"/RuneVisionAccessory/RuneVisionUnlock2."},"vision")
-add(7,"record-orbs","罪之记录：三颗奥布乔宝珠","沃达索镜片与灵视面具。",
-    {"从罪之记录存档的西侧入口路线，逐颗寻找三颗奥布乔宝珠。","把已找到宝珠放入升降梯路线对应机关，门上与背包一起核对。","走通升降梯后继续到绿色核心的奥布乔使者。"},"三颗宝珠已找到并走通升降梯。",{"/KeyItems/Ros_Orb/"},"vision")
+add(7,"record-orbs","罪之记录迷宫：北、西、南三颗宝珠","沃达索镜片与灵视面具；五次风冲可进入罪之记录。",
+    {"从树水晶返交汇，走进东书库，沿书架进入朝东砖拱；按固定方向穿拱寻找北、西、南三球。","三颗都是同一个 Ros_Orb_Item 的三个世界实体；北球、西球、南球分别拾取。","把三颗宝珠分别放入树旁三只碗，一碗一颗；确认树旁门打开再进升降梯书库。","宝珠可能离开背包；用三个世界实体拾取状态加三碗插入情况核对，不能按不同物品型号去重。"},"三个宝珠实体已取得并分别放入三碗，树旁门实际打开。",{"/KeyItems/Ros_Orb/"},"vision","三球同名；不能只按 distinct 物品型号统计，否则三颗会被算成一颗。")
 add(7,"record-herald","绿色核心：奥布乔使者","罪之记录三珠与升降梯路线。",
     {"到绿色核心展开根系的场地挑战奥布乔使者。","战后返回记录里的橙色火盆门，沿根系进入苍翠空洞。"},"奥布乔使者已击败并打开后续路线。",{"Herald","Okbujo","奥布乔"},"fight")
 add(7,"herald-reward","使者战后：对话领取回忆镜","奥布乔使者已击败。",
     {"靠近倒地使者的核心，与其交谈。","完整对话后领取回忆镜；战斗结束不等于奖励已领取。","回顶峰前室存档，乘梯下到三层橙火盆通道，再进苍翠空洞。"},"回忆镜已取得。",{"ROSDragon_Spawner","Dragon_Ros_BP","Dragon_ROS_DummyNPC"},"interact",nil,{includeCompleted=true})
-add(8,"verdant-blood-angel","苍翠空洞：血天使乔萨米","罪之记录出口已走通。",
-    {"从橙色火盆门沿根系到悬崖边缘水晶。","走湖边与建筑路线，准备补给后挑战血天使乔萨米。","战后领取血天使乔萨米钥匙，继续悬崖边缘上层升降梯。"},"背包有血天使乔萨米钥匙。",{"/KeyItems/JosamiKey_Red/","Josami_Des","BloodAngel"},"fight")
+add(8,"verdant-blood-angel","苍翠空洞：四位血天使与跪地圣殿骑士","已从罪之记录三层橙火盆通道抵达苍翠空洞。",
+    {"沿根系到悬崖边缘水晶；经断桥蓝藤与湖边路线到血池前补给。","血池中应对四位 Blood Angel Sisterhood，避开青白冲刺痕迹和血光束，离墙留空间。","战后见 Templar 跪地立即停手，与她交谈领取血天使乔萨米钥匙。","用钥匙取乔萨米大剑与蛋，保留钥匙，再回悬崖边缘乘上层升降梯。"},"四姐妹组战完成，跪地 Templar 对话已给血天使乔萨米钥匙。",{"/KeyItems/JosamiKey_Red/","Josami_Des","BloodAngel"},"fight","不要把捡到钥匙等同击杀任一血天使；战后停止攻击跪地者，交谈才发红钥匙。")
 add(9,"dungeon-rusted-key","遗忘地牢入口：锈蚀牢房钥匙","苍翠空洞悬崖边缘存档。",
     {"面朝橙色火盆，走两侧任一楼梯到上方暗拱，乘内侧升降梯。","上层出口宝箱取锈蚀牢房钥匙，沿岩脊绕火柱到圆坑。","先从高处清理黑色骷髅枪手，再降到方形烛光石沿。"},"背包有锈蚀牢房钥匙。",{"/PrisonKeys/Prison_key_1F"})
 add(9,"dungeon-corroded-key","绝望之坑与牢房：侵蚀牢房钥匙","锈蚀牢房钥匙；推荐先在地牢存档。",
     {"在烛光石沿用锈蚀钥匙开金锁门，沿牢房与上下层通道推进。","寻找侵蚀牢房钥匙，打开更深的牢房路线。","地牢困难敌人较多，按房间清理并利用捷径返回水晶。"},"背包有侵蚀牢房钥匙。",{"/PrisonKeys/Prison_key_2F"})
-add(9,"jigeki-upper-key","遗忘地牢深处：吉格基钥匙上部","两把牢房钥匙与地牢深层路线。",
-    {"继续清理地牢首领和牢房区域，寻找吉格基钥匙上部。","它与城堡桥下的下部、腐烂洞穴的中部共同用于吉格基路线。"},"已找到吉格基钥匙上部。",{"/JigekiKeys/JIgeki_Key_1"})
+add(9,"jigeki-upper-key","回陵墓蜘蛛洞：移动石柱内的吉格基上钥匙","可返回陵墓摇摇欲坠的楼梯间；入口移动石柱需启动。",
+    {"回陵墓摇摇欲坠的楼梯间，进入附近蜘蛛洞，找到上下移动的方形石柱。","柱不动时回陵墓入口大厅，面向神殿入口下左侧拉杆启动回路。","等石柱升到最高，走进它左侧露出的开口，踏上柱内小升降梯。","乘到底，在隐藏祭坛拾吉格基钥匙上部，击败 Bound Spiker 后乘同梯返回。"},"吉格基钥匙上部已从陵墓移动柱底祭坛取得。",{"/JigekiKeys/JIgeki_Key_1"},"interact","钥匙在陵墓蜘蛛洞，不在遗忘地牢；柱顶才露出左侧入口，先启柱再等它升起。")
 add(10,"rotting-middle-key","腐烂洞穴湖区：吉格基钥匙中部","从水域沉船对面洞穴进入腐烂巨树。",
     {"在腐烂巨树下存档，经湖畔与石建筑外通道到巨大仆从。","从岸上对付巨大仆从，战后到它嘴里的骷髅处取吉格基钥匙中部。","注意宝石诅咒会减少空中风冲，跨水前先解除状态。"},"已找到吉格基钥匙中部。",{"/JigekiKeys/JIgeki_Key_2"},"interact")
-add(10,"jigeki-lens","腐烂洞穴与吉格基神殿：镜片","吉格基钥匙上、中、下三部分。",
-    {"补齐城堡桥下的钥匙下部，完成腐烂洞穴后段与吉格基神殿路线。","取得吉格基镜片，用灵视面具寻找金色菱形符印。","回早期区域时可清除新的封印与腐烂来源。"},"背包有吉格基镜片。",{"/RuneVisionAccessory/RuneVisionUnlock4.","/JigekiKeys/JIgeki_Key_3"},"vision")
+add(10,"jigeki-lens","奥布穆尔四冠地洞：吉格基神殿与镜片","上、中、下三钥匙；四块礼仪石冠已取得并开启奥布穆尔地洞。",
+    {"缺下部时回远古城堡桥下岩洞祭坛取；缺上部回陵墓移动柱底；缺中部击败腐烂湖巨大仆从。","回奥布穆尔地表高台，四神像左到右按花序插礼仪石冠：红白白、白红白、白白白、白红红。","光束交汇后中央方地板打开，落入吉格基神殿；雕刻门中央金菱形放入上、中、下三把钥匙。","清 Homopiscium Priests 后绕柱击败 Irdunuub；战后与花纹地板上的 Irdunuub 对话领取吉格基镜片。"},"三钥匙门已打开，会众战后对话已取得吉格基镜片。",{"/RuneVisionAccessory/RuneVisionUnlock4.","/JigekiKeys/JIgeki_Key_3"},"vision","镜片由 Irdunuub 战后交谈领取；不要用“完成腐烂洞穴后段”代替四石冠与地洞门。")
+add(10,"sipeha-lens","腐烂堡垒上坡：普维玛神殿外西佩哈镜片","已通过腐烂洞穴四黑暗三角石板门，抵达摇摇欲坠的堡垒水晶。",
+    {"从摇摇欲坠的堡垒水晶走右上坡，到树处左转。","清根系旁秘术曼提柯与火盆石阶下的乔萨米看守，继续到残破中央雕像。","雕像下方宝箱领取西佩哈镜片；神殿门左箱可取普维玛祝福。","镜片留背包并装备灵视面具；它不依赖庭院五钥匙或石王路线。"},"已在普维玛神殿外残雕宝箱取得西佩哈镜片。",{"/RuneVisionAccessory/RuneVisionUnlock3."},"vision","镜片在上坡神殿外；不需要先打庭院石王或完成五喷泉。")
 add(11,"garden-entry","石化庭院：从祭坛星海进入","灵视面具；准备回收水域两把钥匙。",
     {"在任意羽翼祭坛选择目的地，星海出现时，在传送结束前走下石台外缘。","到石化庭院石屋水晶存档，激活对面祭坛。","继续探索石王和神像路线；带齐五种三叉戟钥匙。"},"已进入石化庭院并开启石屋存档。",{"StoneHut","Petrified","石屋"},"travel")
 add(11,"garden-trident-keys","庭院五钥匙：补齐红、紫、黑钥匙","蓝宝石与祖母绿可从水域钥匙台回收。",
-    {"红宝石：将三叉戟升到 5 级取得。","紫水晶：完成两种鸭子交付后，在 Umbada 商店花 15 古币购买。","缟玛瑙：继续石化庭院首领与神像路线取得。","五种钥匙用于庭院喷泉谜题，不要只统计同种钥匙的重复数量。"},"五种不同三叉戟钥匙都已找到。",{"/TridentKeys/TridentKey_02","/TridentKeys/TridentKey_03","/TridentKeys/TridentKey_04"})
-add(11,"sipeha-lens","石化庭院后段：西佩哈镜片","五种三叉戟钥匙与庭院路线。",
-    {"完成庭院后段神像、喷泉与首领路线，取得西佩哈镜片。","至此四种神镜片可用于后续隐藏标记和八座神像封印。"},"背包有西佩哈镜片。",{"/RuneVisionAccessory/RuneVisionUnlock3."},"vision")
+    {"红宝石：用三叉戟实际命中敌人升到 5 级，剑断后取得红宝石钥匙。","紫水晶：交石鸭开店、银鸭升 tier1、金鸭升 tier2，在 Umbada 商店花 15 古币购买。","缟玛瑙：从西北小屋四次风冲到石王 Ojjama，击败后靠近并交谈领取。","五种不同钥匙用于庭院喷泉谜题，不要只统计同种钥匙的重复数量。"},"五种不同三叉戟钥匙均已取得，石王战后缟玛瑙奖励已领取。",{"/TridentKeys/TridentKey_02","/TridentKeys/TridentKey_03","/TridentKeys/TridentKey_04"},"interact","缟玛瑙必须实际击败 Lost King Ojjama 并在倒地后交谈领取；只到圆台或只击败都不算领奖。")
 add(12,"eight-seals","最终回访：解除八座神像封印","灵视面具，四种镜片，五次风冲。",
-    {"八座封印可按任意顺序处理；按标记追踪尚未解除的神像。","腐烂洞穴瀑布路线：用吉格基镜片处理三个金菱形，再用火炬击中蛇口排水。","佩戴面具并携带对应镜片，靠近神像圆盘按互动键。","继续回访苍翠空洞、陵墓、庭院等旧区域，把八座封印补齐。"},"八座神像封印全部解除。",{"Wodaso_Rune_BP","Puwema_Rune_BP","SipehaRune_BP","Jigeki_Rune_BP"},"vision")
-add(13,"forge-akunra","普维玛神殿：锻造真圣剑阿昆拉","八座封印；圣剑恩杜与乌诺克残骸。",
-    {"回普维玛神殿的锻造路线，保留圣剑恩杜与乌诺克残骸。","完成锻造后领取真圣剑阿昆拉，确认背包中的真正圣剑。","阿昆拉解锁新的风冲和神圣必杀升级，再去女王前存档。"},"背包有真圣剑阿昆拉。",{"/Weapons/FlyingSwordTrue/","SecretSword","FlyingSwordTrue","普维玛"},"dialogue")
+    {"八座封印可按任意顺序处理；按标记追踪尚未解除的神像。","腐烂洞穴瀑布路线：用吉格基镜片处理三个金菱形，再用苍焰火炬等魔火伤害打破腐烂泉护盾并击毁泉体排水。","佩戴面具并携带对应镜片，靠近神像圆盘按互动键。","继续回访苍翠空洞、陵墓、庭院等旧区域，把八座封印补齐。"},"八座神像封印全部解除。",{"Wodaso_Rune_BP","Puwema_Rune_BP","SipehaRune_BP","Jigeki_Rune_BP"},"vision","CurseFountain_BP 初始护盾仅吃魔火伤害（MagicFireDamage），破盾后再打完 100 HP 即可排水。")
+add(13,"forge-akunra","普维玛净化祭坛：锻造并领取阿昆拉","八封印与神殿守门人完成；持有缚魂恩杜、乌诺克残骸、五颗风息宝石和风暴神石。",
+    {"若恩杜尚未进化，用圣剑恩杜实际命中敌人升到 10 级变为灵魂恩杜，再把灵魂恩杜练到 10 级。","确认保留乌诺克残骸、五颗风息宝石与风暴神石；从腐烂堡垒右上坡到普维玛神殿。","八绿灯门内先击败 Usunha 与 Wujomiod，进入苔覆盖的净化祭坛。","对苔石座互动献上材料，等待流程结束后领取真圣剑阿昆拉。"},"净化锻造完成，真圣剑阿昆拉已实际领取。",{"/Weapons/FlyingSwordTrue/","SecretSword","FlyingSwordTrue","普维玛"},"dialogue","普通恩杜须先进化为缚魂恩杜；原始祭坛未发现单独满级判定，等级不明时保留未知，不用未读等级阻挡路线。")
 add(13,"ending-2","结局二：驱散王国黑暗","真圣剑阿昆拉已锻造。",
-    {"在城堡前厅存档，进入女王前装备真圣剑阿昆拉。","从第一次命中开始，两阶段都使用阿昆拉。","片尾后 Continue 返回海滩，可继续其它结局与收集。"},"完成结局二。",{"Queen_Spawner_BP","Queen_Throne_BP","Queen_BP"},"fight","战前装备结局武器；战斗期间持续使用同一武器。")
-add(13,"eight-mementos","结局三准备：八份 NPC 回忆","回忆镜，四种镜片，完成相关 NPC 任务。",
-    {"用回忆镜在对应 NPC 离去位置收取八份回忆。","包括 Peha 棺旁、Gagi 厨房炉旁、Gius 原位置和 Wourha 研究室。","Gagi 需要交 60 张餐券；Wourha 需报告 100% 图鉴，灵魂西佩哈不计入该研究。","线条定位回忆物品或鬼魂所在位置；先完成该 NPC 的任务，再使用回忆镜。"},"八份回忆已找到。",{"/KeyItems/Memento_Content/","Memento_Pickup"},"interact")
+    {"在城堡前厅存档，进入女王前装备真圣剑阿昆拉。","从第一次命中开始，两阶段都使用阿昆拉（资产核对：P1 2600 HP / P2 5000 HP 均设 25% 专用剑阈值，即 650 / 1250）。","片尾后 Continue 返回海滩，可继续其它结局与收集。"},"完成结局二。",{"Queen_Spawner_BP","Queen_Throne_BP","Queen_BP"},"fight","战前装备结局武器；战斗期间持续使用同一武器以免未达专用剑阈值。")
+add(13,"eight-mementos","回忆镜八人回访：完整任务与领取回忆","Herald 战后回忆镜；可完成四神镜片、收集交付与图鉴研究。",
+    {"到每位 NPC 原位置使用回忆镜；见鬼魂后完整交谈并拾取回忆，镜子不会自动给回忆。","八位为 Ekonta、Aganmi、Erma、Wourha、Peha、Gagi、Gius、Ossi；每位独立完成唤灵→对话→领取。","Ekonta 需先完成八骑士灵魂到营地；Aganmi 交四船员项链；Peha 领普维玛镜片。","Gagi 累计 60 餐券；Erma 累计 50 奥尔贝瓦蛋并处理海王子；Ossi 交 10 数据模块。","Wourha 逐档报告 25/50/75/100% 图鉴（资产核对：西佩哈之魂标记 DoNotCountForBestiaryTotal，不计入 100% 分母）；Gius 在双恶魔战后回原坐处。","回忆物品可能已交祭坛；不能只按背包缺少判定未完成，也不要重复召同一鬼魂。"},"八位 NPC 的八份回忆均已领取或交付到对应祭坛。",{"/KeyItems/Memento_Content/","Memento_Pickup"},"interact","八位独立进度；已交付祭坛的回忆不留在背包，不能据此重复寻找。")
 add(13,"okbujo-judgement","四镜片隐藏祭坛：奥怖绝的审判","八份 NPC 回忆，四种镜片，灵视面具。",
     {"回紫色火炬通道，佩戴面具开食物盘旁秘密墙。","使用火盆壁龛右侧四个标记，经蓝拱、火焰和长鼻神像头顶风冲进高拱。","对准祭坛的回忆槽，分别献上八份回忆。","锻造结束后领取奥怖绝的审判（SpectralSword）；线条指向回忆槽或武器。"},"背包有奥怖绝的审判。",{"MementoRecepticle","/Weapons/SpectralSword/"},"interact")
 add(13,"ending-3","结局三：God Slayer","奥怖绝的审判。",
-    {"用奥怖绝的审判贯穿女王两阶段。","随后仍使用这把武器挑战西佩哈的灵魂。","战后与西佩哈互动，选择 Banish（放逐）；未完成特殊仪式时会自动放逐。"},"完成 God Slayer 结局。",{"Queen_Spawner_BP","SoulOfSipeha","Sipeha"},"fight")
+    {"用奥怖绝的审判贯穿女王两阶段（资产核对：P1 / P2 均设 25% 专用剑阈值，即 650 / 1250）。","随后仍使用这把武器挑战西佩哈的灵魂。","战后与西佩哈互动，选择 Banish（放逐）；未完成特殊仪式时会自动放逐。"},"完成 God Slayer 结局。",{"Queen_Spawner_BP","SoulOfSipeha","Sipeha"},"fight")
 add(13,"garden-69-skulls","结局四准备：69 个银刻骷髅","God Slayer 后 Continue；庭院五钥匙与四种镜片。",
     {"重返石化庭院，完成五钥匙喷泉和四镜片隐路，到 Strange Voices。","累计交付 69 个银刻骷髅，领取 40 与 50 数量奖励；门没开时休息后再查。","69 个完成后，从右侧电视取鸽子化石。"},"已取得鸽子化石并开启仪式路线。",{"Skull","StrangeVoices","Pigeon","银刻"},"dialogue")
-add(13,"ending-4","结局四：The Call From Beyond 与 Eat","69 骷髅奖励和奥怖绝的审判。",
-    {"沿电视伸出的丝线到圆圈，站在圈内完成 The Call From Beyond 仪式，约三分钟。","再次用奥怖绝的审判挑战女王与西佩哈灵魂。","战后与西佩哈互动，选择 Eat（吞噬）。"},"完成 Eat 结局。",{"Sipeha","Queen_Spawner_BP","Pigeon"},"fight")
+add(13,"ending-4","结局四：The Call From Beyond 与 Eat","69 骷髅门已开；奥怖绝的审判，电视房路线已到。",
+    {"若尚未进行仪式，进入 69 骷髅电视房，领取右侧电视鸽子化石，沿丝线走到地面圆圈。","站在圈内等待 The Call From Beyond 实际触发，攻略约三分钟；看实际过场与成就。","回城堡前厅保存进度，战前装备奥怖绝的审判，击败女王两形态与西佩哈灵魂。","战后与西佩哈互动，选择 Eat（吞噬）。","观看第四结局与片尾，Continue 或重载后核对实际结局证据。"},"The Call From Beyond 仪式已实际触发，Eat 结局与片尾已出现。",{"Sipeha","Queen_Spawner_BP","Pigeon"},"fight","交付、奖励、开门、化石、仪式和片尾是不同事实；鸽子化石到手不能证明仪式或结局完成。")
 add(13,"quest-crew","收集支线：Aganmi 四条船员项链","已见到水域营地 Aganmi。",
     {"沿沉船、断崖与水域路线找四名失散船员的项链。","取得后回 Aganmi 对话交付，缺少项链时追踪未获得物品。"},"四条船员项链已交付。",{"/RaiderNecklaceKey/","Aganmi"},"dialogue",nil,{optional=true})
 add(13,"quest-meals","收集支线：Gagi 60 张餐券","在各区域吃永久食物并拿餐券。",
@@ -186,6 +186,59 @@ add(13,"quest-eggs","收集支线：Erma 50 个奥尔贝瓦蛋","水域出口洞
 add(13,"quest-data","收集支线：奥西 10 个数据模块","已见到奥西实验室。",
     {"从旧岛、远古建筑、电力塔、城堡与隐区收取数据模块。","交给奥西领取阶段升级；能量电池和枪械升级继续按当前能力解锁。"},"10 个数据模块完成。",{"DataModule","Ossi","奥西"},"dialogue",nil,{optional=true})
 
+local STAGE_AREA = {
+    ["rusty-sword"]="100_GR", ["dagger-belt"]="100_GR", ["shrine-key"]="110_GR_dungeon",
+    ["first-wind"]="100_GR", ["shrine-rewards"]="100_GR", ["second-wind"]="100_GR",
+    ["azure-torch"]="310_LIB_exterior", ["isle-beacon-1"]="100_GR",
+    ["water-slates"]="200_AQ", ["open-water-door"]="200_AQ",
+    ["water-sapphire"]="210_AQ_underground", ["water-emerald"]="210_AQ_underground",
+    ["third-wind"]="210_AQ_underground", ["recover-trident-keys"]="210_AQ_underground",
+    ["water-three-key-vault"]="210_AQ_underground",
+    ["royal-yepo"]="210_AQ_underground", ["royal-erda"]="210_AQ_underground",
+    ["royal-wami"]="210_AQ_underground", ["dagoom-door"]="210_AQ_underground",
+    ["dagoom"]="210_AQ_underground", ["isle-beacon-3"]="200_AQ", ["isle-beacon-2"]="100_GR",
+    ["tower-executioner"]="300_LIB", ["tower-gargoyles"]="300_LIB", ["tower-storm"]="300_LIB",
+    ["archives-key"]="300_LIB", ["archives-door"]="300_LIB", ["necronomicon"]="300_LIB",
+    ["necro-acid-reward"]="300_LIB", ["tower-books"]="300_LIB",
+    ["mausoleum-wind-4"]="420_MAUS_mid", ["mausoleum-mask"]="420_MAUS_mid",
+    ["puwema-lens"]="420_MAUS_mid", ["puwema-sigils"]="450_MAUS_darkmaze",
+    ["mausoleum-demons"]="450_MAUS_darkmaze", ["gius-remains"]="450_MAUS_darkmaze",
+    ["ancient-entry"]="510_AUT_droptunnel", ["ancient-ossi"]="500_AUT",
+    ["shock-rifle"]="500_AUT", ["five-lamp-lock"]="500_AUT", ["cobalt-breaker"]="500_AUT",
+    ["tower-19"]="500_AUT", ["fifth-wind"]="500_AUT", ["tower-13"]="500_AUT",
+    ["ancient-besom"]="500_AUT", ["tower-10"]="500_AUT", ["saijha"]="610_Castle_Ext",
+    ["castle-cups"]="600_Castle", ["castle-wands"]="600_Castle", ["castle-lords"]="600_Castle",
+    ["castle-swords"]="600_Castle", ["castle-pentacles"]="600_Castle",
+    ["castle-dekanima"]="730_HOD", ["castle-automatons"]="600_Castle", ["queen-first"]="600_Castle",
+    ["wodaso-lens"]="510_AUT_droptunnel", ["record-entry"]="760_SZ_AUT",
+    ["record-orbs"]="760_SZ_AUT", ["record-herald"]="760_SZ_AUT", ["herald-reward"]="760_SZ_AUT",
+    ["verdant-blood-angel"]="780_SZ_Depths", ["dungeon-rusted-key"]="740_SZ_Prison",
+    ["dungeon-corroded-key"]="740_SZ_Prison", ["jigeki-upper-key"]="400_MAUS_entrance",
+    ["rotting-middle-key"]="770_SZ_Swamp", ["jigeki-bottom-key"]="500_AUT",
+    ["rotting-dark-slates"]="770_SZ_Swamp", ["obmuer-tiaras"]="200_AQ",
+    ["jigeki-lens"]="775_JigekiTemple", ["sipeha-lens"]="780_SZ_Depths",
+    ["garden-entry"]="790_SG", ["garden-trident-keys"]="790_SG",
+    ["garden-fountain"]="790_SG", ["garden-four-marks"]="790_SG",
+    ["eight-seals"]="780_SZ_Depths", ["temple-guardians"]="780_SZ_Depths",
+    ["forge-akunra"]="780_SZ_Depths", ["ending-2"]="600_Castle",
+    ["okbujo-judgement"]="420_MAUS_mid", ["ending-3"]="600_Castle",
+    ["garden-69-skulls"]="790_SG", ["call-from-beyond"]="800_FinalZone", ["ending-4"]="600_Castle",
+}
+local CHAPTER_TRAVEL = {
+    [1]="步行探索尼亚希德岛（按 F3 切「存档 / 传送」可找附近水晶或羽翼祭坛）",
+    [2]="从尼亚希德断桥双风冲进入奥布穆尔神殿，或用羽翼祭坛前往",
+    [3]="用羽翼祭坛回尼亚希德岛，从墓地高崖向北过桥进知识之塔大木门（三信标已开）",
+    [4]="在知识之塔布达恩旁用酸匕首破开肉瘤，过桥进入戴姆波陵墓",
+    [5]="从戴姆波陵墓父亲吉乌斯身后的金属通风竖井进入远古世界",
+    [6]="关闭三座电力塔后从远古世界跨城堡桥进入西拉特苏城堡前厅",
+    [7]="从戴姆波陵墓屋顶取沃达索镜片，再从远古波动枪塔二楼五风冲进罪业秘录",
+    [8]="从罪业秘录三层双橙火盆通道沿根系进入苍翠空洞",
+    [9]="从苍翠空洞悬崖边缘橙火盆上阶梯、乘升降梯进入遗忘地牢",
+    [10]="从奥布穆尔沉船对面洞穴进腐烂洞穴；四冠地洞在奥布穆尔地表高台",
+    [11]="在任意羽翼祭坛选目的地，星海出现传送结束前走下石台外缘进石化庭院",
+    [12]="按 Alt+H 查看八座封印所在区域，用羽翼祭坛逐个回访",
+    [13]="用羽翼祭坛前往对应神殿、陵墓隐藏祭坛、石化庭院或城堡前厅",
+}
 local function copy(d)
     local r={};for k,v in pairs(d)do r[k]=v end;return r
 end
@@ -222,7 +275,7 @@ return function(f,g,data)
     local function choose()
         local judgement=has("/Weapons/SpectralSword/")or(f.hasNamed and(f.hasNamed("奥怖绝的审判")or f.hasNamed("Okbujo's Judgement")))
         if judgement then
-            if has("/Artifacts/Pigeon_Fossil/")then return "ending-4"end
+            if has("/Artifacts/Pigeon_Fossil/")or flag("SkullRitualCompleted")then return "ending-4"end
             return "ending-3"
         end
         if flag("Ending2Complete")then
@@ -274,7 +327,7 @@ return function(f,g,data)
             if wind<5 then return "fifth-wind"end
             if towers[13]~=true then return "tower-13"end
             if towers[10]~=true then return "tower-10"end
-            if not dead({"Saijha","赛吉哈"})then return "saijha"end
+            if not flag("BridgeLordDead")and not dead({"Saijha","赛吉哈"})then return "saijha"end
             return "castle-cups"
         end
         if found("/KeyItems/KingSword_Remnant/")then
@@ -285,7 +338,7 @@ return function(f,g,data)
             if wind<4 then return "mausoleum-wind-4"end
             if not found("/RuneVisionAccessory/RuneVisionCharm.")then return "mausoleum-mask"end
             if not found("/RuneVisionAccessory/RuneVisionUnlock1.")then return "puwema-lens"end
-            local demons=dead({"Hellbat","Poenir"})and dead({"Hellbull","HellBull","Duenir"})
+            local demons=flag("DemonBossesKilled")or(dead({"Hellbat","Poenir"})and dead({"Hellbull","HellBull","Duenir"}))
             if (p.puwemaSigils or 0)<6 and not demons then return "puwema-sigils"end
             if not demons then return "mausoleum-demons"end
             return "gius-remains"
@@ -332,7 +385,7 @@ return function(f,g,data)
     for i,d in ipairs(stages)do g.catalogue[i]=copy(d)end
     g.main.source=source
     if g.main.id=="water-slates"then
-        g.main.hint="背包加门上已找到 "..math.min(4,(f.distinctCount or f.count)("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0)).." / 4 块；Ctrl+H 查看四块位置。"
+        g.main.hint="背包加门上已找到 "..math.min(4,(f.distinctCount or f.count)("/AquaDoorKey/AquaDoorKey_")+(p.slatesInserted or 0)).." / 4 块；Alt+H 查看四块位置。"
     elseif g.main.id=="recover-trident-keys"then
         g.main.keyPatterns={}
         for _,path in ipairs({"/TridentKeys/TridentKey_00","/TridentKeys/TridentKey_01"})do
@@ -372,7 +425,11 @@ return function(f,g,data)
     end
     for _,d in ipairs(g.catalogue)do
         if d.id=="garden-trident-keys"or d.id=="dungeon-rusted-key"or d.id=="dungeon-corroded-key"then d.optional=true end
+        if not d.areaMap and STAGE_AREA[d.id]then d.areaMap=STAGE_AREA[d.id]end
+        if not d.travelHint and d.chapter and CHAPTER_TRAVEL[d.chapter]then d.travelHint=CHAPTER_TRAVEL[d.chapter]end
     end
+    if not g.main.areaMap and STAGE_AREA[g.main.id]then g.main.areaMap=STAGE_AREA[g.main.id]end
+    if not g.main.travelHint and g.main.chapter and CHAPTER_TRAVEL[g.main.chapter]then g.main.travelHint=CHAPTER_TRAVEL[g.main.chapter]end
     g.summary=g.summary.." · 第 "..tostring(g.main.chapter or 1).." 章"
     return g
 end

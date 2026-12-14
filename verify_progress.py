@@ -11,7 +11,8 @@ local function map(values)
 end
 S={pawn={GetFullName=function()return "player"end},seenSave=1,itemSeen={}}
 save={address=1,IsValid=function()return true end,GetAddress=function(self)return self.address end,
- InventoryContents=map({}),NamedSaveData=map({}),Equipment=map({})}
+ InventoryContents=map({}),NamedSaveData=map({}),Equipment=map({}),
+ ShopPurchases=map({[{ToString=function()return "upgrade_energycap_half"end}]=1})}
 save.Reflection=function()return {GetProperty=function()return {IsValid=function()return true end}end}end
 local enemy={IsValid=function()return true end,GetFullName=function()return "boss"end}
 save.KilledEnemyCounts=map({[enemy]=1})
@@ -34,6 +35,7 @@ read()
 facts=lua.globals().S.progress
 assert facts.foundCount('/Memento_Content/')==2, 'Inserted memories are lost or double-counted'
 assert facts.kills.boss==3, 'Stale saved kill counts overwrite current kills'
+assert facts.shopPurchases['upgrade_energycap_half']==1, 'ShopPurchases was not read from active save'
 lua.globals().save.address=2
 read()
 assert lua.globals().scene.clearCalls==1, 'Changing saves retains the previous save world/history'

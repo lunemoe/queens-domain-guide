@@ -160,8 +160,19 @@ function UI.create(cfg)
             text(mode,bx+14*scale,by+40*scale,routeColor,1,bw-28*scale)
         else
             local action=s.activeGoal and s.activeGoal.noWorldTarget
-            text(action and "当前步骤：物品栏 / 武器升级"or s.scanning and "正在更新附近目标…"or "目标所在区域尚未载入或互动状态待确认",bx+14*scale,by+10*scale,C.white,1.3,bw-28*scale)
-            text(action and s.activeGoal.hint or s.followGoal and "Ctrl+H 查看具体路线与前置条件"or "F3 切换类别 · Ctrl+1 跟随主线",bx+14*scale,by+40*scale,C.muted,1,bw-28*scale)
+            local area=s.activeGoal and s.activeGoal.areaLabel
+            local travel=s.activeGoal and s.activeGoal.travelHint
+            local heading=action and "当前步骤：物品栏 / 武器升级"
+                or s.scanning and "正在更新附近目标…"
+                or area and ("请前往："..area.."（当前区域未载入）")
+                or "目标所在区域尚未载入或互动状态待确认"
+            local sub=action and s.activeGoal.hint
+                or travel and (travel.." · Alt+H 详看")
+                or area and ("请先抵达"..area.." · Alt+H 查看路线")
+                or s.followGoal and "Alt+H 查看具体路线与前置条件"
+                or "F3 切换类别 · Alt+1 跟随主线"
+            text(heading,bx+14*scale,by+10*scale,C.white,1.3,bw-28*scale)
+            text(sub,bx+14*scale,by+40*scale,C.muted,1,bw-28*scale)
         end
         local detailGoal=s.detailTaskIndex and s.guidance and s.guidance.catalogue[s.detailTaskIndex]
             or s.activeGoal or s.guidance and s.guidance.main
@@ -178,23 +189,33 @@ function UI.create(cfg)
                 for _,v in ipairs(wrap(value,aw-28*scale,1))do content[#content+1]={text=v,color=color}end
                 content[#content+1]={text="",color=C.muted}
             end
-            if detailCache and detailCache.detail==detail and detailCache.width==aw and detailCache.scale==scale then content=detailCache.content
+            if detailCache and detailCache.detail==detail and detailCache.area==goal.areaLabel and detailCache.loaded==goal.loaded and detailCache.progress==goal.progressText and detailCache.width==aw and detailCache.scale==scale then content=detailCache.content
             else
-                append(goal.title,C.white);append("前置条件："..detail.need,C.amber)
+                append(goal.title,C.white)
+                if goal.areaLabel then append("所在区域："..goal.areaLabel..(goal.loaded and "（已载入）"or "（未载入）"),C.interact)end
+                if goal.progressText and not(detail.need and detail.need:find(goal.progressText,1,true))then
+                    append("当前状态："..goal.progressText,goal.completed and C.green or C.interact)
+                end
+                append("前置条件："..detail.need,C.amber)
                 for i,step in ipairs(detail.steps)do append(i..". "..step,C.white)end
-                append("完成判据："..detail.done,C.green);append("易遗漏处："..detail.tip,C.muted)
-                detailCache={detail=detail,width=aw,scale=scale,content=content}
+                append("完成判据："..detail.done,C.green);append("易遗漏处："..detail.tip,C.amber)
+                detailCache={detail=detail,area=goal.areaLabel,loaded=goal.loaded,progress=goal.progressText,width=aw,scale=scale,content=content}
             end
             local count=math.max(1,math.floor((ah-90*scale)/(23*scale)))
-            s.guideScroll=math.max(0,math.min(s.guideScroll or 0,#content-count))
+            s.guideScroll=math.max(0,math.min(s.guideScroll or 0,math.max(0,#content-count)))
             if s.guideLayoutId~=goal.id then s.guideScroll=0;s.guideLayoutId=goal.id end
             box(ax,ay,aw,ah,nil,true);box(ax,ay,aw,3*scale,C.green)
             text("当前步骤详细攻略",ax+14*scale,ay+13*scale,C.green,1.35,aw-28*scale)
             local ry=ay+52*scale
-            for i=s.guideScroll+1,math.min(#content,s.guideScroll+count)do
+            local firstLine=s.guideScroll+1
+            local lastLine=math.min(#content,s.guideScroll+count)
+            for i=firstLine,lastLine do
                 text(content[i].text,ax+14*scale,ry,content[i].color,1,aw-28*scale);ry=ry+23*scale
             end
-            text("Ctrl+H 收起 · Ctrl+PgUp / PgDn 滚动",ax+14*scale,ay+ah-27*scale,C.muted,.9,aw-28*scale)
+            local footer=#content>count
+                and string.format("第 %d–%d / %d 行 · PgUp/PgDn 滚动 · Alt+H 收起",firstLine,lastLine,#content)
+                or "Alt+H 收起 · Alt+N 本区最近未完成"
+            text(footer,ax+14*scale,ay+ah-27*scale,C.muted,.9,aw-28*scale)
         elseif s.advice and s.guidance and not s.menu then
             local aw=math.min(465*scale,w*.36);local ax=w-aw-margin;local ay=195*scale
             local content={};local ah=75*scale
@@ -209,11 +230,11 @@ function UI.create(cfg)
             ah=math.min(ah+38*scale,h-ay-80*scale)
             box(ax,ay,aw,ah,nil,true);box(ax,ay,aw,3*scale,C.green)
             text("现在可以做什么",ax+14*scale,ay+13*scale,C.green,1.4,aw-28*scale)
-            text(s.guidance.summary.." · Ctrl+G 收起",ax+14*scale,ay+45*scale,C.muted,.95,aw-28*scale)
+            text(s.guidance.summary.." · Alt+G 收起",ax+14*scale,ay+45*scale,C.muted,.95,aw-28*scale)
             local ry=ay+77*scale
             for _,entry in ipairs(content)do
                 if ry+50*scale>ay+ah-32*scale then break end
-                text("Ctrl+"..entry.index.."  "..entry.goal.kind..(s.followGoal==entry.index and " · 正在跟随"or""),ax+14*scale,ry,C.green,1.03,aw-28*scale);ry=ry+25*scale
+                text("Alt+"..entry.index.."  "..entry.goal.kind..(s.followGoal==entry.index and " · 正在跟随"or""),ax+14*scale,ry,C.green,1.03,aw-28*scale);ry=ry+25*scale
                 for _,v in ipairs(entry.titles)do text(v,ax+14*scale,ry,C.white,1.12);ry=ry+24*scale end
                 if entry.expand then
                     for i=1,math.min(4,#entry.hint)do
@@ -224,32 +245,61 @@ function UI.create(cfg)
                 end
                 ry=ry+10*scale
             end
-            text("Ctrl+H 查看本步骤详细攻略",ax+14*scale,ay+ah-26*scale,C.muted,.85,aw-28*scale)
+            text("Alt+H 查看本步骤详细攻略",ax+14*scale,ay+ah-26*scale,C.muted,.85,aw-28*scale)
         end
         if s.menu then
-            local x,y=margin,195*scale;local mw=math.min(670*scale,w-margin*2)
-            local rowH=32*scale;local count=math.max(5,math.min(14,math.floor((h-y-180*scale)/rowH)))
-            local first=math.max(1,math.min(s.row-4,#s.rows-count+1));local mh=(count*32+152)*scale
-            box(x,y,mw,mh,nil,true);box(x,y,mw,3*scale,C.green)
-            text("QUEENS GUIDE",x+16*scale,y+13*scale,C.green,1.6,mw-32*scale)
-            text("↑↓ 选择 · ←→ 调整 · Enter 操作 · F1 关闭",x+16*scale,y+48*scale,C.muted,.98,mw-32*scale)
-            local valueW=180*scale
-            for i=first,math.min(#s.rows,first+count-1)do
-                local row=s.rows[i];local ry=y+(80+(i-first)*32)*scale
-                if i==s.row then box(x+8*scale,ry-3*scale,mw-16*scale,30*scale,C.selected)end
+            local x,y=margin,225*scale;local mw=math.min(690*scale,w-margin*2)
+            local tabs=s.menuTabs
+            local tabIndex=s.menuTab or 1
+            local hasTabs=tabs and #tabs>1
+            local headerH=hasTabs and 108 or 80
+            local rowH=32*scale;local count=math.max(5,math.min(13,math.floor((h-y-(headerH+100)*scale)/rowH)))
+            local rows=s.rows or{}
+            local onTabBar=hasTabs and s.row==0
+            local currentRow=onTabBar and 0 or math.max(1,math.min(s.row or 1,math.max(1,#rows)))
+            local first=onTabBar and 1 or math.max(1,math.min(currentRow-4,math.max(1,#rows-count+1)))
+            local mh=(count*32+headerH+72)*scale
+            local activeTab=hasTabs and tabs[tabIndex]or nil
+            local accent=activeTab and activeTab.id=="bulk"and C.amber or C.green
+            box(x,y,mw,mh,nil,true);box(x,y,mw,3*scale,accent)
+            text("QUEENS GUIDE",x+16*scale,y+12*scale,accent,1.55,mw-32*scale)
+            text(hasTabs and "Z / X 切分区 · ↑↓ 选择（顶栏 ←→ 切页）· Enter 操作 · F1 关闭"or "↑↓ 选择 · ←→ 调整 · Enter 操作 · F1 关闭",x+16*scale,y+44*scale,C.muted,.95,mw-32*scale)
+            if hasTabs then
+                local tw=(mw-32*scale)/#tabs
+                for ti,tab in ipairs(tabs)do
+                    local tx=x+16*scale+(ti-1)*tw
+                    local ty=y+70*scale
+                    local active=ti==tabIndex
+                    local tabColor=tab.id=="bulk"and C.amber or C.green
+                    if active then
+                        box(tx,ty,tw-6*scale,26*scale,C.selected)
+                        if onTabBar then box(tx,ty,tw-6*scale,3*scale,tabColor)end
+                    end
+                    local prefix=active and(onTabBar and "« "..ti.." "or "["..ti.."] ")or(ti.." ")
+                    local suffix=active and onTabBar and " »"or ""
+                    text(prefix..tab.title..suffix,tx+8*scale,ty+4*scale,active and tabColor or C.muted,.96,tw-18*scale)
+                end
+            end
+            local valueW=270*scale
+            for i=first,math.min(#rows,first+count-1)do
+                local row=rows[i];local ry=y+(headerH+(i-first)*32)*scale
+                if not onTabBar and i==currentRow then box(x+8*scale,ry-3*scale,mw-16*scale,30*scale,C.selected)end
                 local enabled=not row.enabled or row.enabled()
-                local c=not enabled and C.muted or i==s.row and C.green or C.white
-                text((i==s.row and "> "or "  ")..row[1],x+14*scale,ry,c,1.1,mw-valueW-36*scale)
+                local c=not enabled and C.muted or(not onTabBar and i==currentRow)and accent or C.white
+                text(((not onTabBar and i==currentRow)and "> "or "  ")..row[1],x+14*scale,ry,c,1.1,mw-valueW-36*scale)
                 local value=row[2]and row[2]()or row.permanent and "写入存档"or "执行"
                 text(value,x+mw-valueW,ry,row.permanent and C.amber or C.muted,.97,valueW-16*scale)
             end
-            local selected=s.rows[s.row]
-            local detail=selected.description or "按左 / 右或 Enter 操作当前项目。"
-            if s.pending and s.pending.row==s.row then detail="再次按 Enter 确认："..selected[1]end
-            local ry=y+(count*32+90)*scale
+            local selected=not onTabBar and rows[currentRow]or nil
+            local detail=onTabBar and "顶部分区栏：按 ← / → 切换分区，按 ↓ 或 Enter 进入下方列表（随时也可按 Z / X 切分区）。"
+                or selected and selected.description or "按左 / 右或 Enter 操作当前项目。"
+            local isPending=selected and s.pending and(s.pending.id and s.pending.id==selected.id or not s.pending.id and s.pending.row==currentRow)
+            if isPending then detail="再次按 Enter 确认："..selected[1]end
+            local ry=y+(headerH+count*32+10)*scale
             local lines=wrap(detail,mw-32*scale,.95)
-            for i=1,math.min(2,#lines)do text(lines[i],x+16*scale,ry+(i-1)*21*scale,s.pending and C.amber or C.muted,.95,mw-32*scale)end
-            text(string.format("%d / %d · PgUp / PgDn 翻页",s.row,#s.rows),x+16*scale,y+mh-24*scale,C.muted,.85,mw-32*scale)
+            for i=1,math.min(2,#lines)do text(lines[i],x+16*scale,ry+(i-1)*21*scale,(isPending or onTabBar)and accent or C.muted,.95,mw-32*scale)end
+            local footerMenu=onTabBar and "顶部分区栏 · ← / → 切页 · ↓ 进入列表"or string.format("%d / %d · Z/X 切分区 · PgUp/PgDn 翻页",currentRow,#rows)
+            text(footerMenu,x+16*scale,y+mh-24*scale,C.muted,.85,mw-32*scale)
         end
         local function label(value,px,py,color)
             local lw=math.min(245*scale,measure(value,.94)+18*scale);local lh=23*scale
@@ -307,11 +357,11 @@ function UI.create(cfg)
             text(title,x+14*scale,y+9*scale,C.green,1.3,ww-28*scale)
             local hint
             if info.actionKind=="fight"or info.actionKind=="mirror"then hint=info.hint
-            elseif info.actionKind=="vision"then hint=info.maskEquipped and("携带对应神镜片，对准标记按 "..(s.interactKey or "E").."；Ctrl+H 查看位置。")or "F1 菜单可装备已持有的面具；携带本阶段所需镜片。"
+            elseif info.actionKind=="vision"then hint=info.maskEquipped and("携带对应神镜片，对准标记按 "..(s.interactKey or "E").."；Alt+H 查看位置。")or "F1 菜单可装备已持有的面具；携带本阶段所需镜片。"
             elseif info.actionKind=="fire"then
-                hint=info.completed and "已出现火焰，主线将切换到下一步。"or info.torchEquipped and ("按 "..(s.altAttackKey or "鼠标右键").." 发射火球击中嘴部；点亮后会响钟。")or "打开装备菜单装上火炬，再切到手持；Ctrl+H 查看步骤。"
+                hint=info.completed and "已出现火焰，主线将切换到下一步。"or info.torchEquipped and ("按 "..(s.altAttackKey or "鼠标右键").." 发射火球击中嘴部；点亮后会响钟。")or "打开装备菜单装上火炬，再切到手持；Alt+H 查看步骤。"
             elseif info.hint then hint=info.hint
-            elseif info.canInteract==false then hint="检查钥匙、机关或任务条件；Ctrl+H 查看当前步骤。"
+            elseif info.canInteract==false then hint="检查钥匙、机关或任务条件；Alt+H 查看当前步骤。"
             else
                 local look=(info.heightMetres or 0)>1 and "抬头对准物品标记"or "将准星对准物品标记"
                 hint=(info.focused and "对准目标后"or look).."，按 "..(s.interactKey or "E")..(target.category=="loot"and " 拾取。"or " 互动。")
@@ -324,7 +374,7 @@ function UI.create(cfg)
             box(x,h-65*scale,ww,34*scale)
             text(s.toast,x+12*scale,h-58*scale,C.green,1.03,ww-24*scale)
         end
-        text("F1 菜单 · Ctrl+G 建议",w-270*scale,h-27*scale,C.muted,.92,250*scale)
+        text("F1 菜单 · Alt+G 建议 · Alt+N 近处任务",w-325*scale,h-27*scale,C.muted,.92,305*scale)
     end
     return renderer
 end

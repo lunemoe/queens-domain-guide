@@ -31,7 +31,7 @@ for i in range(1,len(catalogue)+1):
         lines.append(f'{j}. {stage.detail.steps[j]}')
     lines.extend(['',f'完成判据：{stage.detail.done}','',f'易遗漏处：{stage.detail.tip}',''])
 lines.extend(['## 任务与收集路线','',
-    'F1 → 任务分类 → 查看本类任务；Ctrl+J跟随所选任务，Ctrl+K跟随推荐任务，Ctrl+1恢复主线。',
+    'F1 → 任务浏览 → 任务分类；Alt+J 跟随所选任务，Alt+K 跟随推荐任务，Alt+N 跨分类跟随本区最近未完成，Alt+1 恢复主线。',
     '状态显示来自背包、交付计数与已载入机关。资料位置核对不能代替实机任务完成。',''])
 for group in guide.taskGroups.values():
     entries=[catalogue[index] for index in group.indices.values() if not catalogue[index].chapter]

@@ -4,6 +4,8 @@
 !/.gitattributes
 !/main.lua
 !/config.lua
+!/settings.lua
+!/menu.lua
 !/core.lua
 !/guidance.lua
 !/phases.lua

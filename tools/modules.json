@@ -1,6 +1,9 @@
 [
   "main.lua",
   "config.lua",
+  "settings.lua",
+  "menu.lua",
+  "warp.lua",
   "core.lua",
   "guidance.lua",
   "scene.lua",

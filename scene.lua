@@ -21,16 +21,25 @@ return function(cfg)
     local extraClasses,history,acquiredActors,observed={},{},{},{}
     local cache,classes,records,objectives,work={},{},{},{},nil
     local scene={metrics={queryMs=0,stepMaxMs=0,objects=0,completed=0}}
+    local function checkValid(o)return o:IsValid()end
     local function valid(o)
         if not o then return false end
-        local ok,result=pcall(function()return o:IsValid()end)
+        local ok,result=pcall(checkValid,o)
         return ok and result
+    end
+    local function getClass(o)return o:GetClass()end
+    local function getType(v)return v:type()end
+    local function toStr(v)return v:ToString()end
+    local function unwrap(value)
+        local ok,kind=pcall(getType,value)
+        if ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")then return value:get()end
+        return value
     end
     local function point(q)return {X=q.X,Y=q.Y,Z=q.Z}end
     local function distance(a,b)return math.sqrt((a.X-b.X)^2+(a.Y-b.Y)^2+(a.Z-b.Z)^2)end
     local function property(o,name)
         if not valid(o)then return end
-        local ok,cl=pcall(function()return o:GetClass()end)
+        local ok,cl=pcall(getClass,o)
         if not ok or not valid(cl)then return end
         local id=cl:GetAddress()
         classes[id]=classes[id]or{properties={}}
@@ -40,7 +49,7 @@ return function(cfg)
     end
     local function text(o,name)
         local value=property(o,name)
-        if value then local ok,s=pcall(function()return value:ToString()end);if ok and s and s~=""then return s end end
+        if value then local ok,s=pcall(toStr,value);if ok and s and s~=""then return s end end
     end
     local function category(a)
         local cl=a:GetClass();local id=cl:GetAddress()
@@ -181,10 +190,14 @@ return function(cfg)
             t.role=role
             if role=="spawner"then
                 t.category="combat";t.guidanceOnly=true;t.actionKind="fight"
-                local data=property(a,"EnemyData")
-                if valid(data)then
-                    t.label=text(data,"Name")or text(data,"DisplayName")or t.label
-                    if not t.spawnerMatched then t.matchText=t.matchText.." "..t.label:lower();t.spawnerMatched=true end
+                if not t.spawnerMatched then
+                    local data=property(a,"EnemyData")
+                    if valid(data)then
+                        t.enemyType=data:GetFullName():lower()
+                        t.label=text(data,"Name")or text(data,"DisplayName")or t.label
+                        t.matchText=t.matchText.." "..t.label:lower()
+                    end
+                    t.spawnerMatched=true
                 end
                 t.completed=a.UseMaxKillCount and a.MaxKillCount>0 and a.CurrentKillCount>=a.MaxKillCount
             elseif role=="rune"then
@@ -246,15 +259,11 @@ return function(cfg)
         if valid(aquaClass)then gameplay:GetAllActorsOfClass(p,aquaClass,doors)end
         -- Out-array elements are parameter wrappers in UE4SS 4. Unwrap before
         -- retaining actor references for later frames.
-        for i,value in ipairs(actors)do
-            local ok,kind=pcall(function()return value:type()end)
-            if ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")then actors[i]=value:get()end
-        end
+        for i,value in ipairs(actors)do actors[i]=unwrap(value)end
         beaconActors={}
         local seen={};for _,a in ipairs(actors)do if valid(a)then seen[a:GetAddress()]=true end end
         for _,value in ipairs(beacons)do
-            local ok,kind=pcall(function()return value:type()end)
-            local a=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
+            local a=unwrap(value)
             if valid(a)then
                 if not towerSwitch(a)then beaconActors[#beaconActors+1]=a end
                 if not seen[a:GetAddress()]then actors[#actors+1]=a;seen[a:GetAddress()]=true end
@@ -262,8 +271,7 @@ return function(cfg)
         end
         aquaDoors={}
         for _,value in ipairs(doors)do
-            local ok,kind=pcall(function()return value:type()end)
-            local a=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
+            local a=unwrap(value)
             if valid(a)then
                 aquaDoors[#aquaDoors+1]=a
                 if not seen[a:GetAddress()]then actors[#actors+1]=a;seen[a:GetAddress()]=true end
@@ -289,8 +297,7 @@ return function(cfg)
             local q=work.queries[work.queryIndex];work.queryIndex=work.queryIndex+1
             local out={};gameplay:GetAllActorsOfClass(work.pawn,q.class,out)
             for _,value in ipairs(out)do
-                local ok,kind=pcall(function()return value:type()end)
-                local a=ok and(kind=="RemoteUnrealParam"or kind=="LocalUnrealParam")and value:get()or value
+                local a=unwrap(value)
                 if valid(a)then
                     local id=a:GetAddress();work.roles[id]=q.role
                     if not work.seen[id]then work.actors[#work.actors+1]=a;work.seen[id]=true end
@@ -353,39 +360,45 @@ return function(cfg)
         local puwema,statues,puwemaTotal,statueTotal=0,0,0,0
         facts.towers={}
         local towerLit,towerTotal=0,0
-        for _,t in ipairs(objectives)do if valid(t.actor)then
-            if t.role=="key-receptacle"or t.role=="memory-receptacle"or t.role=="book-receptacle"then
-                refreshKey(t)
-                if t.keyPath then
-                    facts.insertedItems[t.keyPath]=true
-                    if t.role=="key-receptacle"then facts.insertedTridentKeys[t.keyPath]=true end
+        for _,t in ipairs(objectives)do
+            local role=t.role
+            local isSpecialDoor=(t.worldName=="210_AQ_underground"and t.instanceName=="AquaGate_00_BP10")
+                or (t.worldName=="300_LIB"and t.instanceName=="Lib_MidDoor_BP1")
+            if (role and role~="spawner" or isSpecialDoor) and valid(t.actor) then
+                if role=="key-receptacle"or role=="memory-receptacle"or role=="book-receptacle"then
+                    refreshKey(t)
+                    if t.keyPath then
+                        facts.insertedItems[t.keyPath]=true
+                        if role=="key-receptacle"then facts.insertedTridentKeys[t.keyPath]=true end
+                    end
+                    if t.worldName=="210_AQ_underground"and(t.instanceName=="AQR_KeyRecepticle_BP13"or t.instanceName=="AQR_KeyRecepticle_BP14"or t.instanceName=="AQR_KeyRecepticle_BP15")then
+                        if t.keyPath then vaultCount=vaultCount+1 end
+                        if player and t.loc and distance(player,t.loc)<=1200 then vaultNear=true end
+                    end
+                elseif role=="tower-switch"then
+                    towerTotal=towerTotal+1;t.completed=property(t.actor,"Lit")==true
+                    if t.completed then towerLit=towerLit+1 end
+                elseif role=="terminal"then
+                    local n,solved=terminalInfo(t.actor)
+                    if n then facts.towers[n]=solved;t.completed=solved==true end
+                elseif role=="archives"then facts.archivesDoorOpen=t.actor.Unlocked
+                elseif role=="aqua-boss-door"then facts.aquaBossDoorOpen=t.actor.DoorOpen
+                elseif role=="rune"then
+                    local done=property(t.actor,"ToggledOn")==true
+                    if t.runeGroup=="puwema"then puwemaTotal=puwemaTotal+1;if done then puwema=puwema+1 end
+                    elseif t.runeGroup=="sipeha-seal"then
+                        statueTotal=statueTotal+1;if done then statues=statues+1 end
+                    end
                 end
-                if t.worldName=="210_AQ_underground"and(t.instanceName=="AQR_KeyRecepticle_BP13"or t.instanceName=="AQR_KeyRecepticle_BP14"or t.instanceName=="AQR_KeyRecepticle_BP15")then
-                    if t.keyPath then vaultCount=vaultCount+1 end
-                    if player and t.loc and distance(player,t.loc)<=1200 then vaultNear=true end
-                end
-            elseif t.role=="tower-switch"then
-                towerTotal=towerTotal+1;t.completed=property(t.actor,"Lit")==true
-                if t.completed then towerLit=towerLit+1 end
-            elseif t.role=="terminal"then
-                local n,solved=terminalInfo(t.actor)
-                if n then facts.towers[n]=solved;t.completed=solved==true end
-            elseif t.role=="archives"then facts.archivesDoorOpen=t.actor.Unlocked
-            elseif t.role=="aqua-boss-door"then facts.aquaBossDoorOpen=t.actor.DoorOpen
-            elseif t.role=="rune"then
-                local done=property(t.actor,"ToggledOn")==true
-                if t.runeGroup=="puwema"then puwemaTotal=puwemaTotal+1;if done then puwema=puwema+1 end
-                elseif t.runeGroup=="sipeha-seal"then
-                    statueTotal=statueTotal+1;if done then statues=statues+1 end
+                if isSpecialDoor then
+                    if t.instanceName=="AquaGate_00_BP10"then
+                        facts.threeKeyVaultOpen=property(t.actor,"Opened")
+                    elseif t.instanceName=="Lib_MidDoor_BP1"then
+                        facts.towerMidDoorOpen=property(t.actor,"Opened")==true or property(t.actor,"Unlocked")==true
+                    end
                 end
             end
-            if t.worldName=="210_AQ_underground"and t.instanceName=="AquaGate_00_BP10"then
-                facts.threeKeyVaultOpen=property(t.actor,"Opened")
-            end
-            if t.worldName=="300_LIB"and t.instanceName=="Lib_MidDoor_BP1"then
-                facts.towerMidDoorOpen=property(t.actor,"Opened")==true or property(t.actor,"Unlocked")==true
-            end
-        end end
+        end
         if towerTotal>0 then facts.towerLit=towerLit end
         facts.threeKeyVaultNear=vaultNear;facts.threeKeyVaultInserted=vaultCount
         if puwemaTotal>=6 then facts.puwemaSigils=puwema end

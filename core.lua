@@ -16,8 +16,15 @@ return function(cfg)
     }
     S.errors={};S.classCache={};S.scanAt=0;S.routeAt=0;S.appliedSpeed=nil
     if S.advice==nil then S.advice=cfg.adviceOnStart end
+    if cfg.savedPrefs then
+        if S.guideDetails==nil and cfg.savedPrefs.guideDetails~=nil then S.guideDetails=cfg.savedPrefs.guideDetails end
+        if S.taskHideDone==nil and cfg.savedPrefs.taskHideDone~=nil then S.taskHideDone=cfg.savedPrefs.taskHideDone end
+        if S.taskOnlyLoaded==nil and cfg.savedPrefs.taskOnlyLoaded~=nil then S.taskOnlyLoaded=cfg.savedPrefs.taskOnlyLoaded end
+    end
+    if S.taskHideDone==nil then S.taskHideDone=false end
+    if S.taskOnlyLoaded==nil then S.taskOnlyLoaded=false end
     if ModRef then
-        for _,field in ipairs({"god","stamina","energy","ultra","oneHit","speed","xpMult","coinMult","markers","routeEnabled","advice","guideDetails"})do
+        for _,field in ipairs({"god","stamina","energy","ultra","oneHit","speed","xpMult","coinMult","markers","routeEnabled","advice","guideDetails","taskHideDone","taskOnlyLoaded","menuTab"})do
             local value=ModRef:GetSharedVariable("QueensGuide/setting/"..field)
             if value~=nil then S[field]=value end
         end
@@ -103,7 +110,7 @@ return function(cfg)
             S.itemSeen={};S.seenSave=save:GetAddress();scene.clear()
             S.visible={};S.targets={};S.drawTargets={};S.target=nil;S.targetInfo=nil;S.points={};S.scanAt=0
         end
-        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(S.pawn),kills=scene.kills(),equipped={},energyCapacity=S.energyMax or 0,objectStates=scene.states()}
+        local facts={flags={},inventory={},area="",beacons=scene.progress(),puzzles=scene.puzzles(S.pawn),kills=scene.kills(),equipped={},energyCapacity=S.energyMax or 0,objectStates=scene.states(),shopPurchases=nil}
         local labels=S.itemLabels or{};S.itemLabels=labels
         save.InventoryContents:ForEach(function(k,v)
             local item=k:get()
@@ -116,6 +123,13 @@ return function(cfg)
             facts.inventory[#facts.inventory+1]={path=path,count=n,label=labels[path]}
         end)
         save.NamedSaveData:ForEach(function(k,v)facts.flags[k:get():ToString()]=v:get()end)
+        if save:Reflection():GetProperty("ShopPurchases"):IsValid() and save.ShopPurchases then
+            local purchases={}
+            local ok=pcall(function()
+                save.ShopPurchases:ForEach(function(k,v)purchases[k:get():ToString()]=v:get()end)
+            end)
+            if ok then facts.shopPurchases=purchases end
+        end
         if type(facts.flags.SipehaRunesActivated)=="number"then
             facts.puzzles.statueSeals=math.max(facts.puzzles.statueSeals or 0,facts.flags.SipehaRunesActivated)
         end
@@ -262,7 +276,11 @@ return function(cfg)
         local dest
         if back then assert(S.returnPoint,"没有返回位置"); dest=S.returnPoint
         else
-            assert(S.target and eligible(S.target),"请先选择有效目标")
+            if not (S.target and eligible(S.target)) then
+                local area=S.activeGoal and S.activeGoal.areaLabel
+                if area then error("目标位于「"..area.."」尚未载入，无法跨图传送；请先前往该区域") end
+                error("请先选择有效目标")
+            end
             local pos=copy(p:K2_GetActorLocation()); local q=copy(S.target.actor:K2_GetActorLocation())
             local dx,dy=pos.X-q.X,pos.Y-q.Y; local len=math.sqrt(dx*dx+dy*dy)
             local offset=140
@@ -282,177 +300,201 @@ return function(cfg)
         p.CharacterMovement:StopMovementImmediately()
         S.teleportAim={atMs=now()+150,pawn=p,rotation=back and S.returnRotation or nil,point=not back and copy(S.target.markerLoc or S.target.loc)or nil}
         S.routeAt=0; S.scanAt=0
-        toast(back and "已返回传送前的位置" or "已传送到目标附近 · Ctrl+B 返回")
+        toast(back and "已返回传送前的位置" or "已传送到目标附近 · Alt+B 返回")
     end
-    local function cycle(value,choices,delta)
-        local i=1; for n,v in ipairs(choices) do if v==value then i=n;break end end
-        return choices[((i-1+delta)%#choices)+1]
+    local function savePrefs()
+        if not cfg.settings or not cfg.settingsPath then return end
+        cfg.settings.save(cfg.settingsPath,{
+            markers=S.markers,routeEnabled=S.routeEnabled,advice=S.advice,
+            guideDetails=S.guideDetails,taskHideDone=S.taskHideDone,taskOnlyLoaded=S.taskOnlyLoaded,
+            radiusMetres=cfg.radiusMetres,uiScale=cfg.uiScale,performancePreset=cfg.performancePreset,
+        })
     end
-    local function toggle(field)
-        S[field]=not S[field]
-    end
-    local function onOff(value) return value and "开启" or "关闭" end
     local function taskGroup()
         return S.guidance and S.guidance.taskGroups and S.guidance.taskGroups[S.taskGroupIndex or 1]
     end
-    local function selectTask(delta)
+    local function taskGroupLabel()
         local group=taskGroup()
-        if not group or #group.indices==0 then toast("当前分类暂无任务")return end
-        S.taskIndex=((S.taskIndex or 1)-1+(delta or 0))%#group.indices+1
-        S.taskCatalogueIndex=group.indices[S.taskIndex]
+        if not group then return "正在读取"end
+        if S.guidance and S.guidance.groupStats then
+            local st=S.guidance.groupStats(group)
+            if st.loadedUnfinished>0 then
+                return string.format("%s · 本区%d待做",group.title,st.loadedUnfinished)
+            elseif st.done>0 then
+                return string.format("%s · %d/%d",group.title,st.done,st.total)
+            end
+        end
+        return group.title
+    end
+    local function visibleTaskIndices()
+        local group=taskGroup()
+        if not group then return {}end
+        if S.guidance and S.guidance.filterTaskIndices then
+            return S.guidance.filterTaskIndices(group,S.taskHideDone,S.taskOnlyLoaded)
+        end
+        return group.indices or{}
+    end
+    local function selectTask(delta)
+        local indices=visibleTaskIndices()
+        if #indices==0 then
+            S.taskCatalogueIndex=nil
+            toast((S.taskHideDone or S.taskOnlyLoaded)and "当前筛选条件下暂无任务，可放宽筛选开关"or "当前分类暂无任务")
+            return
+        end
+        S.taskIndex=((S.taskIndex or 1)-1+(delta or 0))%#indices+1
+        S.taskCatalogueIndex=indices[S.taskIndex]
         S.detailTaskIndex=S.taskCatalogueIndex;S.guidePhaseIndex=0
         S.guideDetails=true;S.guideScroll=0
     end
-    local newRows={
-        {"路线指引 [F4]",function()return onOff(S.routeEnabled) end,function()toggle("routeEnabled"); S.routeAt=0 end},
-        {"物品 / 互动标记",function()return onOff(S.markers) end,function()toggle("markers")end},
-        {"目标类别 [F3]",function()return filters[S.filter][1] end,function(d)S.filter=cycle(S.filter,{1,2,3,4,5,6,7},d);S.target=nil;S.followMain=false;S.followGoal=nil;S.scanAt=0 end},
-        {"切换目标 [F2 / Shift+F2]",function()return (#S.targets).." 个目标" end,function(d)nextTarget(d)end},
-        {"无敌 / 自动满血 [F5]",function()return onOff(S.god) end,function()toggle("god")end},
-        {"无限体力 [F6]",function()return onOff(S.stamina) end,function()toggle("stamina")end},
-        {"无限法力 / 能量 [F7]",function()return onOff(S.energy)..((S.energyMax or 0)<=0 and " · 尚未解锁" or "") end,function()toggle("energy")end},
-        {"无限必杀能量",function()return onOff(S.ultra)..((S.progress and not S.progress.has("/UltraGem/"))and " · 尚未解锁" or "") end,function()toggle("ultra")end},
-        {"移动速度 [F8]",function()return S.speed.." 倍" end,function(d)S.speed=cycle(S.speed,{1,1.5,2,3,5},d)end},
-        {"经验 / 武器经验倍率",function()return S.xpMult.." 倍" end,function(d)S.xpMult=cycle(S.xpMult,{1,2,5,10,50},d)end},
-        {"金币拾取倍率",function()return S.coinMult.." 倍" end,function(d)S.coinMult=cycle(S.coinMult,{1,2,5,10,50},d)end},
-        {"增加 10000 金币 [F9]",nil,function()grantCoins(10000);toast("已增加 10000 金币")end},
-        {"增加 10000 经验 [F10]",nil,function()S.pawn:Player_GiveXP(10000);toast("已增加经验（应用当前倍率）")end},
-        {"传送到目标 [Ctrl+T]",nil,function()teleport(false)end},
-        {"返回传送前的位置 [Ctrl+B]",nil,function()teleport(true)end},
-        {"获得全部武器",nil,function()gameCheat("GiveAllWeapons");toast("已获得全部武器")end},
-        {"获得全部饰品",nil,function()gameCheat("GiveAllAccessories");toast("已获得全部饰品")end},
-        {"获得全部投掷武器",nil,function()gameCheat("GiveAllThrowingWeapons");toast("已获得全部投掷武器")end},
-        {"获得全部消耗品",nil,function()gameCheat("GiveAllConsumables");toast("已获得全部消耗品")end},
-        {"获得全部钥匙",nil,function()gameCheat("GiveAllKeys");toast("已获得全部钥匙")end},
-        {"解锁全部传送点",nil,function()gameCheat("UnlockAllTeleporters");toast("已解锁全部传送点")end},
-        {"解锁全部检查点",nil,function()gameCheat("UnlockAllCheckpoints");toast("已解锁全部检查点")end},
-        {"获得全部游戏指南",nil,function()gameCheat("GiveAllGuides");toast("已获得全部游戏指南")end},
-        {"扫描距离",function()return cfg.radiusMetres.." 米" end,function(d)cfg.radiusMetres=cycle(cfg.radiusMetres,{100,250,500,1000},d);S.scanAt=0 end},
-        {"跟随当前主线建议 [Ctrl+1]",nil,function()trackGoal(1)end},
-        {"跟随能力提升建议 [Ctrl+2]",nil,function()trackGoal(2)end},
-        {"跟随附近收集建议 [Ctrl+3]",nil,function()trackGoal(3)end},
-        {"当前可做的事 [Ctrl+G]",function()return onOff(S.advice)end,function()toggle("advice")end},
-        {"显示密度",function()return ({"轻量","标准","详细"})[cfg.performancePreset]end,function(d)
-            cfg.performancePreset=cycle(cfg.performancePreset,{1,2,3},d)
-            local settings=({{8,6000,24},{14,4000,40},{24,3000,60}})[cfg.performancePreset]
-            cfg.maxLabels,cfg.scanMilliseconds,cfg.renderCandidateLimit=settings[1],settings[2],settings[3]
-            commitSnapshot();toast("显示密度："..({"轻量","标准","详细"})[cfg.performancePreset])
-        end},
-        {"界面大小",function()return string.format("%.0f%%",cfg.uiScale*100)end,function(d)
-            cfg.uiScale=cycle(cfg.uiScale,{.85,1,1.15},d);toast("界面大小："..math.floor(cfg.uiScale*100).."%")
-        end},
-        {"一击必杀 [Home]",function()return onOff(S.oneHit)end,function()toggle("oneHit")end},
-        {"当前步骤详细攻略 [Ctrl+H]",function()return onOff(S.guideDetails)end,function()toggle("guideDetails");S.guideScroll=0 end},
-        {"切换到已持有的苍焰火炬",nil,function()
-            local item=object("/Game/Items/Weapons/Torch/Torch_Weapon_Item.Torch_Weapon_Item")
-            assert(valid(item),"苍焰火炬尚未载入")
-            S.pawn:AutoEquipItem(item);S.pawn:EquipItemWeapon(item)
-            toast("已装备苍焰火炬 · 用 "..(S.altAttackKey or "鼠标右键").." 发射火球")
-        end},
-        {"查看攻略阶段",function()
-            local n=S.guidePhaseIndex or 0
-            return n==0 and "当前自动阶段"or S.guidance and S.guidance.catalogue[n].title or "正在读取"
-        end,function(d)
-            if not S.guidance or not S.guidance.catalogue then toast("攻略正在读取")return end
-            S.guidePhaseIndex=((S.guidePhaseIndex or 0)+d)%(#S.guidance.catalogue+1)
-            S.guideDetails=true;S.guideScroll=0
-        end},
-        {"跟随所选攻略阶段",nil,function()
-            if not S.guidePhaseIndex or S.guidePhaseIndex==0 then trackGoal(1);return end
-            S.phaseFollowIndex=S.guidePhaseIndex;trackGoal(4)
-        end},
-        {"装备已持有的灵视面具",nil,function()
-            local item=object("/Game/Items/Accessories/RuneVisionAccessory/RuneVisionCharm.RuneVisionCharm")
-            assert(valid(item),"灵视面具尚未载入")
-            S.pawn:AutoEquipItem(item);toast("已装备灵视面具 · 携带对应镜片后对准符印互动")
-        end},
-        {"任务分类",function()local group=taskGroup();return group and group.title or "正在读取"end,function(d)
-            if not S.guidance or not S.guidance.taskGroups then toast("任务正在读取")return end
-            S.taskGroupIndex=((S.taskGroupIndex or 1)-1+d)%#S.guidance.taskGroups+1
-            S.taskIndex=1;selectTask(0)
-        end},
-        {"查看本类任务",function()
-            local group=taskGroup();local index=group and group.indices[S.taskIndex or 1]
-            local goal=index and S.guidance.catalogue[index]
-            return goal and string.format("%d/%d · %s%s",S.taskIndex or 1,#group.indices,goal.completed and "✓ "or "",goal.title)or "正在读取"
-        end,function(d)selectTask(d)end},
-        {"跟随本类任务 [Ctrl+J]",nil,function()
-            local group=taskGroup();S.taskCatalogueIndex=group and group.indices[S.taskIndex or 1]
-            trackGoal(5);S.guideDetails=true
-        end},
-        {"跟随推荐任务 [Ctrl+K]",function()return S.guidance and S.guidance.taskRecommendation and S.guidance.taskRecommendation.title or "请在分类中查看任务"end,function()
-            trackGoal(6);S.guideDetails=true
-        end},
-    }
-    local descriptions={
-        [1]="导航路线沿地形显示；方向参考仅指示目标方向。靠近物品后会显示拾取提示。",
-        [2]="标记定位到实际物品模型。密集标签会避让，减少遮挡。",
-        [3]="按类别筛选目标；切换类别会退出自动主线跟随。",
-        [4]="切换到扫描范围内的下一个或上一个目标。",
-        [5]="启用伤害免疫并自动恢复生命值；关闭后恢复角色原来的受伤设置。",
-        [6]="保持体力充足，便于奔跑和攻击。",
-        [7]="取得能量电池后可用；保持已解锁的能量槽充满。",
-        [8]="取得风暴神石后可用；保持必杀能量充满。",
-        [9]="调整移动速度；恢复到 1 倍即可回到原速度。",
-        [10]="改变之后获得的角色与武器经验倍率。",
-        [11]="改变之后拾取的古币数量。手动增加金币不会再次乘上倍率。",
-        [12]="向背包增加 10000 古币；会随存档保存。",
-        [13]="增加 10000 基础经验，应用当前经验倍率。",
-        [14]="传送到目标附近。成功后记录返回位置；找不到站立空间时取消。",
-        [15]="返回最近一次成功传送前的位置。切换角色或场景后会清除旧位置。",
-        [24]="调整目标扫描范围。较大范围会增加可见目标数量。",
-        [25]="根据背包和攻略选择当前主线目标；取得物品后自动更新。",
-        [26]="跟随补给、武器或永久升级建议。",
-        [27]="跟随附近未获得的收集物。",
-        [28]="显示或隐藏攻略建议面板。靠近目标时面板会缩小。",
-        [29]="轻量模式显示较少标签，降低更新频率；标准模式适合日常探索。",
-        [30]="调整文字和面板大小；布局会随屏幕尺寸更新。",
-        [31]="你的有效命中会击倒普通敌人并正常结算。女王与结局灵魂战保留原生伤害以累计结局武器伤害；战后跪地领奖者保留互动。",
-        [32]="显示当前步骤的前置条件、具体操作、完成判据与易遗漏处。Ctrl+PgUp / PgDn 滚动。",
-        [33]="自动装备背包中的苍焰火炬并切到手持，然后用副攻击发射火球点亮信标。",
-        [34]="左 / 右查看各章主线、支线与结局步骤；选择“当前自动阶段”恢复实时说明。",
-        [35]="为当前选中的攻略接上实际目标标记；前置条件仍按详细攻略核对。Ctrl+1 恢复自动主线。",
-        [36]="把背包中的灵视面具加入装备；携带本阶段所需镜片后对准符印互动。",
-        [37]="左 / 右选择主线、NPC、收集、机关、回忆或魔典口令分类。",
-        [38]="左 / 右查看本类每项任务；F1关闭后显示具体路线、前置条件与领奖步骤。完成状态只按已读取证据显示。",
-        [39]="跟随当前分类选中的任务。Ctrl+H显示具体步骤，Ctrl+1回到自动主线。",
-        [40]="选择已载入、可交付或可领奖的任务；推荐支线不会阻挡主线。",
-    }
-    newRows[7].enabled=function()return (S.energyMax or 0)>0 end
-    newRows[8].enabled=function()return S.progress and S.progress.has("/UltraGem/")end
-    newRows[15].enabled=function()return S.returnPoint~=nil end
-    newRows[33].enabled=function()return S.progress and S.progress.has("/Weapons/Torch/")end
-    newRows[36].enabled=function()return S.progress and S.progress.has("/RuneVisionAccessory/RuneVisionCharm.")end
-    for i,row in ipairs(newRows)do
-        row.description=descriptions[i]
-        local action=row[3]
-        if i>=16 and i<=23 then
-            row.permanent=true
-            row.description="将批量发放物品或解锁进度，并随游戏存档保存。再次按 Enter 确认执行。"
-        end
-            row[3]=function(d,confirmed)
-            if row.enabled and not row.enabled()then toast(row.description);return end
-            if row.permanent and cfg.confirmBulkActions then
-                if not S.pending or S.pending.row~=i or now()>S.pending.untilMs then
-                    S.pending={row=i,untilMs=now()+8000};toast("再次按 Enter 确认："..row[1]);return
-                end
-                if not confirmed then toast("按 Enter 确认："..row[1]);return end
-                S.pending=nil
-            end
-            action(d)
-            if row[2]then toast(row[1]:gsub(" %[[^%]]+%]","").."："..row[2]())end
-        end
+    local function cycleTaskGroup(delta)
+        if not S.guidance or not S.guidance.taskGroups then toast("任务正在读取");return end
+        S.taskGroupIndex=((S.taskGroupIndex or 1)-1+(delta or 1))%#S.guidance.taskGroups+1
+        S.taskIndex=1;selectTask(0)
     end
-    local rows=S.rows or newRows
-    if S.rows then for i,row in ipairs(newRows)do rows[i]=row end;for i=#newRows+1,#rows do rows[i]=nil end end
-    S.rows=rows
-    local function invoke(index,delta,confirmed)
+    local function currentTaskLabel()
+        local indices=visibleTaskIndices()
+        if #indices==0 then return (S.taskHideDone or S.taskOnlyLoaded)and "筛选结果 0 项"or "正在读取"end
+        local pos=math.max(1,math.min(S.taskIndex or 1,#indices))
+        local index=indices[pos]
+        local goal=S.guidance and S.guidance.catalogue[index]
+        if not goal then return "正在读取"end
+        local tag=(goal.completed and "✓ "or goal.loaded and "● "or "")
+        return string.format("%d/%d · %s%s",pos,#indices,tag,goal.title)
+    end
+    local function currentTaskCounter()
+        local indices=visibleTaskIndices()
+        if #indices==0 then return "0 / 0"end
+        return string.format("%d / %d",math.max(1,math.min(S.taskIndex or 1,#indices)),#indices)
+    end
+    local function followSelectedTask()
+        local indices=visibleTaskIndices()
+        if #indices==0 then toast("当前筛选条件下暂无可跟随任务");return end
+        local pos=math.max(1,math.min(S.taskIndex or 1,#indices))
+        S.taskIndex=pos;S.taskCatalogueIndex=indices[pos]
+        trackGoal(5);S.guideDetails=true
+    end
+    local function nearestInGroupLabel()
+        local group=taskGroup()
+        if not group or not S.guidance or not S.guidance.nearestUnfinishedIndex then return "未载入"end
+        local idx,d=S.guidance.nearestUnfinishedIndex(group)
+        if not idx then return "当前区域无未完成项"end
+        local goal=S.guidance.catalogue[idx]
+        return goal and string.format("%.0fm · %s",d or 0,goal.title)or "未载入"
+    end
+    local function followNearestInGroup()
+        local group=taskGroup()
+        if not group or not S.guidance or not S.guidance.nearestUnfinishedIndex then toast("任务正在读取");return end
+        local idx=S.guidance.nearestUnfinishedIndex(group)
+        if not idx then toast("当前分类在已载入区域内没有未完成目标");return end
+        S.taskCatalogueIndex=idx;S.detailTaskIndex=idx
+        local indices=visibleTaskIndices()
+        for i,v in ipairs(indices)do if v==idx then S.taskIndex=i;break end end
+        trackGoal(5);S.guideDetails=true
+    end
+    local function nearestAnyLabel()
+        if not S.guidance or not S.guidance.nearestUnfinishedAny then return "未载入"end
+        local idx,d=S.guidance.nearestUnfinishedAny()
+        if not idx then return "本区暂无未完成项"end
+        local goal=S.guidance.catalogue[idx]
+        return goal and string.format("%.0fm · %s",d or 0,goal.title)or "未载入"
+    end
+    local function followNearestAny()
+        if not S.guidance or not S.guidance.nearestUnfinishedAny then toast("任务正在读取");return end
+        local idx,_,gi=S.guidance.nearestUnfinishedAny()
+        if not idx then toast("当前已载入区域内暂无未完成任务目标");return end
+        if gi then S.taskGroupIndex=gi end
+        S.taskCatalogueIndex=idx;S.detailTaskIndex=idx
+        local indices=visibleTaskIndices()
+        for i,v in ipairs(indices)do if v==idx then S.taskIndex=i;break end end
+        trackGoal(5);S.guideDetails=true
+    end
+    local function equipTorch()
+        local item=object("/Game/Items/Weapons/Torch/Torch_Weapon_Item.Torch_Weapon_Item")
+        assert(valid(item),"苍焰火炬尚未载入")
+        S.pawn:AutoEquipItem(item);S.pawn:EquipItemWeapon(item)
+        toast("已装备苍焰火炬 · 用 "..(S.altAttackKey or "鼠标右键").." 发射火球")
+    end
+    local function equipCestus()
+        local item=object("/Game/Items/Weapons/Cestus/Cestus_Item.Cestus_Item")
+        assert(valid(item),"拳套尚未载入")
+        S.pawn:AutoEquipItem(item);S.pawn:EquipItemWeapon(item)
+        toast("已装备拳套 · 跳起后按 "..(S.altAttackKey or "鼠标右键").." 施放上勾跳")
+    end
+    local function equipShockRifle()
+        local item=object("/Game/Items/Weapons/ElecGun/ElecGun_item.ElecGun_item")
+        assert(valid(item),"电击步枪尚未载入")
+        S.pawn:AutoEquipItem(item);S.pawn:EquipItemWeapon(item)
+        toast("已装备电击步枪 · 解电塔请使用普通射击")
+    end
+    local function equipMask()
+        local item=object("/Game/Items/Accessories/RuneVisionAccessory/RuneVisionCharm.RuneVisionCharm")
+        assert(valid(item),"灵视面具尚未载入")
+        S.pawn:AutoEquipItem(item);toast("已装备灵视面具 · 携带对应镜片后对准符印互动")
+    end
+    local function warpLabel()
+        if not cfg.warp then return "未加载"end
+        local entry, idx = cfg.warp.get(S.warpIndex or 1)
+        if not entry then return "无"end
+        return string.format("%d/%d %s", idx, #cfg.warp.points, entry.label)
+    end
+    local function cycleWarp(delta)
+        if not cfg.warp then return end
+        local _, idx = cfg.warp.get((S.warpIndex or 1) + (delta or 1))
+        S.warpIndex = idx
+    end
+    local function warpToSelected()
+        assert(cfg.warp, "传送模块未加载")
+        local entry = cfg.warp.get(S.warpIndex or 1)
+        assert(entry, "请先选择传送点")
+        if S.menu then lockMenu(false) end
+        local label = cfg.warp.execute(S.pawn, entry, object, LoadAsset, valid)
+        S.returnPoint=nil;S.target=nil;S.targetInfo=nil;S.points={};S.scanAt=0;S.progressAt=0;S.routeAt=0
+        toast("正在跨图传送至：" .. label)
+    end
+    local function openWingAltarUI()
+        local p=S.pawn
+        assert(not p.IsDead and not p.InIntroCutscene and not p.Teleporting,"当前状态无法传送")
+        if S.menu then lockMenu(false) end
+        p:DoTeleporterWingStone(false)
+        toast("已打开羽翼祭坛传送界面")
+    end
+    local function warpToLastSave()
+        local p=S.pawn
+        assert(not p.IsDead and not p.InIntroCutscene and not p.Teleporting,"当前状态无法传送")
+        if S.menu then lockMenu(false) end
+        p:TryTeleportingBackToLastSave(false)
+        S.returnPoint=nil;S.target=nil;S.targetInfo=nil;S.points={};S.scanAt=0;S.progressAt=0;S.routeAt=0
+        toast("正在返回上次存档水晶")
+    end
+    local menu=cfg.menuBuilder.build({
+        S=S,cfg=cfg,filters=filters,now=now,toast=toast,savePrefs=savePrefs,
+        nextTarget=nextTarget,trackGoal=trackGoal,commitSnapshot=commitSnapshot,
+        grantCoins=grantCoins,giveXP=function(n)S.pawn:Player_GiveXP(n)end,
+        teleport=teleport,gameCheat=gameCheat,equipTorch=equipTorch,equipCestus=equipCestus,
+        equipShockRifle=equipShockRifle,equipMask=equipMask,
+        warpLabel=warpLabel,cycleWarp=cycleWarp,warpToSelected=warpToSelected,
+        openWingAltarUI=openWingAltarUI,warpToLastSave=warpToLastSave,
+        taskGroup=taskGroup,taskGroupLabel=taskGroupLabel,cycleTaskGroup=cycleTaskGroup,selectTask=selectTask,
+        currentTaskLabel=currentTaskLabel,currentTaskCounter=currentTaskCounter,
+        followSelectedTask=followSelectedTask,nearestInGroupLabel=nearestInGroupLabel,
+        followNearestInGroup=followNearestInGroup,nearestAnyLabel=nearestAnyLabel,
+        followNearestAny=followNearestAny,
+    })
+    S.menuApi=menu;S.savePrefs=savePrefs
+    local function invokeAction(target,delta,confirmed)
         if not updatePawn() then toast("请先进入游戏") return end
         if S.pawn.IsDead then toast("角色已死亡，请先继续游戏")return end
-        local ok,err=pcall(function()rows[index][3](delta or 1,confirmed)end)
-        if not ok then toast("操作未完成："..tostring(err):match("[^\n]+")) end
+        local row=type(target)=="number"and S.rows[target]or target
+        local ok,err=pcall(function()menu.execute(row,delta or 1,confirmed)end)
+        if not ok then
+            local msg=tostring(err):match("[^\n]+") or "未知错误"
+            msg=msg:gsub("^.-:%d+:%s*","")
+            toast("操作未完成："..msg)
+        end
     end
-    S.invoke=invoke; S.scan=scan; S.buildRoute=buildRoute; S.teleport=teleport; S.grantCoins=grantCoins; S.activeSave=activeSave
+    local function invoke(index,delta,confirmed)return invokeAction(index,delta,confirmed)end
+    local function invokeId(id,delta,confirmed)return invokeAction(id,delta,confirmed)end
+    S.invoke=invoke;S.invokeId=invokeId;S.scan=scan;S.buildRoute=buildRoute;S.teleport=teleport;S.grantCoins=grantCoins;S.activeSave=activeSave
     local function key(k,fn,modifiers)
         _G.QueensGuideBindings = _G.QueensGuideBindings or {}
         local modifierIds={};for _,m in ipairs(modifiers or{})do modifierIds[#modifierIds+1]=m end;table.sort(modifierIds)
@@ -463,35 +505,88 @@ return function(cfg)
         if modifiers then RegisterKeyBind(k,modifiers,callback) else RegisterKeyBind(k,callback) end
     end
     key(Key.F1,function()if updatePawn()and not S.pawn.IsDead and not S.pawn.InIntroCutscene then lockMenu(not S.menu)end end)
-    key(Key.F2,function()invoke(4,1)end)
-    key(Key.F2,function()invoke(4,-1)end,{ModifierKey.SHIFT})
+    key(Key.F2,function()invokeId("next_target",1)end)
+    key(Key.F2,function()invokeId("next_target",-1)end,{ModifierKey.SHIFT})
     -- Replace the old callbacks too when this file is hot-reloaded.
     if _G.QueensGuideBindings then
         _G.QueensGuideBindings[tostring(Key.F11)..":"]=function()end
         _G.QueensGuideBindings[tostring(Key.F12)..":"]=function()end
     end
-    for k,index in pairs({[Key.F3]=3,[Key.F4]=1,[Key.F5]=5,[Key.F6]=6,[Key.F7]=7,[Key.F8]=9,[Key.F9]=12,[Key.F10]=13}) do
-        local row=index;key(k,function()invoke(row,1)end)
+    for k,actionId in pairs({
+        [Key.F3]="target_filter",[Key.F4]="route_toggle",[Key.F5]="god_mode",
+        [Key.F6]="inf_stamina",[Key.F7]="inf_energy",[Key.F8]="move_speed",
+        [Key.F9]="add_coins",[Key.F10]="add_xp",
+    }) do
+        local id=actionId;key(k,function()invokeId(id,1)end)
     end
-    key(Key.UP_ARROW,function()if S.menu then S.row=((S.row-2)%#rows)+1 end end)
-    key(Key.DOWN_ARROW,function()if S.menu then S.row=(S.row%#rows)+1 end end)
-    key(Key.LEFT_ARROW,function()if S.menu then invoke(S.row,-1)end end)
-    key(Key.RIGHT_ARROW,function()if S.menu then invoke(S.row,1)end end)
-    key(Key.RETURN,function()if S.menu then invoke(S.row,1,true)end end)
-    key(Key.PAGE_UP,function()if S.menu then S.row=math.max(1,S.row-10);S.pending=nil end end)
-    key(Key.PAGE_DOWN,function()if S.menu then S.row=math.min(#rows,S.row+10);S.pending=nil end end)
-    key(Key.HOME,function()invoke(31)end)
-    key(Key.G,function()invoke(28)end,{ModifierKey.CONTROL})
-    key(Key.ONE,function()invoke(25)end,{ModifierKey.CONTROL})
-    key(Key.TWO,function()invoke(26)end,{ModifierKey.CONTROL})
-    key(Key.THREE,function()invoke(27)end,{ModifierKey.CONTROL})
-    key(Key.T,function()invoke(14)end,{ModifierKey.CONTROL})
-    key(Key.B,function()invoke(15)end,{ModifierKey.CONTROL})
-    key(Key.H,function()invoke(32)end,{ModifierKey.CONTROL})
-    key(Key.J,function()invoke(39)end,{ModifierKey.CONTROL})
-    key(Key.K,function()invoke(40)end,{ModifierKey.CONTROL})
-    key(Key.PAGE_UP,function()S.guideScroll=math.max(0,(S.guideScroll or 0)-4)end,{ModifierKey.CONTROL})
-    key(Key.PAGE_DOWN,function()S.guideScroll=(S.guideScroll or 0)+4 end,{ModifierKey.CONTROL})
+    -- Clear legacy Tab and Control+... bindings on hot reload.
+    -- Queen's Domain natively binds LeftControl to WindDash and Tab to Status/Inventory,
+    -- so we use Z / X (and top-bar Left/Right) for menu tabs and Alt+... for global shortcuts.
+    if _G.QueensGuideBindings then
+        _G.QueensGuideBindings[tostring(Key.TAB)..":"]=function()end
+        _G.QueensGuideBindings[tostring(Key.TAB)..":"..tostring(ModifierKey.SHIFT)]=function()end
+        for _,oldKey in ipairs({Key.G,Key.ONE,Key.TWO,Key.THREE,Key.T,Key.B,Key.H,Key.J,Key.K,Key.N,Key.PAGE_UP,Key.PAGE_DOWN})do
+            _G.QueensGuideBindings[tostring(oldKey)..":"..tostring(ModifierKey.CONTROL)]=function()end
+        end
+    end
+    local function switchTab(delta,keepTop)
+        local tab=menu.setTab(delta,false,keepTop)
+        if tab and tab.title then toast("分区："..tab.title)end
+    end
+    key(Key.Z,function()if S.menu then switchTab(-1,S.row==0)end end)
+    key(Key.X,function()if S.menu then switchTab(1,S.row==0)end end)
+    key(Key.OEM_FOUR,function()if S.menu then switchTab(-1,S.row==0)end end)
+    key(Key.OEM_SIX,function()if S.menu then switchTab(1,S.row==0)end end)
+    key(Key.UP_ARROW,function()
+        if not S.menu then return end
+        local n=#S.rows
+        if S.row<=0 then S.row=n
+        elseif S.row==1 then S.row=0
+        else S.row=S.row-1 end
+        S.pending=nil
+    end)
+    key(Key.DOWN_ARROW,function()
+        if not S.menu then return end
+        local n=#S.rows
+        if S.row<=0 then S.row=1
+        elseif S.row>=n then S.row=0
+        else S.row=S.row+1 end
+        S.pending=nil
+    end)
+    key(Key.LEFT_ARROW,function()
+        if not S.menu then return end
+        if S.row==0 then switchTab(-1,true)else invoke(S.row,-1)end
+    end)
+    key(Key.RIGHT_ARROW,function()
+        if not S.menu then return end
+        if S.row==0 then switchTab(1,true)else invoke(S.row,1)end
+    end)
+    key(Key.RETURN,function()
+        if not S.menu then return end
+        if S.row==0 then S.row=1 else invoke(S.row,1,true)end
+    end)
+    key(Key.PAGE_UP,function()
+        if S.menu then S.row=math.max(1,(S.row<=0 and 1 or S.row)-10);S.pending=nil
+        elseif S.guideDetails then S.guideScroll=math.max(0,(S.guideScroll or 0)-4)end
+    end)
+    key(Key.PAGE_DOWN,function()
+        if S.menu then S.row=math.min(#S.rows,(S.row<=0 and 1 or S.row)+10);S.pending=nil
+        elseif S.guideDetails then S.guideScroll=(S.guideScroll or 0)+4 end
+    end)
+    key(Key.HOME,function()invokeId("one_hit")end)
+    key(Key.G,function()invokeId("advice_toggle")end,{ModifierKey.ALT})
+    key(Key.ONE,function()invokeId("follow_main")end,{ModifierKey.ALT})
+    key(Key.TWO,function()invokeId("follow_upgrade")end,{ModifierKey.ALT})
+    key(Key.THREE,function()invokeId("follow_collect")end,{ModifierKey.ALT})
+    key(Key.T,function()invokeId("teleport_target")end,{ModifierKey.ALT})
+    key(Key.B,function()invokeId("teleport_back")end,{ModifierKey.ALT})
+    key(Key.H,function()invokeId("guide_details")end,{ModifierKey.ALT})
+    key(Key.J,function()invokeId("follow_task")end,{ModifierKey.ALT})
+    key(Key.K,function()invokeId("follow_recommended")end,{ModifierKey.ALT})
+    key(Key.N,function()invokeId("follow_nearest_any")end,{ModifierKey.ALT})
+    key(Key.M,function()invokeId("warp_go")end,{ModifierKey.ALT})
+    key(Key.PAGE_UP,function()S.guideScroll=math.max(0,(S.guideScroll or 0)-4)end,{ModifierKey.ALT})
+    key(Key.PAGE_DOWN,function()S.guideScroll=(S.guideScroll or 0)+4 end,{ModifierKey.ALT})
     -- Blueprint hooks operate after the original function and keep game events intact.
     RegisterCustomEvent("GetXPMultiplier",function(ctx,mult)
         if valid(S.pawn) and ctx:get()==S.pawn and S.xpMult~=1 then mult:set(mult:get()*S.xpMult) end
@@ -576,9 +671,12 @@ return function(cfg)
             if (S.dead or S.intro)and S.menu then lockMenu(false)end
             cheatsTick()
             if t>=(S.progressAt or 0)then
+                local pStart=now()
                 attempt("progress",readProgress);S.energyMax=maxEnergy(S.pawn)
                 if S.followMain==nil and S.guidance then S.followMain=true;S.followGoal=1 end
                 if S.followGoal and S.guidance then trackGoal(S.followMain and 1 or S.followGoal,true)end
+                local pMs=now()-pStart
+                S.progressMs=pMs;S.progressMaxMs=math.max(S.progressMaxMs or 0,pMs)
                 S.progressAt=t+cfg.progressMilliseconds
             end
             if (S.markers or S.routeEnabled or S.advice or S.menu)and t>=S.scanAt and scan()then S.scanAt=t+cfg.scanMilliseconds end
@@ -595,7 +693,8 @@ return function(cfg)
                 S.inspectAt=t+200
             end
             if S.routeEnabled and t>=S.routeAt then buildRoute();S.routeAt=t+cfg.routeMilliseconds end
-            if S.pending and(t>S.pending.untilMs or S.pending.row~=S.row)then S.pending=nil end
+            local currentRow=S.rows and S.rows[S.row]
+            if S.pending and(t>S.pending.untilMs or not currentRow or currentRow.id~=S.pending.id)then S.pending=nil end
             if t>=(S.publishAt or 0)and ModRef then
                 local ordered={};for i,v in ipairs(samples)do ordered[i]=v end;table.sort(ordered)
                 local values={queryMs=scene.metrics.queryMs,stepMaxMs=scene.metrics.stepMaxMs,objects=scene.metrics.objects,
@@ -605,14 +704,16 @@ return function(cfg)
                     sceneError=scene.metrics.lastError or "",combatError=S.combatError or "",
                     visible=#(S.visible or{}),worldTargets=#scene.objectives(),extraQueryMaxMs=scene.metrics.extraQueryMaxMs or 0,
                     guideGoal=S.guidance and S.guidance.main.id or "",
-                    targetLabel=S.target and S.target.label or "",oneHitEnabled=S.oneHit}
+                    targetLabel=S.target and S.target.label or "",oneHitEnabled=S.oneHit,
+                    progressMs=S.progressMs or 0,progressMaxMs=S.progressMaxMs or 0}
                 for key,value in pairs(values)do ModRef:SetSharedVariable("QueensGuide/metric/"..key,value)end
                 S.publishAt=t+3000
             end
         end)
     end)
     if ModRef then ModRef.OnUnload=function()
-        for _,field in ipairs({"god","stamina","energy","ultra","oneHit","speed","xpMult","coinMult","markers","routeEnabled","advice","guideDetails"})do
+        savePrefs()
+        for _,field in ipairs({"god","stamina","energy","ultra","oneHit","speed","xpMult","coinMult","markers","routeEnabled","advice","guideDetails","taskHideDone","taskOnlyLoaded","menuTab"})do
             ModRef:SetSharedVariable("QueensGuide/setting/"..field,S[field])
         end
         if valid(S.pawn)then

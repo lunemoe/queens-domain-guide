@@ -72,4 +72,45 @@ state.activeGoal=lua.table_from({'noWorldTarget':True,'hint':'装备并升级当
 lua.globals().hud.texts=lua.table()
 renderer.draw(renderer,lua.globals().hud,state)
 assert any('武器升级' in s for s in lua.globals().hud.texts.values()), 'A menu operation was described as an unloaded world target'
-print('Mirror follow-up and menu-only task prompts passed.')
+state.activeGoal=lua.table_from({'noWorldTarget':False,'areaLabel':'戴姆波陵墓（中层大厅）','travelHint':'在知识之塔用酸匕首破肉瘤过桥进入','hint':'前往中层大厅。'})
+lua.globals().hud.texts=lua.table()
+renderer.draw(renderer,lua.globals().hud,state)
+unloaded_texts=list(lua.globals().hud.texts.values())
+assert any('戴姆波陵墓（中层大厅）' in s for s in unloaded_texts), 'Unloaded target did not show its Chinese area label'
+assert any('酸匕首' in s for s in unloaded_texts), 'Unloaded target did not show its travelHint'
+state.menu=True;state.menuTab=1;state.row=1
+tab1_rows=lua.table_from([lua.table_from({'id':'r1',1:'路线指引',2:lambda:'开启','description':'说明'})])
+tab2_rows=lua.table_from([lua.table_from({'id':'b1',1:'获得全部武器','permanent':True,'description':'写入存档'})])
+state.menuTabs=lua.table_from([
+    lua.table_from({'id':'guide','title':'指引与攻略','rows':tab1_rows}),
+    lua.table_from({'id':'bulk','title':'批量发放','rows':tab2_rows}),
+])
+state.rows=tab1_rows
+lua.globals().hud.texts=lua.table()
+renderer.draw(renderer,lua.globals().hud,state)
+menu_texts=list(lua.globals().hud.texts.values())
+assert any('指引与攻略' in s for s in menu_texts) and any('批量发放' in s for s in menu_texts), f'Menu tabs not rendered: {menu_texts}'
+# Verify top-bar focus (row=0) clearly indicates Left/Right tab switching.
+state.row=0
+lua.globals().hud.texts=lua.table()
+renderer.draw(renderer,lua.globals().hud,state)
+topbar_texts=list(lua.globals().hud.texts.values())
+assert any('顶部分区栏' in s for s in topbar_texts) and any('« 1 指引与攻略 »' in s for s in topbar_texts), f'Top-bar focus not rendered: {topbar_texts}'
+state.row=1
+# Verify Ctrl+H detail panel renders progressText, high-visibility tip, and scroll range footer.
+state.menu=False;state.guideDetails=True;state.guideScroll=0
+state.activeGoal=lua.table_from({
+    'id':'evo:wooden_club','title':'进化 03 · 木棒 → 普维玛的祝福宝珠','areaLabel':'尼亚希德地下墓室',
+    'loaded':False,'completed':False,'progressText':'已持有木棒 · 命中敌人练至 Lv.10 进化',
+    'detail':lua.table_from({
+        'need':'打开地下墓室。',
+        'steps':lua.table_from([f'详细步骤 {i}：沿路线前进并确认机关状态，留意周围隐藏通道与补给点。' for i in range(1,14)]),
+        'done':'已获得进化成品。','tip':'千万别卖掉木棒。',
+    }),
+})
+lua.globals().hud.texts=lua.table()
+renderer.draw(renderer,lua.globals().hud,state)
+detail_texts=list(lua.globals().hud.texts.values())
+assert any('当前状态：' in s for s in detail_texts), f'Detail panel missing progressText: {detail_texts}'
+assert any('第 1–' in s and '行' in s for s in detail_texts), f'Long detail panel missing scroll range indicator: {detail_texts}'
+print('Mirror follow-up, area hints, tabbed menu, detail scroll indicator and menu-only task prompts passed.')

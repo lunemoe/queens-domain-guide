@@ -45,4 +45,27 @@ memory={'label':'memory','distance':10,'category':'loot','matchText':'Chef_Memen
 assert match(stages['eight-mementos'],table([memory])).label=='memory'
 altar={'label':'altar','distance':20,'category':'interact','matchText':'MementoRecepticle_C'}
 assert match(stages['okbujo-judgement'],table([altar])).label=='altar'
+def field_texts(value):
+    if not value:return []
+    return [str(value[i]) for i in range(1,len(value)+1)]
+def goal_patterns(goal):
+    values=[]
+    for field in ('patterns','actorPatterns','itemPatterns','instances','excludePatterns'):
+        values.extend(field_texts(goal[field]))
+    return values
+plan=lua.execute((root/'guidance.lua').read_text(encoding='utf-8-sig'))
+facts=lua.table()
+facts.flags=lua.table_from({'WindGemsAcquired':3})
+facts.has=lambda fragment:fragment in ('/RustedSword/','/KnifeBelt/','/Weapons/Torch/')
+facts.count=lambda _:0
+facts.beacons=lua.table_from({1:True,2:True,3:True})
+guide=plan(facts)
+assert guide.main.id=='water-to-tower'
+for goal in (guide.main,guide.goals[1],guide.goals[2],guide.goals[3]):
+    assert not any('GarglerDecoy' in text for text in goal_patterns(goal)),goal.id
+assert any('Gargler_TabletPose8' in text for text in goal_patterns(guide.main))
+assert any('Gargler_TabletPose9' in text for text in goal_patterns(guide.main))
+for i in range(1,len(catalogue)+1):
+    stage=catalogue[i]
+    assert not any('GarglerDecoy' in text for text in goal_patterns(stage)),stage.id
 print('Actual key, inserted-key recovery, royal-guard, ghost-NPC, name-boundary, gem-world and tower matching regressions passed.')

@@ -21,6 +21,16 @@ def run(items=starter,wind=2,flags=None,puzzles=None,kills=None,beacons=(True,Fa
     f.foundCount=f.count
     return phase(f,base(f))
 
+def field_texts(value):
+    if not value:return []
+    return [str(value[i]) for i in range(1,len(value)+1)]
+
+def stage_patterns(stage):
+    values=[]
+    for field in ('patterns','actorPatterns','itemPatterns','instances','excludePatterns'):
+        values.extend(field_texts(stage[field]))
+    return values
+
 assert run(starter[:-1],1).main.id=='second-wind'
 assert run().main.id=='water-slates'
 assert run(count=4).main.id=='open-water-door'
@@ -65,6 +75,7 @@ assert run(castle+['/Weapons/FlyingSwordTrue/'],5,flags={'Ending2Complete':1},co
 assert run(starter,3,puzzles={'aquaBossDoorOpen':True},kills=guards).main.id=='dagoom'
 assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item'],5,flags={'Ending2Complete':1}).main.id=='ending-3'
 assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item','/Artifacts/Pigeon_Fossil/'],5,flags={'Ending2Complete':1}).main.id=='ending-4'
+assert run(starter+['/Weapons/SpectralSword/SpectralSword_Item'],5,flags={'Ending2Complete':1,'SkullRitualCompleted':1}).main.id=='ending-4'
 recovery=run(starter+[keys[0]],3).main
 assert recovery.id=='water-emerald', 'An unobserved emerald should point to its pickup rather than an empty receptacle'
 assert run(starter+keys,3,beacons=(True,True,True)).main.id=='royal-yepo', 'Lighting beacons cannot prove the sea king was killed'
@@ -76,9 +87,19 @@ catalogue=run().catalogue
 assert len(catalogue)>=60
 assert {catalogue[i].chapter for i in range(1,len(catalogue)+1)}==set(range(1,14))
 ids=set()
+stages={}
 for i in range(1,len(catalogue)+1):
     d=catalogue[i]
     assert d.id not in ids
     ids.add(d.id)
+    stages[d.id]=d
     assert d.title and d.detail.need and len(d.detail.steps)>=2 and d.detail.done and d.source.startswith('https://')
+    for text in stage_patterns(d):
+        assert 'GarglerDecoy' not in text,(d.id,text)
+tower=stage_patterns(stages['tower-gargoyles'])
+assert any('Gargler_TabletPose8' in text for text in tower)
+assert any('Gargler_TabletPose9' in text for text in tower)
+assert any('Gargoyle_Switch' in text for text in tower)
+for bad in ('Lib_Gargoyle','Gargler_Posed','UltraGem'):
+    assert not any(bad in text for text in tower),(bad,tower)
 print(f'Stage transitions, recovery constraints and {len(catalogue)} complete stage descriptions passed.')
